@@ -1,0 +1,83 @@
+<resources>
+    <string name="app_name">FishCast</string>
+    <string name="app_tagline">Asisten Pintar Kondisi Memancing</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Beranda</string>
+    <string name="nav_weather">Cuaca</string>
+    <string name="nav_encyclopedia">Panduan Ikan</string>
+    <string name="nav_settings">Pengaturan</string>
+
+    <!-- Home Dashboard -->
+    <string name="location_header_title">Lokasi Memancing</string>
+    <string name="location_jakarta">Laut Pesisir Jakarta</string>
+    <string name="location_bali">Selat Bali</string>
+    <string name="location_sunda">Selat Sunda</string>
+    <string name="location_makassar">Laut Makassar</string>
+
+    <string name="score_title">Skor Kondisi Memancing</string>
+    <string name="score_excellent">KONDISI SANGAT BAIK</string>
+    <string name="score_good">KONDISI BAIK</string>
+    <string name="score_poor">KONDISI KURANG BAIK</string>
+    <string name="score_breakdown">Rincian Faktor Skor</string>
+    <string name="score_wind_factor">Kecepatan Angin (&lt;15 km/jam): +%d</string>
+    <string name="score_wave_factor">Tinggi Gelombang (&lt;1.0 m): +%d</string>
+    <string name="score_weather_factor">Cuaca Cerah: +%d</string>
+    <string name="score_temp_factor">Suhu Optimal (25-30°C): +%d</string>
+
+    <string name="card_weather_title">Kondisi Cuaca</string>
+    <string name="card_marine_title">Status Laut &amp; Gelombang</string>
+    <string name="temperature">Suhu Udara</string>
+    <string name="wind_speed">Kecepatan Angin</string>
+    <string name="wind_direction">Arah Angin</string>
+    <string name="wave_height">Tinggi Gelombang</string>
+    <string name="sea_temperature">Suhu Laut</string>
+    <string name="wave_period">Periode Gelombang</string>
+    <string name="humidity">Kelembapan</string>
+
+    <!-- Recommendations -->
+    <string name="recommended_fish_title">Rekomendasi Ikan Hari Ini</string>
+    <string name="recommended_fish_subtitle">Target ikan terbaik berdasarkan kondisi cuaca &amp; laut saat ini.</string>
+    <string name="view_all">Lihat Semua</string>
+    <string name="see_details">Lihat Detail</string>
+
+    <!-- Fish Encyclopedia & Detail -->
+    <string name="encyclopedia_title">Ensiklopedi Ikan</string>
+    <string name="search_fish_hint">Cari ikan berdasarkan nama atau habitat...</string>
+    <string name="habitat">Habitat</string>
+    <string name="depth">Kedalaman</string>
+    <string name="best_time">Waktu Terbaik</string>
+    <string name="recommended_bait">Umpan Rekomendasi</string>
+    <string name="scientific_name">Nama Ilmiah</string>
+    <string name="description">Deskripsi &amp; Perilaku</string>
+
+    <!-- Weather Detail -->
+    <string name="weather_detail_title">Rincian Cuaca &amp; Prakiraan Laut</string>
+    <string name="hourly_forecast">Prakiraan Laut Per Jam</string>
+    <string name="fishing_recommendation_tip">Saran Keselamatan &amp; Memancing</string>
+    <string name="tip_excellent">Kondisi laut sangat tenang dan optimal untuk perahu lepas pantai serta mancing karang.</string>
+    <string name="tip_good">Kondisi secara umum baik. Peralatan mancing standar cocok untuk perairan pesisir.</string>
+    <string name="tip_poor">Gelombang tinggi atau angin kencang terdeteksi. Berhati-hatilah atau pilih area pantai yang terlindung.</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">Pengaturan Aplikasi</string>
+    <string name="language">Bahasa</string>
+    <string name="language_desc">Pilih bahasa antarmuka aplikasi</string>
+    <string name="lang_english">English (en)</string>
+    <string name="lang_indonesian">Bahasa Indonesia (id)</string>
+
+    <string name="theme">Tema Aplikasi</string>
+    <string name="theme_desc">Pilih mode Terang atau Gelap</string>
+    <string name="theme_light">Mode Samudra Terang</string>
+    <string name="theme_dark">Mode Laut Dalam Gelap</string>
+    <string name="theme_system">Default Sistem</string>
+
+    <string name="about_app">Tentang FishCast</string>
+    <string name="app_version">Versi 1.0 (MVVM Clean Architecture)</string>
+    <string name="disclaimer_notice">Pemberitahuan: Data Cuaca &amp; Laut bersumber dari Open-Meteo. Skor memancing berbasis aturan sederhana untuk petunjuk kondisi lingkungan.</string>
+
+    <!-- General & Errors -->
+    <string name="loading">Mengambil data laut...</string>
+    <string name="error_offline">Mode Offline: Menampilkan data terimpan.</string>
+    <string name="retry">Coba Lagi</string>
+</resources>
