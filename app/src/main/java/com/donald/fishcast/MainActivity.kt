@@ -9,7 +9,6 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import com.donald.fishcast.data.api.ApiClient
@@ -66,17 +65,15 @@ class MainActivity : ComponentActivity() {
                 AppThemeMode.SYSTEM -> isSystemInDarkTheme()
             }
 
-            key(language) {
-                CompositionLocalProvider(LocalContext provides localizedContext) {
-                    FishCastTheme(darkTheme = useDarkTheme) {
-                        FishCastMainContainer(
-                            homeViewModel = homeViewModel,
-                            weatherDetailViewModel = weatherDetailViewModel,
-                            fishEncyclopediaViewModel = fishEncyclopediaViewModel,
-                            fishDetailViewModel = fishDetailViewModel,
-                            settingsViewModel = settingsViewModel
-                        )
-                    }
+            CompositionLocalProvider(LocalContext provides localizedContext) {
+                FishCastTheme(darkTheme = useDarkTheme) {
+                    FishCastMainContainer(
+                        homeViewModel = homeViewModel,
+                        weatherDetailViewModel = weatherDetailViewModel,
+                        fishEncyclopediaViewModel = fishEncyclopediaViewModel,
+                        fishDetailViewModel = fishDetailViewModel,
+                        settingsViewModel = settingsViewModel
+                    )
                 }
             }
         }

@@ -58,7 +58,7 @@ fun LocationHeader(
                         color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.7f)
                     )
                     Text(
-                        text = if (isIndonesian) selectedLocation.nameId else selectedLocation.nameEn,
+                        text = selectedLocation.getName(isIndonesian),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onPrimaryContainer
@@ -68,7 +68,7 @@ fun LocationHeader(
 
             Icon(
                 imageVector = Icons.Default.ArrowDropDown,
-                contentDescription = "Pilih Lokasi",
+                contentDescription = null,
                 tint = MaterialTheme.colorScheme.onPrimaryContainer
             )
 
@@ -80,7 +80,7 @@ fun LocationHeader(
                     DropdownMenuItem(
                         text = {
                             Text(
-                                text = if (isIndonesian) location.nameId else location.nameEn,
+                                text = location.getName(isIndonesian),
                                 fontWeight = if (location.id == selectedLocation.id) FontWeight.Bold else FontWeight.Normal
                             )
                         },

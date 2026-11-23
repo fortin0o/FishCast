@@ -7,6 +7,8 @@ data class LocationInfo(
     val latitude: Double,
     val longitude: Double
 ) {
+    fun getName(isIndonesian: Boolean): String = if (isIndonesian) nameId else nameEn
+
     companion object {
         val DEFAULT_LOCATIONS = listOf(
             LocationInfo("jakarta", "Jakarta Coastal Sea", "Laut Pesisir Jakarta", -6.12, 106.83),
