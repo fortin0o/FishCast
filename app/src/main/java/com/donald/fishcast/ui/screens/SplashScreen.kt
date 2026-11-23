@@ -17,9 +17,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.donald.fishcast.R
+import com.donald.fishcast.ui.theme.FishCastTheme
 import kotlinx.coroutines.delay
 
 @Composable
@@ -48,7 +50,7 @@ fun SplashScreen(
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
-            modifier = Modifier.scale(scale.value)
+            modifier = Modifier.scale(if (scale.value == 0f) 1f else scale.value)
         ) {
             Icon(
                 imageVector = Icons.Default.Explore,
@@ -75,5 +77,13 @@ fun SplashScreen(
                 color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.7f)
             )
         }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun SplashScreenPreview() {
+    FishCastTheme {
+        SplashScreen(onSplashFinished = {})
     }
 }

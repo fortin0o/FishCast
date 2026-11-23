@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Air
-import androidx.compose.material.icons.filled.Thermostat
 import androidx.compose.material.icons.filled.WbSunny
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -13,10 +12,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.donald.fishcast.R
 import com.donald.fishcast.domain.model.WeatherInfo
+import com.donald.fishcast.ui.theme.FishCastTheme
 import com.donald.fishcast.utils.WeatherCodeMapper
 
 @Composable
@@ -102,6 +103,24 @@ fun WeatherCard(
                     )
                 }
             }
+        }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun WeatherCardPreview() {
+    val sampleWeather = WeatherInfo(
+        temperature = 28.5,
+        weatherCode = 0,
+        windSpeed = 12.0,
+        windDirection = 120,
+        humidity = 76
+    )
+
+    FishCastTheme {
+        Box(modifier = Modifier.padding(16.dp)) {
+            WeatherCard(weather = sampleWeather)
         }
     }
 }

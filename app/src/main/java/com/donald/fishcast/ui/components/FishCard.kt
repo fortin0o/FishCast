@@ -15,10 +15,12 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.donald.fishcast.R
 import com.donald.fishcast.domain.model.Fish
+import com.donald.fishcast.ui.theme.FishCastTheme
 
 @Composable
 fun FishCard(
@@ -101,6 +103,36 @@ fun FishCard(
                 tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
                 modifier = Modifier.size(20.dp)
             )
+        }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun FishCardPreview() {
+    val sampleFish = Fish(
+        id = "red_snapper",
+        nameEn = "Red Snapper",
+        nameId = "Kakap Merah",
+        scientificName = "Lutjanus campechanus",
+        habitatEn = "Coral Reefs",
+        habitatId = "Terumbu Karang",
+        depth = "10 - 90 m",
+        bestTimeEn = "Morning",
+        bestTimeId = "Pagi",
+        recommendedBaitEn = "Squid",
+        recommendedBaitId = "Cumi",
+        descriptionEn = "Prized reef fish.",
+        descriptionId = "Ikan karang primadona.",
+        imageUrl = "",
+        minTemp = 24.0,
+        maxTemp = 31.0,
+        maxWaveHeight = 1.5
+    )
+
+    FishCastTheme {
+        Box(modifier = Modifier.padding(16.dp)) {
+            FishCard(fish = sampleFish, onClick = {})
         }
     }
 }

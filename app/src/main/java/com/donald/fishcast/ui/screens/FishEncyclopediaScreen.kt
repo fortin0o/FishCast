@@ -13,9 +13,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.donald.fishcast.R
+import com.donald.fishcast.domain.model.Fish
 import com.donald.fishcast.ui.components.FishCard
+import com.donald.fishcast.ui.theme.FishCastTheme
 
 @Composable
 fun FishEncyclopediaScreen(
@@ -93,5 +96,63 @@ fun FishEncyclopediaScreen(
                 }
             }
         }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun FishEncyclopediaScreenPreview() {
+    val sampleFish = listOf(
+        Fish(
+            id = "red_snapper",
+            nameEn = "Red Snapper",
+            nameId = "Kakap Merah",
+            scientificName = "Lutjanus campechanus",
+            habitatEn = "Coral Reefs",
+            habitatId = "Terumbu Karang",
+            depth = "10 - 90 m",
+            bestTimeEn = "Morning",
+            bestTimeId = "Pagi",
+            recommendedBaitEn = "Squid",
+            recommendedBaitId = "Cumi",
+            descriptionEn = "Prized reef fish.",
+            descriptionId = "Ikan karang primadona.",
+            imageUrl = "",
+            minTemp = 24.0,
+            maxTemp = 31.0,
+            maxWaveHeight = 1.5
+        ),
+        Fish(
+            id = "grouper",
+            nameEn = "Grouper",
+            nameId = "Kerapu",
+            scientificName = "Epinephelinae",
+            habitatEn = "Deep Reefs",
+            habitatId = "Karang Dalam",
+            depth = "15 - 120 m",
+            bestTimeEn = "Morning",
+            bestTimeId = "Pagi",
+            recommendedBaitEn = "Live Fish",
+            recommendedBaitId = "Ikan Hidup",
+            descriptionEn = "Heavy bottom predator.",
+            descriptionId = "Predator dasar laut.",
+            imageUrl = "",
+            minTemp = 23.0,
+            maxTemp = 30.0,
+            maxWaveHeight = 1.2
+        )
+    )
+
+    FishCastTheme {
+        FishEncyclopediaScreen(
+            uiState = FishEncyclopediaUiState(
+                isLoading = false,
+                allFish = sampleFish,
+                filteredFish = sampleFish
+            ),
+            isIndonesian = false,
+            onSearchQueryChanged = {},
+            onFishClick = {}
+        )
     }
 }

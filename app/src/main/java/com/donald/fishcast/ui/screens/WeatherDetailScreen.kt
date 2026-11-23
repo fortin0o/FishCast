@@ -14,9 +14,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.donald.fishcast.R
-import com.donald.fishcast.domain.model.FishingScoreStatus
+import com.donald.fishcast.domain.model.*
+import com.donald.fishcast.ui.theme.FishCastTheme
 import com.donald.fishcast.utils.WeatherCodeMapper
 
 @Composable
@@ -60,7 +62,6 @@ fun WeatherDetailScreen(
                 contentPadding = PaddingValues(16.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
-                // Tip / Safety Advice Card
                 uiState.fishingScore?.let { score ->
                     item {
                         val tipRes = when (score.status) {
@@ -105,7 +106,6 @@ fun WeatherDetailScreen(
                     }
                 }
 
-                // Air & Atmospheric Details
                 uiState.weather?.let { weather ->
                     item {
                         Card(
@@ -150,7 +150,6 @@ fun WeatherDetailScreen(
                     }
                 }
 
-                // Marine & Wave Details
                 uiState.marine?.let { marine ->
                     item {
                         Card(
@@ -222,6 +221,30 @@ private fun DetailRow(
             style = MaterialTheme.typography.bodyMedium,
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.onSurface
+        )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun WeatherDetailScreenPreview() {
+    val sampleWeather = WeatherInfo(28.5, 0, 12.0, 120, 75)
+    val sampleMarine = MarineInfo(0.6, 28.0, 5.5, 135)
+    val sampleScore = FishingScore(
+        score = 85,
+        status = FishingScoreStatus.GOOD,
+        factors = ScoreFactors(30, 30, 20, 5)
+    )
+
+    FishCastTheme {
+        WeatherDetailScreen(
+            uiState = WeatherDetailUiState(
+                isLoading = false,
+                selectedLocation = LocationInfo.DEFAULT_LOCATIONS.first(),
+                weather = sampleWeather,
+                marine = sampleMarine,
+                fishingScore = sampleScore
+            )
         )
     }
 }

@@ -17,10 +17,13 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.donald.fishcast.R
+import com.donald.fishcast.domain.model.Fish
+import com.donald.fishcast.ui.theme.FishCastTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -97,7 +100,6 @@ fun FishDetailScreen(
 
                         Spacer(modifier = Modifier.height(20.dp))
 
-                        // Information Cards
                         InfoRow(
                             icon = Icons.Default.Waves,
                             label = stringResource(R.string.habitat),
@@ -195,5 +197,40 @@ private fun InfoRow(
                 )
             }
         }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun FishDetailScreenPreview() {
+    val sampleFish = Fish(
+        id = "red_snapper",
+        nameEn = "Red Snapper",
+        nameId = "Kakap Merah",
+        scientificName = "Lutjanus campechanus",
+        habitatEn = "Coral reefs, rocky sea floors, and offshore structures",
+        habitatId = "Terumbu karang, dasar laut berbatu",
+        depth = "10 - 90 m",
+        bestTimeEn = "Early Morning & Late Afternoon",
+        bestTimeId = "Pagi Hari & Sore Hari",
+        recommendedBaitEn = "Squid, Live Shrimp, Sardines",
+        recommendedBaitId = "Cumi-cumi, Udang Hidup",
+        descriptionEn = "Red Snapper is one of the most prized marine fish in tropical coastal waters. Known for its distinct reddish color and strong fight, it thrives in warm, reef-rich waters with moderate current.",
+        descriptionId = "Kakap Merah merupakan salah satu ikan laut primadona di perairan tropis.",
+        imageUrl = "",
+        minTemp = 24.0,
+        maxTemp = 31.0,
+        maxWaveHeight = 1.5
+    )
+
+    FishCastTheme {
+        FishDetailScreen(
+            uiState = FishDetailUiState(
+                isLoading = false,
+                fish = sampleFish
+            ),
+            isIndonesian = false,
+            onBackClick = {}
+        )
     }
 }

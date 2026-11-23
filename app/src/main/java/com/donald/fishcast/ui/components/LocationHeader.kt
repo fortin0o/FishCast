@@ -13,9 +13,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.donald.fishcast.R
 import com.donald.fishcast.domain.model.LocationInfo
+import com.donald.fishcast.ui.theme.FishCastTheme
 
 @Composable
 fun LocationHeader(
@@ -89,6 +91,19 @@ fun LocationHeader(
                     )
                 }
             }
+        }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun LocationHeaderPreview() {
+    FishCastTheme {
+        Box(modifier = Modifier.padding(16.dp)) {
+            LocationHeader(
+                selectedLocation = LocationInfo.DEFAULT_LOCATIONS.first(),
+                onLocationSelected = {}
+            )
         }
     }
 }

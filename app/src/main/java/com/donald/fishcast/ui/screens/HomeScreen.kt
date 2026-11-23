@@ -11,10 +11,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.donald.fishcast.R
-import com.donald.fishcast.domain.model.LocationInfo
+import com.donald.fishcast.domain.model.*
 import com.donald.fishcast.ui.components.*
+import com.donald.fishcast.ui.theme.FishCastTheme
 
 @Composable
 fun HomeScreen(
@@ -59,7 +61,6 @@ fun HomeScreen(
                     contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
                     verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
-                    // Offline / Error Notice if any
                     uiState.errorMessage?.let { error ->
                         item {
                             Card(
@@ -95,14 +96,12 @@ fun HomeScreen(
                         }
                     }
 
-                    // Fishing Score Card
                     uiState.fishingScore?.let { score ->
                         item {
                             FishingScoreCard(fishingScore = score)
                         }
                     }
 
-                    // Weather & Marine Cards
                     uiState.weather?.let { weather ->
                         item {
                             WeatherCard(weather = weather, isIndonesian = isIndonesian)
@@ -115,7 +114,6 @@ fun HomeScreen(
                         }
                     }
 
-                    // Recommended Fish Section
                     item {
                         Row(
                             modifier = Modifier.fillMaxWidth(),
@@ -158,5 +156,57 @@ fun HomeScreen(
                 }
             }
         }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun HomeScreenPreview() {
+    val sampleWeather = WeatherInfo(28.5, 0, 12.0, 120, 75)
+    val sampleMarine = MarineInfo(0.6, 28.0, 5.5, 135)
+    val sampleScore = FishingScore(
+        score = 85,
+        status = FishingScoreStatus.GOOD,
+        factors = ScoreFactors(30, 30, 20, 5)
+    )
+
+    val sampleFish = listOf(
+        Fish(
+            id = "red_snapper",
+            nameEn = "Red Snapper",
+            nameId = "Kakap Merah",
+            scientificName = "Lutjanus campechanus",
+            habitatEn = "Coral Reefs",
+            habitatId = "Terumbu Karang",
+            depth = "10 - 90 m",
+            bestTimeEn = "Morning",
+            bestTimeId = "Pagi",
+            recommendedBaitEn = "Squid",
+            recommendedBaitId = "Cumi",
+            descriptionEn = "Prized reef fish.",
+            descriptionId = "Ikan karang primadona.",
+            imageUrl = "",
+            minTemp = 24.0,
+            maxTemp = 31.0,
+            maxWaveHeight = 1.5
+        )
+    )
+
+    FishCastTheme {
+        HomeScreen(
+            uiState = HomeUiState(
+                isLoading = false,
+                selectedLocation = LocationInfo.DEFAULT_LOCATIONS.first(),
+                weather = sampleWeather,
+                marine = sampleMarine,
+                fishingScore = sampleScore,
+                recommendedFish = sampleFish
+            ),
+            isIndonesian = false,
+            onLocationSelected = {},
+            onRefresh = {},
+            onFishClick = {},
+            onViewAllFishClick = {}
+        )
     }
 }

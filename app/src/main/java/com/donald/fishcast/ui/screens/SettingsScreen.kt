@@ -13,9 +13,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.donald.fishcast.R
 import com.donald.fishcast.data.local.AppThemeMode
+import com.donald.fishcast.ui.theme.FishCastTheme
 
 @Composable
 fun SettingsScreen(
@@ -45,7 +47,6 @@ fun SettingsScreen(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            // Language Selection Card
             Card(
                 shape = RoundedCornerShape(16.dp),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
@@ -95,7 +96,6 @@ fun SettingsScreen(
                 }
             }
 
-            // Theme Selection Card
             Card(
                 shape = RoundedCornerShape(16.dp),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
@@ -171,7 +171,6 @@ fun SettingsScreen(
                 }
             }
 
-            // About Application Card
             Card(
                 shape = RoundedCornerShape(16.dp),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.4f)),
@@ -207,5 +206,18 @@ fun SettingsScreen(
                 }
             }
         }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun SettingsScreenPreview() {
+    FishCastTheme {
+        SettingsScreen(
+            currentLanguage = "en",
+            currentThemeMode = AppThemeMode.LIGHT,
+            onLanguageSelected = {},
+            onThemeModeSelected = {}
+        )
     }
 }

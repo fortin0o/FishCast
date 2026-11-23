@@ -17,11 +17,14 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.donald.fishcast.R
 import com.donald.fishcast.domain.model.FishingScore
 import com.donald.fishcast.domain.model.FishingScoreStatus
+import com.donald.fishcast.domain.model.ScoreFactors
+import com.donald.fishcast.ui.theme.FishCastTheme
 import com.donald.fishcast.ui.theme.ScoreExcellent
 import com.donald.fishcast.ui.theme.ScoreGood
 import com.donald.fishcast.ui.theme.ScorePoor
@@ -164,6 +167,22 @@ fun FishingScoreCard(
                     )
                 }
             }
+        }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun FishingScoreCardPreview() {
+    val sampleScore = FishingScore(
+        score = 95,
+        status = FishingScoreStatus.EXCELLENT,
+        factors = ScoreFactors(30, 30, 20, 15)
+    )
+
+    FishCastTheme {
+        Box(modifier = Modifier.padding(16.dp)) {
+            FishingScoreCard(fishingScore = sampleScore)
         }
     }
 }
