@@ -23,7 +23,7 @@ import com.donald.fishcast.ui.theme.FishCastTheme
 fun LocationHeader(
     selectedLocation: LocationInfo,
     onLocationSelected: (LocationInfo) -> Unit,
-    isIndonesian: Boolean = false,
+    isIndonesian: Boolean = true,
     modifier: Modifier = Modifier
 ) {
     var expanded by remember { mutableStateOf(false) }
@@ -68,7 +68,7 @@ fun LocationHeader(
 
             Icon(
                 imageVector = Icons.Default.ArrowDropDown,
-                contentDescription = "Select Location",
+                contentDescription = "Pilih Lokasi",
                 tint = MaterialTheme.colorScheme.onPrimaryContainer
             )
 
@@ -102,7 +102,8 @@ fun LocationHeaderPreview() {
         Box(modifier = Modifier.padding(16.dp)) {
             LocationHeader(
                 selectedLocation = LocationInfo.DEFAULT_LOCATIONS.first(),
-                onLocationSelected = {}
+                onLocationSelected = {},
+                isIndonesian = true
             )
         }
     }

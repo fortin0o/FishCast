@@ -23,7 +23,7 @@ import com.donald.fishcast.ui.theme.FishCastTheme
 @Composable
 fun FishEncyclopediaScreen(
     uiState: FishEncyclopediaUiState,
-    isIndonesian: Boolean = false,
+    isIndonesian: Boolean = true,
     onSearchQueryChanged: (String) -> Unit,
     onFishClick: (String) -> Unit,
     modifier: Modifier = Modifier
@@ -55,7 +55,7 @@ fun FishEncyclopediaScreen(
                             IconButton(onClick = { onSearchQueryChanged("") }) {
                                 Icon(
                                     imageVector = Icons.Default.Close,
-                                    contentDescription = "Clear search"
+                                    contentDescription = "Hapus pencarian"
                                 )
                             }
                         }
@@ -121,25 +121,6 @@ fun FishEncyclopediaScreenPreview() {
             minTemp = 24.0,
             maxTemp = 31.0,
             maxWaveHeight = 1.5
-        ),
-        Fish(
-            id = "grouper",
-            nameEn = "Grouper",
-            nameId = "Kerapu",
-            scientificName = "Epinephelinae",
-            habitatEn = "Deep Reefs",
-            habitatId = "Karang Dalam",
-            depth = "15 - 120 m",
-            bestTimeEn = "Morning",
-            bestTimeId = "Pagi",
-            recommendedBaitEn = "Live Fish",
-            recommendedBaitId = "Ikan Hidup",
-            descriptionEn = "Heavy bottom predator.",
-            descriptionId = "Predator dasar laut.",
-            imageUrl = "",
-            minTemp = 23.0,
-            maxTemp = 30.0,
-            maxWaveHeight = 1.2
         )
     )
 
@@ -150,7 +131,7 @@ fun FishEncyclopediaScreenPreview() {
                 allFish = sampleFish,
                 filteredFish = sampleFish
             ),
-            isIndonesian = false,
+            isIndonesian = true,
             onSearchQueryChanged = {},
             onFishClick = {}
         )

@@ -24,7 +24,7 @@ import com.donald.fishcast.ui.theme.FishCastTheme
 @Composable
 fun FishCard(
     fish: Fish,
-    isIndonesian: Boolean = false,
+    isIndonesian: Boolean = true,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -113,9 +113,9 @@ fun FishCardPreview() {
         habitatId = "Terumbu Karang",
         depth = "10 - 90 m",
         bestTimeEn = "Morning",
-        bestTimeId = "Pagi",
+        bestTimeId = "Pagi Hari",
         recommendedBaitEn = "Squid",
-        recommendedBaitId = "Cumi",
+        recommendedBaitId = "Cumi-cumi",
         descriptionEn = "Prized reef fish.",
         descriptionId = "Ikan karang primadona.",
         imageUrl = "",
@@ -126,7 +126,7 @@ fun FishCardPreview() {
 
     FishCastTheme {
         Box(modifier = Modifier.padding(16.dp)) {
-            FishCard(fish = sampleFish, onClick = {})
+            FishCard(fish = sampleFish, isIndonesian = true, onClick = {})
         }
     }
 }

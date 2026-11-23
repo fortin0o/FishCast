@@ -29,7 +29,7 @@ import com.donald.fishcast.ui.theme.FishCastTheme
 @Composable
 fun FishDetailScreen(
     uiState: FishDetailUiState,
-    isIndonesian: Boolean = false,
+    isIndonesian: Boolean = true,
     onBackClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -47,7 +47,7 @@ fun FishDetailScreen(
                     IconButton(onClick = onBackClick) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back"
+                            contentDescription = "Kembali"
                         )
                     }
                 }
@@ -215,7 +215,7 @@ fun FishDetailScreenPreview() {
         bestTimeId = "Pagi Hari & Sore Hari",
         recommendedBaitEn = "Squid, Live Shrimp, Sardines",
         recommendedBaitId = "Cumi-cumi, Udang Hidup",
-        descriptionEn = "Red Snapper is one of the most prized marine fish in tropical coastal waters. Known for its distinct reddish color and strong fight, it thrives in warm, reef-rich waters with moderate current.",
+        descriptionEn = "Red Snapper is one of the most prized marine fish in tropical coastal waters.",
         descriptionId = "Kakap Merah merupakan salah satu ikan laut primadona di perairan tropis.",
         imageUrl = "",
         minTemp = 24.0,
@@ -229,7 +229,7 @@ fun FishDetailScreenPreview() {
                 isLoading = false,
                 fish = sampleFish
             ),
-            isIndonesian = false,
+            isIndonesian = true,
             onBackClick = {}
         )
     }

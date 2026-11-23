@@ -19,9 +19,9 @@ data class Fish(
     val maxTemp: Double,
     val maxWaveHeight: Double
 ) {
-    fun getName(isIndonesian: Boolean): String = if (isIndonesian) nameId else nameEn
-    fun getHabitat(isIndonesian: Boolean): String = if (isIndonesian) habitatId else habitatEn
-    fun getBestTime(isIndonesian: Boolean): String = if (isIndonesian) bestTimeId else bestTimeEn
-    fun getRecommendedBait(isIndonesian: Boolean): String = if (isIndonesian) recommendedBaitId else recommendedBaitEn
-    fun getDescription(isIndonesian: Boolean): String = if (isIndonesian) descriptionId else descriptionEn
+    fun getName(isIndonesian: Boolean = true): String = if (isIndonesian) nameId else nameEn
+    fun getHabitat(isIndonesian: Boolean = true): String = if (isIndonesian) habitatId else habitatEn
+    fun getBestTime(isIndonesian: Boolean = true): String = if (isIndonesian) bestTimeId else bestTimeEn
+    fun getRecommendedBait(isIndonesian: Boolean = true): String = if (isIndonesian) recommendedBaitId else recommendedBaitEn
+    fun getDescription(isIndonesian: Boolean = true): String = if (isIndonesian) descriptionId else descriptionEn
 }

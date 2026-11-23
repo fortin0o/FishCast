@@ -21,7 +21,7 @@ import com.donald.fishcast.ui.theme.FishCastTheme
 @Composable
 fun HomeScreen(
     uiState: HomeUiState,
-    isIndonesian: Boolean = false,
+    isIndonesian: Boolean = true,
     onLocationSelected: (LocationInfo) -> Unit,
     onRefresh: () -> Unit,
     onFishClick: (String) -> Unit,
@@ -61,7 +61,7 @@ fun HomeScreen(
                     contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
                     verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
-                    uiState.errorMessage?.let { error ->
+                    uiState.errorMessage?.let {
                         item {
                             Card(
                                 colors = CardDefaults.cardColors(
@@ -80,7 +80,7 @@ fun HomeScreen(
                                     )
                                     Spacer(modifier = Modifier.width(8.dp))
                                     Text(
-                                        text = error,
+                                        text = stringResource(R.string.error_offline),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onErrorContainer,
                                         modifier = Modifier.weight(1f)
@@ -180,9 +180,9 @@ fun HomeScreenPreview() {
             habitatId = "Terumbu Karang",
             depth = "10 - 90 m",
             bestTimeEn = "Morning",
-            bestTimeId = "Pagi",
+            bestTimeId = "Pagi Hari",
             recommendedBaitEn = "Squid",
-            recommendedBaitId = "Cumi",
+            recommendedBaitId = "Cumi-cumi",
             descriptionEn = "Prized reef fish.",
             descriptionId = "Ikan karang primadona.",
             imageUrl = "",
@@ -202,7 +202,7 @@ fun HomeScreenPreview() {
                 fishingScore = sampleScore,
                 recommendedFish = sampleFish
             ),
-            isIndonesian = false,
+            isIndonesian = true,
             onLocationSelected = {},
             onRefresh = {},
             onFishClick = {},

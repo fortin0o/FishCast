@@ -35,6 +35,11 @@
     <string name="wave_period">Periode Gelombang</string>
     <string name="humidity">Kelembapan</string>
 
+    <!-- Units -->
+    <string name="unit_kmh">%1$d km/jam</string>
+    <string name="unit_seconds">%1$s detik</string>
+    <string name="unit_meters">%1$s m</string>
+
     <!-- Recommendations -->
     <string name="recommended_fish_title">Rekomendasi Ikan Hari Ini</string>
     <string name="recommended_fish_subtitle">Target ikan terbaik berdasarkan kondisi cuaca &amp; laut saat ini.</string>
@@ -78,6 +83,6 @@
 
     <!-- General & Errors -->
     <string name="loading">Mengambil data laut...</string>
-    <string name="error_offline">Mode Offline: Menampilkan data terimpan.</string>
+    <string name="error_offline">Mode Offline: Menampilkan data disimpan.</string>
     <string name="retry">Coba Lagi</string>
 </resources>

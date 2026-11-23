@@ -24,7 +24,7 @@ import com.donald.fishcast.utils.WeatherCodeMapper
 @Composable
 fun WeatherDetailScreen(
     uiState: WeatherDetailUiState,
-    isIndonesian: Boolean = false,
+    isIndonesian: Boolean = true,
     modifier: Modifier = Modifier
 ) {
     Scaffold(
@@ -137,7 +137,7 @@ fun WeatherDetailScreen(
                                 DetailRow(
                                     icon = Icons.Default.Air,
                                     label = stringResource(R.string.wind_speed),
-                                    value = "${weather.windSpeed} km/h (${weather.windDirection}°)"
+                                    value = "${stringResource(R.string.unit_kmh, weather.windSpeed.toInt())} (${weather.windDirection}°)"
                                 )
                                 HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
                                 DetailRow(
@@ -169,7 +169,7 @@ fun WeatherDetailScreen(
                                 DetailRow(
                                     icon = Icons.Default.Waves,
                                     label = stringResource(R.string.wave_height),
-                                    value = "${marine.waveHeight} m"
+                                    value = stringResource(R.string.unit_meters, marine.waveHeight.toString())
                                 )
                                 HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
                                 DetailRow(
@@ -181,7 +181,7 @@ fun WeatherDetailScreen(
                                 DetailRow(
                                     icon = Icons.Default.Waves,
                                     label = stringResource(R.string.wave_period),
-                                    value = "${marine.wavePeriod} seconds"
+                                    value = stringResource(R.string.unit_seconds, marine.wavePeriod.toString())
                                 )
                             }
                         }
@@ -244,7 +244,8 @@ fun WeatherDetailScreenPreview() {
                 weather = sampleWeather,
                 marine = sampleMarine,
                 fishingScore = sampleScore
-            )
+            ),
+            isIndonesian = true
         )
     }
 }
