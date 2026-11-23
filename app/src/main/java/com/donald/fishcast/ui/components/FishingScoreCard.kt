@@ -42,14 +42,9 @@ fun FishingScoreCard(
         FishingScoreStatus.POOR -> R.string.score_poor to ScorePoor
     }
 
-    Card(
-        modifier = modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(20.dp)),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceVariant
-        ),
-        elevation = CardDefaults.cardElevation(defaultElevation = 6.dp)
+    GlassCard(
+        modifier = modifier.fillMaxWidth(),
+        cornerRadius = 24.dp
     ) {
         Column(
             modifier = Modifier
@@ -68,7 +63,7 @@ fun FishingScoreCard(
                         tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(28.dp)
                     )
-                    Spacer(modifier = Modifier.width(8.dp))
+                    Spacer(modifier = Modifier.width(10.dp))
                     Text(
                         text = stringResource(R.string.score_title),
                         style = MaterialTheme.typography.titleMedium,
@@ -80,7 +75,8 @@ fun FishingScoreCard(
                 IconButton(onClick = { expanded = !expanded }) {
                     Icon(
                         imageVector = if (expanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
-                        contentDescription = "Toggle breakdown"
+                        contentDescription = "Toggle breakdown",
+                        tint = MaterialTheme.colorScheme.primary
                     )
                 }
             }
@@ -95,14 +91,14 @@ fun FishingScoreCard(
                 Box(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier
-                        .size(90.dp)
+                        .size(92.dp)
                         .clip(CircleShape)
                         .background(statusColor.copy(alpha = 0.15f))
                 ) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Text(
                             text = "${fishingScore.score}",
-                            fontSize = 32.sp,
+                            fontSize = 34.sp,
                             fontWeight = FontWeight.ExtraBold,
                             color = statusColor
                         )
@@ -121,15 +117,15 @@ fun FishingScoreCard(
                     horizontalAlignment = Alignment.End
                 ) {
                     Surface(
-                        shape = RoundedCornerShape(12.dp),
+                        shape = RoundedCornerShape(16.dp),
                         color = statusColor,
                         contentColor = Color.White
                     ) {
                         Text(
                             text = stringResource(statusTextRes),
-                            style = MaterialTheme.typography.labelLarge,
+                            style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.Bold,
-                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp)
                         )
                     }
                 }
@@ -141,11 +137,14 @@ fun FishingScoreCard(
                         .fillMaxWidth()
                         .padding(top = 16.dp)
                 ) {
-                    HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
+                    HorizontalDivider(
+                        modifier = Modifier.padding(vertical = 8.dp),
+                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f)
+                    )
                     Text(
                         text = stringResource(R.string.score_breakdown),
                         style = MaterialTheme.typography.labelMedium,
-                        fontWeight = FontWeight.SemiBold,
+                        fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.primary
                     )
                     Spacer(modifier = Modifier.height(6.dp))

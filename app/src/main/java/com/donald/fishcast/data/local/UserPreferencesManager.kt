@@ -22,7 +22,7 @@ class UserPreferencesManager(context: Context) {
     val themeFlow: StateFlow<AppThemeMode> = _themeFlow.asStateFlow()
 
     fun getLanguage(): String {
-        return prefs.getString(KEY_LANGUAGE, "en") ?: "en"
+        return prefs.getString(KEY_LANGUAGE, "id") ?: "id"
     }
 
     fun setLanguage(lang: String) {
