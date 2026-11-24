@@ -1,26 +1,78 @@
 package com.donald.fishcast.ui.theme
 
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 
-val OceanPrimary = Color(0xFF0077B6)
-val OceanSecondary = Color(0xFF00B4D8)
-val OceanTertiary = Color(0xFF90E0EF)
+// Bank Executive Navy & Electric Blue Palette (Inspired by Mandiri & BCA)
+val BankNavyDeep = Color(0xFF001F3F)
+val BankNavyDark = Color(0xFF002B54)
+val BankNavyPrimary = Color(0xFF003B73)
+val BankNavyMedium = Color(0xFF004E98)
+val ElectricBlue = Color(0xFF0066FF)
+val ElectricBlueLight = Color(0xFFE8F1FF)
+val CyanAccent = Color(0xFF00B4D8)
+val CyanAccentLight = Color(0xFFE0F7FC)
 
-val LightBackground = Color(0xFFEFF8FC)
+// Luxury Accents
+val LuxuryGold = Color(0xFFE5A93C)
+val LuxuryGoldLight = Color(0xFFFFF6E5)
+val GoldGradientStart = Color(0xFFFFD56B)
+val GoldGradientEnd = Color(0xFFD4901B)
+
+val ScoreExcellent = Color(0xFF00B074)
+val ScoreExcellentBg = Color(0xFFE6F8F1)
+val ScoreGood = Color(0xFF007DFE)
+val ScoreGoodBg = Color(0xFFEAF4FE)
+val ScorePoor = Color(0xFFEF4444)
+val ScorePoorBg = Color(0xFFFEECEB)
+
+// Neutral Foundation - Light Mode (Ultra-clean banking app canvas)
+val LightBackground = Color(0xFFF3F6FA)
 val LightSurface = Color(0xFFFFFFFF)
-val LightOnSurface = Color(0xFF021B2B)
+val LightSurfaceSubtle = Color(0xFFF8FAFC)
+val LightBorder = Color(0xFFE2E8F0)
+val LightBorderSubtle = Color(0xFFEDF2F7)
+val LightOnSurface = Color(0xFF0F1B2D)
+val LightOnSurfaceVariant = Color(0xFF5B6B82)
+val LightOnSurfaceMuted = Color(0xFF8E9EB5)
 
-val DarkBackground = Color(0xFF001427)
-val DarkSurface = Color(0xFF00223E)
-val DarkOnSurface = Color(0xFFE8F6FF)
+// Neutral Foundation - Dark Mode (Executive Midnight Obsidian)
+val DarkBackground = Color(0xFF090E17)
+val DarkSurface = Color(0xFF111927)
+val DarkSurfaceSubtle = Color(0xFF182335)
+val DarkBorder = Color(0xFF1F2F45)
+val DarkBorderSubtle = Color(0xFF162233)
+val DarkOnSurface = Color(0xFFF1F5F9)
+val DarkOnSurfaceVariant = Color(0xFF94A3B8)
+val DarkOnSurfaceMuted = Color(0xFF64748B)
 
-val ScoreExcellent = Color(0xFF00A86B)
-val ScoreGood = Color(0xFF0288D1)
-val ScorePoor = Color(0xFFE53935)
+// Glassmorphism & Depth Layers
+val GlassCardLight = Color(0xF5FFFFFF)
+val GlassCardDark = Color(0xE6111927)
+val GlassBorderLight = Color(0x330066FF)
+val GlassBorderDark = Color(0x3300B4D8)
 
-// Glassmorphism translucent surfaces
-val GlassCardLight = Color(0xF3FFFFFF)
-val GlassCardDark = Color(0xD9002B4E)
+// Hero Platinum/Titanium Gradients
+val CardGradientNavy = Brush.linearGradient(
+    colors = listOf(
+        Color(0xFF041E42),
+        Color(0xFF003865),
+        Color(0xFF005696)
+    )
+)
 
-val GlassBorderLight = Color(0x6600B4D8)
-val GlassBorderDark = Color(0x4090E0EF)
+val HeroHeaderGradientLight = Brush.verticalGradient(
+    colors = listOf(
+        Color(0xFF002952),
+        Color(0xFF004382),
+        Color(0xFF005BA6)
+    )
+)
+
+val HeroHeaderGradientDark = Brush.verticalGradient(
+    colors = listOf(
+        Color(0xFF060B12),
+        Color(0xFF0B1422),
+        Color(0xFF101B2E)
+    )
+)

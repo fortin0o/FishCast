@@ -1,24 +1,36 @@
 package com.donald.fishcast.ui.screens
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Air
-import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Explore
+import androidx.compose.material.icons.filled.Security
+import androidx.compose.material.icons.filled.Thermostat
+import androidx.compose.material.icons.filled.Timer
+import androidx.compose.material.icons.filled.WaterDrop
 import androidx.compose.material.icons.filled.Waves
 import androidx.compose.material.icons.filled.WbSunny
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.donald.fishcast.R
 import com.donald.fishcast.domain.model.*
-import com.donald.fishcast.ui.theme.FishCastTheme
+import com.donald.fishcast.ui.components.GlassCard
+import com.donald.fishcast.ui.theme.*
 import com.donald.fishcast.utils.WeatherCodeMapper
 
 @Composable
@@ -27,21 +39,39 @@ fun WeatherDetailScreen(
     isIndonesian: Boolean = true,
     modifier: Modifier = Modifier
 ) {
+    val isDark = isSystemInDarkTheme()
+
     Scaffold(
         modifier = modifier.fillMaxSize(),
+        containerColor = MaterialTheme.colorScheme.background,
         topBar = {
-            Column(modifier = Modifier.padding(16.dp)) {
-                Text(
-                    text = stringResource(R.string.weather_detail_title),
-                    style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.primary
-                )
-                Text(
-                    text = if (isIndonesian) uiState.selectedLocation.nameId else uiState.selectedLocation.nameEn,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.7f)
-                )
+            Surface(
+                color = if (isDark) DarkSurface else LightSurface,
+                border = androidx.compose.foundation.BorderStroke(
+                    1.dp,
+                    if (isDark) DarkBorder else LightBorder
+                ),
+                shadowElevation = 2.dp
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 20.dp, vertical = 16.dp)
+                ) {
+                    Text(
+                        text = "PRAKIRAAN CUACA & LAUT",
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.primary,
+                        letterSpacing = 1.sp
+                    )
+                    Text(
+                        text = if (isIndonesian) uiState.selectedLocation.nameId else uiState.selectedLocation.nameEn,
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                }
             }
         }
     ) { paddingValues ->
@@ -52,7 +82,7 @@ fun WeatherDetailScreen(
                     .padding(paddingValues),
                 contentAlignment = Alignment.Center
             ) {
-                CircularProgressIndicator()
+                CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
             }
         } else {
             LazyColumn(
@@ -62,43 +92,57 @@ fun WeatherDetailScreen(
                 contentPadding = PaddingValues(16.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
+                // Safety & Recommendation Advisory Card (Bank advisory alert style)
                 uiState.fishingScore?.let { score ->
                     item {
-                        val tipRes = when (score.status) {
-                            FishingScoreStatus.EXCELLENT -> R.string.tip_excellent
-                            FishingScoreStatus.GOOD -> R.string.tip_good
-                            FishingScoreStatus.POOR -> R.string.tip_poor
+                        val (tipRes, tipColor, tipBg) = when (score.status) {
+                            FishingScoreStatus.EXCELLENT -> Triple(R.string.tip_excellent, ScoreExcellent, ScoreExcellentBg)
+                            FishingScoreStatus.GOOD -> Triple(R.string.tip_good, ScoreGood, ScoreGoodBg)
+                            FishingScoreStatus.POOR -> Triple(R.string.tip_poor, ScorePoor, ScorePoorBg)
                         }
+
                         Card(
                             colors = CardDefaults.cardColors(
-                                containerColor = MaterialTheme.colorScheme.primaryContainer
+                                containerColor = if (isDark) tipColor.copy(alpha = 0.15f) else tipBg
                             ),
-                            shape = RoundedCornerShape(16.dp),
+                            border = androidx.compose.foundation.BorderStroke(
+                                1.dp,
+                                tipColor.copy(alpha = 0.4f)
+                            ),
+                            shape = RoundedCornerShape(18.dp),
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Row(
                                 modifier = Modifier.padding(16.dp),
-                                verticalAlignment = Alignment.CenterVertically
+                                verticalAlignment = Alignment.Top
                             ) {
-                                Icon(
-                                    imageVector = Icons.Default.Info,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.primary,
-                                    modifier = Modifier.size(32.dp)
-                                )
+                                Box(
+                                    modifier = Modifier
+                                        .size(36.dp)
+                                        .clip(CircleShape)
+                                        .background(tipColor.copy(alpha = 0.2f)),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Default.Security,
+                                        contentDescription = null,
+                                        tint = tipColor,
+                                        modifier = Modifier.size(20.dp)
+                                    )
+                                }
                                 Spacer(modifier = Modifier.width(12.dp))
                                 Column {
                                     Text(
                                         text = stringResource(R.string.fishing_recommendation_tip),
                                         style = MaterialTheme.typography.titleSmall,
                                         fontWeight = FontWeight.Bold,
-                                        color = MaterialTheme.colorScheme.onPrimaryContainer
+                                        color = if (isDark) Color.White else tipColor
                                     )
                                     Spacer(modifier = Modifier.height(4.dp))
                                     Text(
                                         text = stringResource(tipRes),
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.9f)
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = MaterialTheme.colorScheme.onSurface
                                     )
                                 }
                             }
@@ -106,42 +150,73 @@ fun WeatherDetailScreen(
                     }
                 }
 
+                // Weather Detailed Breakdown Card
                 uiState.weather?.let { weather ->
                     item {
-                        Card(
-                            shape = RoundedCornerShape(16.dp),
-                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
-                            modifier = Modifier.fillMaxWidth()
+                        GlassCard(
+                            modifier = Modifier.fillMaxWidth(),
+                            cornerRadius = 20.dp,
+                            elevation = 2.dp
                         ) {
-                            Column(modifier = Modifier.padding(16.dp)) {
-                                Text(
-                                    text = stringResource(R.string.card_weather_title),
-                                    style = MaterialTheme.typography.titleMedium,
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.primary
-                                )
-                                Spacer(modifier = Modifier.height(12.dp))
+                            Column(modifier = Modifier.padding(18.dp)) {
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    modifier = Modifier.fillMaxWidth()
+                                ) {
+                                    Box(
+                                        modifier = Modifier
+                                            .size(32.dp)
+                                            .clip(RoundedCornerShape(8.dp))
+                                            .background(LuxuryGold.copy(alpha = 0.15f)),
+                                        contentAlignment = Alignment.Center
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Default.WbSunny,
+                                            contentDescription = null,
+                                            tint = LuxuryGold,
+                                            modifier = Modifier.size(18.dp)
+                                        )
+                                    }
+                                    Spacer(modifier = Modifier.width(10.dp))
+                                    Text(
+                                        text = stringResource(R.string.card_weather_title),
+                                        style = MaterialTheme.typography.titleMedium,
+                                        fontWeight = FontWeight.Bold,
+                                        color = MaterialTheme.colorScheme.onSurface
+                                    )
+                                }
+
+                                Spacer(modifier = Modifier.height(14.dp))
 
                                 DetailRow(
-                                    icon = Icons.Default.WbSunny,
+                                    icon = Icons.Default.Thermostat,
                                     label = stringResource(R.string.temperature),
                                     value = "${weather.temperature}°C"
                                 )
-                                HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
+                                HorizontalDivider(
+                                    modifier = Modifier.padding(vertical = 10.dp),
+                                    color = if (isDark) DarkBorder else LightBorderSubtle
+                                )
                                 DetailRow(
                                     icon = Icons.Default.WbSunny,
-                                    label = stringResource(R.string.card_weather_title),
+                                    label = "Kondisi Langit",
                                     value = WeatherCodeMapper.getWeatherDescription(weather.weatherCode, isIndonesian)
                                 )
-                                HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
+                                HorizontalDivider(
+                                    modifier = Modifier.padding(vertical = 10.dp),
+                                    color = if (isDark) DarkBorder else LightBorderSubtle
+                                )
                                 DetailRow(
                                     icon = Icons.Default.Air,
                                     label = stringResource(R.string.wind_speed),
                                     value = "${stringResource(R.string.unit_kmh, weather.windSpeed.toInt())} (${weather.windDirection}°)"
                                 )
-                                HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
+                                HorizontalDivider(
+                                    modifier = Modifier.padding(vertical = 10.dp),
+                                    color = if (isDark) DarkBorder else LightBorderSubtle
+                                )
                                 DetailRow(
-                                    icon = Icons.Default.Info,
+                                    icon = Icons.Default.WaterDrop,
                                     label = stringResource(R.string.humidity),
                                     value = "${weather.humidity}%"
                                 )
@@ -150,42 +225,74 @@ fun WeatherDetailScreen(
                     }
                 }
 
+                // Marine Detailed Breakdown Card
                 uiState.marine?.let { marine ->
                     item {
-                        Card(
-                            shape = RoundedCornerShape(16.dp),
-                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
-                            modifier = Modifier.fillMaxWidth()
+                        GlassCard(
+                            modifier = Modifier.fillMaxWidth(),
+                            cornerRadius = 20.dp,
+                            elevation = 2.dp
                         ) {
-                            Column(modifier = Modifier.padding(16.dp)) {
-                                Text(
-                                    text = stringResource(R.string.card_marine_title),
-                                    style = MaterialTheme.typography.titleMedium,
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.secondary
-                                )
-                                Spacer(modifier = Modifier.height(12.dp))
+                            Column(modifier = Modifier.padding(18.dp)) {
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    modifier = Modifier.fillMaxWidth()
+                                ) {
+                                    Box(
+                                        modifier = Modifier
+                                            .size(32.dp)
+                                            .clip(RoundedCornerShape(8.dp))
+                                            .background(CyanAccent.copy(alpha = 0.15f)),
+                                        contentAlignment = Alignment.Center
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Default.Waves,
+                                            contentDescription = null,
+                                            tint = CyanAccent,
+                                            modifier = Modifier.size(18.dp)
+                                        )
+                                    }
+                                    Spacer(modifier = Modifier.width(10.dp))
+                                    Text(
+                                        text = stringResource(R.string.card_marine_title),
+                                        style = MaterialTheme.typography.titleMedium,
+                                        fontWeight = FontWeight.Bold,
+                                        color = MaterialTheme.colorScheme.onSurface
+                                    )
+                                }
+
+                                Spacer(modifier = Modifier.height(14.dp))
 
                                 DetailRow(
                                     icon = Icons.Default.Waves,
                                     label = stringResource(R.string.wave_height),
                                     value = stringResource(R.string.unit_meters, marine.waveHeight.toString())
                                 )
-                                HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
+                                HorizontalDivider(
+                                    modifier = Modifier.padding(vertical = 10.dp),
+                                    color = if (isDark) DarkBorder else LightBorderSubtle
+                                )
                                 DetailRow(
-                                    icon = Icons.Default.Waves,
+                                    icon = Icons.Default.Thermostat,
                                     label = stringResource(R.string.sea_temperature),
                                     value = "${marine.seaTemperature}°C"
                                 )
-                                HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
+                                HorizontalDivider(
+                                    modifier = Modifier.padding(vertical = 10.dp),
+                                    color = if (isDark) DarkBorder else LightBorderSubtle
+                                )
                                 DetailRow(
-                                    icon = Icons.Default.Waves,
+                                    icon = Icons.Default.Timer,
                                     label = stringResource(R.string.wave_period),
                                     value = stringResource(R.string.unit_seconds, marine.wavePeriod.toString())
                                 )
                             }
                         }
                     }
+                }
+
+                item {
+                    Spacer(modifier = Modifier.height(16.dp))
                 }
             }
         }
@@ -194,26 +301,37 @@ fun WeatherDetailScreen(
 
 @Composable
 private fun DetailRow(
-    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    icon: ImageVector,
     label: String,
     value: String
 ) {
+    val isDark = isSystemInDarkTheme()
+
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(20.dp)
-            )
-            Spacer(modifier = Modifier.width(8.dp))
+            Box(
+                modifier = Modifier
+                    .size(28.dp)
+                    .clip(CircleShape)
+                    .background(if (isDark) DarkSurfaceSubtle else LightSurfaceSubtle),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(16.dp)
+                )
+            }
+            Spacer(modifier = Modifier.width(10.dp))
             Text(
                 text = label,
-                style = MaterialTheme.typography.bodyMedium
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
         Text(

@@ -8,27 +8,51 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
 private val DarkColorScheme = darkColorScheme(
-    primary = OceanSecondary,
-    onPrimary = Color.Black,
-    secondary = OceanTertiary,
+    primary = ElectricBlue,
+    onPrimary = Color.White,
+    primaryContainer = BankNavyDark,
+    onPrimaryContainer = Color.White,
+    secondary = CyanAccent,
     onSecondary = Color.Black,
+    secondaryContainer = DarkSurfaceSubtle,
+    onSecondaryContainer = CyanAccent,
+    tertiary = LuxuryGold,
+    onTertiary = Color.Black,
     background = DarkBackground,
     onBackground = DarkOnSurface,
     surface = DarkSurface,
     onSurface = DarkOnSurface,
-    surfaceVariant = GlassCardDark
+    surfaceVariant = DarkSurfaceSubtle,
+    onSurfaceVariant = DarkOnSurfaceVariant,
+    outline = DarkBorder,
+    outlineVariant = DarkBorderSubtle,
+    error = ScorePoor,
+    onError = Color.White,
+    errorContainer = ScorePoorBg
 )
 
 private val LightColorScheme = lightColorScheme(
-    primary = OceanPrimary,
+    primary = BankNavyPrimary,
     onPrimary = Color.White,
-    secondary = OceanSecondary,
+    primaryContainer = ElectricBlueLight,
+    onPrimaryContainer = BankNavyDeep,
+    secondary = ElectricBlue,
     onSecondary = Color.White,
+    secondaryContainer = CyanAccentLight,
+    onSecondaryContainer = BankNavyPrimary,
+    tertiary = LuxuryGold,
+    onTertiary = Color.White,
     background = LightBackground,
     onBackground = LightOnSurface,
     surface = LightSurface,
     onSurface = LightOnSurface,
-    surfaceVariant = GlassCardLight
+    surfaceVariant = LightSurfaceSubtle,
+    onSurfaceVariant = LightOnSurfaceVariant,
+    outline = LightBorder,
+    outlineVariant = LightBorderSubtle,
+    error = ScorePoor,
+    onError = Color.White,
+    errorContainer = ScorePoorBg
 )
 
 @Composable

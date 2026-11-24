@@ -1,25 +1,32 @@
 package com.donald.fishcast.ui.components
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.material.icons.filled.Waves
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.donald.fishcast.R
 import com.donald.fishcast.domain.model.Fish
-import com.donald.fishcast.ui.theme.FishCastTheme
+import com.donald.fishcast.ui.theme.*
 
 @Composable
 fun FishCard(
@@ -28,10 +35,13 @@ fun FishCard(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val isDark = isSystemInDarkTheme()
+
     GlassCard(
         onClick = onClick,
         modifier = modifier.fillMaxWidth(),
-        cornerRadius = 20.dp
+        cornerRadius = 18.dp,
+        elevation = 2.dp
     ) {
         Row(
             modifier = Modifier
@@ -39,19 +49,26 @@ fun FishCard(
                 .padding(14.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            AsyncImage(
-                model = fish.imageUrl,
-                contentDescription = fish.getName(isIndonesian),
-                contentScale = ContentScale.Crop,
-                placeholder = painterResource(id = R.drawable.ic_launcher_foreground),
-                error = painterResource(id = R.drawable.ic_launcher_foreground),
+            // Fish Image Container
+            Box(
                 modifier = Modifier
-                    .size(92.dp)
-                    .clip(RoundedCornerShape(16.dp))
-            )
+                    .size(80.dp)
+                    .clip(RoundedCornerShape(14.dp))
+                    .background(if (isDark) DarkSurfaceSubtle else LightSurfaceSubtle)
+            ) {
+                AsyncImage(
+                    model = fish.imageUrl,
+                    contentDescription = fish.getName(isIndonesian),
+                    contentScale = ContentScale.Crop,
+                    placeholder = painterResource(id = R.drawable.ic_launcher_foreground),
+                    error = painterResource(id = R.drawable.ic_launcher_foreground),
+                    modifier = Modifier.fillMaxSize()
+                )
+            }
 
             Spacer(modifier = Modifier.width(14.dp))
 
+            // Fish Info
             Column(
                 modifier = Modifier.weight(1f)
             ) {
@@ -67,36 +84,66 @@ fun FishCard(
                 Text(
                     text = fish.scientificName,
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.primary,
-                    fontWeight = FontWeight.Medium,
+                    fontStyle = FontStyle.Italic,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
 
-                Spacer(modifier = Modifier.height(6.dp))
+                Spacer(modifier = Modifier.height(8.dp))
 
-                Text(
-                    text = "${stringResource(R.string.habitat)}: ${fish.getHabitat(isIndonesian)}",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.8f),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
+                // Tag Chips
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Surface(
+                        shape = RoundedCornerShape(8.dp),
+                        color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f)
+                    ) {
+                        Text(
+                            text = fish.getHabitat(isIndonesian),
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.primary,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.padding(horizontal = 7.dp, vertical = 3.dp)
+                        )
+                    }
 
-                Text(
-                    text = "${stringResource(R.string.depth)}: ${fish.depth}",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.secondary,
-                    fontWeight = FontWeight.Bold
-                )
+                    Surface(
+                        shape = RoundedCornerShape(8.dp),
+                        color = CyanAccent.copy(alpha = if (isDark) 0.2f else 0.12f)
+                    ) {
+                        Text(
+                            text = fish.depth,
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = if (isDark) CyanAccent else BankNavyMedium,
+                            modifier = Modifier.padding(horizontal = 7.dp, vertical = 3.dp)
+                        )
+                    }
+                }
             }
 
-            Icon(
-                imageVector = Icons.AutoMirrored.Filled.ArrowForward,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary.copy(alpha = 0.8f),
-                modifier = Modifier.size(20.dp)
-            )
+            Spacer(modifier = Modifier.width(8.dp))
+
+            // Forward Chevron in subtle rounded container
+            Box(
+                modifier = Modifier
+                    .size(32.dp)
+                    .clip(CircleShape)
+                    .background(if (isDark) DarkSurfaceSubtle else LightSurfaceSubtle),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = Icons.AutoMirrored.Filled.ArrowForward,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(16.dp)
+                )
+            }
         }
     }
 }

@@ -11,41 +11,61 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.donald.fishcast.ui.theme.GlassBorderDark
-import com.donald.fishcast.ui.theme.GlassBorderLight
-import com.donald.fishcast.ui.theme.GlassCardDark
-import com.donald.fishcast.ui.theme.GlassCardLight
+import com.donald.fishcast.ui.theme.DarkBorder
+import com.donald.fishcast.ui.theme.DarkSurface
+import com.donald.fishcast.ui.theme.LightBorder
+import com.donald.fishcast.ui.theme.LightSurface
 
 @Composable
 fun GlassCard(
     modifier: Modifier = Modifier,
-    cornerRadius: Dp = 24.dp,
+    cornerRadius: Dp = 20.dp,
+    elevation: Dp = 4.dp,
+    containerColor: Color? = null,
+    borderColor: Color? = null,
     isDarkTheme: Boolean = isSystemInDarkTheme(),
     onClick: (() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
-    val containerColor = if (isDarkTheme) GlassCardDark else GlassCardLight
-    val borderColor = if (isDarkTheme) GlassBorderDark else GlassBorderLight
+    val defaultContainerColor = containerColor ?: if (isDarkTheme) DarkSurface else LightSurface
+    val defaultBorderColor = borderColor ?: if (isDarkTheme) DarkBorder else LightBorder
+
+    val shape = RoundedCornerShape(cornerRadius)
 
     if (onClick != null) {
         Card(
             onClick = onClick,
-            modifier = modifier.clip(RoundedCornerShape(cornerRadius)),
-            colors = CardDefaults.cardColors(containerColor = containerColor),
-            border = BorderStroke(1.dp, borderColor),
-            elevation = CardDefaults.cardElevation(defaultElevation = 6.dp)
+            modifier = modifier
+                .shadow(
+                    elevation = elevation,
+                    shape = shape,
+                    ambientColor = if (isDarkTheme) Color.Black.copy(alpha = 0.5f) else Color(0x1A002244),
+                    spotColor = if (isDarkTheme) Color.Black.copy(alpha = 0.6f) else Color(0x14003865)
+                )
+                .clip(shape),
+            colors = CardDefaults.cardColors(containerColor = defaultContainerColor),
+            border = BorderStroke(1.dp, defaultBorderColor),
+            shape = shape
         ) {
             Column { content() }
         }
     } else {
         Card(
-            modifier = modifier.clip(RoundedCornerShape(cornerRadius)),
-            colors = CardDefaults.cardColors(containerColor = containerColor),
-            border = BorderStroke(1.dp, borderColor),
-            elevation = CardDefaults.cardElevation(defaultElevation = 6.dp)
+            modifier = modifier
+                .shadow(
+                    elevation = elevation,
+                    shape = shape,
+                    ambientColor = if (isDarkTheme) Color.Black.copy(alpha = 0.5f) else Color(0x1A002244),
+                    spotColor = if (isDarkTheme) Color.Black.copy(alpha = 0.6f) else Color(0x14003865)
+                )
+                .clip(shape),
+            colors = CardDefaults.cardColors(containerColor = defaultContainerColor),
+            border = BorderStroke(1.dp, defaultBorderColor),
+            shape = shape
         ) {
             Column { content() }
         }
