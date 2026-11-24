@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="160dp"
+    android:height="160dp"
+    android:viewportWidth="160"
+    android:viewportHeight="160">
+
+    <!-- Outer Glow Circle -->
+    <path
+        android:fillColor="#26FFFFFF"
+        android:pathData="M80,80m-70,0a70,70 0,1 1,140 0a70,70 0,1 1,-140 0" />
+
+    <!-- Inner Circle -->
+    <path
+        android:fillColor="#33FFFFFF"
+        android:pathData="M80,80m-52,0a52,52 0,1 1,104 0a52,52 0,1 1,-104 0" />
+
+    <!-- Ring Outline -->
+    <path
+        android:strokeColor="#80E5A93C"
+        android:strokeWidth="2"
+        android:pathData="M80,80m-42,0a42,42 0,1 1,84 0a42,42 0,1 1,-84 0" />
+
+    <!-- Nautical Compass Points - North (Gold) -->
+    <path
+        android:fillColor="#FFE5A93C"
+        android:pathData="M80,38 L88,76 L80,72 Z" />
+    <path
+        android:fillColor="#FFFFD56B"
+        android:pathData="M80,38 L72,76 L80,72 Z" />
+
+    <!-- South Point (Silver / White) -->
+    <path
+        android:fillColor="#CCFFFFFF"
+        android:pathData="M80,122 L72,84 L80,88 Z" />
+    <path
+        android:fillColor="#80FFFFFF"
+        android:pathData="M80,122 L88,84 L80,88 Z" />
+
+    <!-- East Point -->
+    <path
+        android:fillColor="#E6FFFFFF"
+        android:pathData="M122,80 L84,72 L88,80 Z" />
+    <path
+        android:fillColor="#99FFFFFF"
+        android:pathData="M122,80 L84,88 L88,80 Z" />
+
+    <!-- West Point -->
+    <path
+        android:fillColor="#E6FFFFFF"
+        android:pathData="M38,80 L76,88 L72,80 Z" />
+    <path
+        android:fillColor="#99FFFFFF"
+        android:pathData="M38,80 L76,72 L72,80 Z" />
+
+    <!-- Center Compass Pin -->
+    <path
+        android:fillColor="#FFE5A93C"
+        android:pathData="M80,80m-6,0a6,6 0,1 1,12 0a6,6 0,1 1,-12 0" />
+
+</vector>
