@@ -5,7 +5,7 @@
     <!-- Navigation -->
     <string name="nav_home">Home</string>
     <string name="nav_weather">Weather</string>
-    <string name="nav_encyclopedia">Fish Guide</string>
+    <string name="nav_encyclopedia">Guide</string>
     <string name="nav_settings">Settings</string>
 
     <!-- Home Dashboard -->

@@ -31,10 +31,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -56,7 +59,8 @@ sealed class BottomNavItem(
 @Composable
 fun FishCastBottomNavigationBar(
     currentRoute: String?,
-    onNavigate: (String) -> Unit
+    onNavigate: (String) -> Unit,
+    modifier: Modifier = Modifier
 ) {
     val items = listOf(
         BottomNavItem.Home,
@@ -66,102 +70,132 @@ fun FishCastBottomNavigationBar(
     )
 
     val isDark = LocalIsDarkTheme.current
+    val navSurfaceColor = if (isDark) DarkSurface else LightSurface
+    val navBorderColor = if (isDark) DarkBorder else LightBorder
 
-    Surface(
-        color = if (isDark) DarkSurface else LightSurface,
-        border = BorderStroke(1.dp, if (isDark) DarkBorder else LightBorder),
-        shadowElevation = 16.dp,
-        modifier = Modifier.fillMaxWidth()
+    Column(
+        modifier = modifier.fillMaxWidth()
     ) {
-        Row(
+        // Soft Transparent Gradient Scrim
+        // Eliminates the harsh cutting rectangle above navbar, giving a silky smooth fade transition to scrolling content
+        Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .navigationBarsPadding()
-                .padding(vertical = 8.dp, horizontal = 12.dp),
-            horizontalArrangement = Arrangement.SpaceAround,
-            verticalAlignment = Alignment.CenterVertically
+                .height(24.dp)
+                .background(
+                    Brush.verticalGradient(
+                        colors = listOf(
+                            Color.Transparent,
+                            navSurfaceColor.copy(alpha = 0.5f),
+                            navSurfaceColor
+                        )
+                    )
+                )
+        )
+
+        // Main Navigation Bar Dock
+        Surface(
+            color = navSurfaceColor,
+            border = BorderStroke(1.dp, navBorderColor),
+            shadowElevation = 8.dp,
+            modifier = Modifier.fillMaxWidth()
         ) {
-            items.forEach { item ->
-                val selected = currentRoute == item.route
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .navigationBarsPadding()
+                    .padding(vertical = 6.dp, horizontal = 4.dp),
+                horizontalArrangement = Arrangement.SpaceEvenly,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                items.forEach { item ->
+                    val selected = currentRoute == item.route
 
-                val iconColor by animateColorAsState(
-                    targetValue = if (selected) {
-                        if (isDark) LuxuryGold else BankNavyPrimary
-                    } else {
-                        if (isDark) DarkOnSurfaceVariant else LightOnSurfaceVariant
-                    },
-                    animationSpec = tween(durationMillis = 250, easing = FastOutSlowInEasing),
-                    label = "iconColor"
-                )
+                    val iconColor by animateColorAsState(
+                        targetValue = if (selected) {
+                            if (isDark) LuxuryGold else BankNavyPrimary
+                        } else {
+                            if (isDark) DarkOnSurfaceVariant else LightOnSurfaceVariant
+                        },
+                        animationSpec = tween(durationMillis = 200, easing = FastOutSlowInEasing),
+                        label = "iconColor"
+                    )
 
-                val textColor by animateColorAsState(
-                    targetValue = if (selected) {
-                        if (isDark) Color.White else BankNavyPrimary
-                    } else {
-                        if (isDark) DarkOnSurfaceVariant else LightOnSurfaceVariant
-                    },
-                    animationSpec = tween(durationMillis = 250, easing = FastOutSlowInEasing),
-                    label = "textColor"
-                )
+                    val textColor by animateColorAsState(
+                        targetValue = if (selected) {
+                            if (isDark) Color.White else BankNavyPrimary
+                        } else {
+                            if (isDark) DarkOnSurfaceVariant else LightOnSurfaceVariant
+                        },
+                        animationSpec = tween(durationMillis = 200, easing = FastOutSlowInEasing),
+                        label = "textColor"
+                    )
 
-                val scale by animateFloatAsState(
-                    targetValue = if (selected) 1.08f else 1.0f,
-                    animationSpec = tween(durationMillis = 250, easing = FastOutSlowInEasing),
-                    label = "scale"
-                )
+                    val scale by animateFloatAsState(
+                        targetValue = if (selected) 1.05f else 1.0f,
+                        animationSpec = tween(durationMillis = 200, easing = FastOutSlowInEasing),
+                        label = "scale"
+                    )
 
-                val interactionSource = remember { MutableInteractionSource() }
+                    val interactionSource = remember { MutableInteractionSource() }
 
-                Column(
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center,
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(12.dp))
-                        .clickable(
-                            interactionSource = interactionSource,
-                            indication = null
-                        ) {
-                            onNavigate(item.route)
-                        }
-                        .padding(horizontal = 16.dp, vertical = 6.dp)
-                ) {
-                    Box(
-                        contentAlignment = Alignment.Center,
-                        modifier = Modifier.scale(scale)
+                    // Each item takes exactly 25% (weight(1f)) to prevent wrapping or pushing down
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center,
+                        modifier = Modifier
+                            .weight(1f)
+                            .clip(RoundedCornerShape(10.dp))
+                            .clickable(
+                                interactionSource = interactionSource,
+                                indication = null
+                            ) {
+                                onNavigate(item.route)
+                            }
+                            .padding(vertical = 4.dp, horizontal = 2.dp)
                     ) {
-                        Icon(
-                            imageVector = if (selected) item.selectedIcon else item.unselectedIcon,
-                            contentDescription = stringResource(item.titleRes),
-                            tint = iconColor,
-                            modifier = Modifier.size(24.dp)
+                        Box(
+                            contentAlignment = Alignment.Center,
+                            modifier = Modifier.scale(scale)
+                        ) {
+                            Icon(
+                                imageVector = if (selected) item.selectedIcon else item.unselectedIcon,
+                                contentDescription = stringResource(item.titleRes),
+                                tint = iconColor,
+                                modifier = Modifier.size(22.dp)
+                            )
+                        }
+
+                        Spacer(modifier = Modifier.height(3.dp))
+
+                        // Label is strictly single-line, center-aligned, with ellipsis prevention of overflow
+                        Text(
+                            text = stringResource(item.titleRes),
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                            fontSize = 11.sp,
+                            color = textColor,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            textAlign = TextAlign.Center
+                        )
+
+                        Spacer(modifier = Modifier.height(2.dp))
+
+                        // Sleek Active Indicator Dot
+                        Box(
+                            modifier = Modifier
+                                .size(width = if (selected) 14.dp else 0.dp, height = 2.5.dp)
+                                .clip(CircleShape)
+                                .background(
+                                    if (selected) {
+                                        if (isDark) LuxuryGold else BankNavyPrimary
+                                    } else {
+                                        Color.Transparent
+                                    }
+                                )
                         )
                     }
-
-                    Spacer(modifier = Modifier.height(4.dp))
-
-                    Text(
-                        text = stringResource(item.titleRes),
-                        style = MaterialTheme.typography.labelSmall,
-                        fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-                        fontSize = 11.sp,
-                        color = textColor
-                    )
-
-                    Spacer(modifier = Modifier.height(2.dp))
-
-                    // Sleek Banking Active Indicator Dot
-                    Box(
-                        modifier = Modifier
-                            .size(width = if (selected) 16.dp else 0.dp, height = 3.dp)
-                            .clip(CircleShape)
-                            .background(
-                                if (selected) {
-                                    if (isDark) LuxuryGold else BankNavyPrimary
-                                } else {
-                                    Color.Transparent
-                                }
-                            )
-                    )
                 }
             }
         }

@@ -5,7 +5,7 @@
     <!-- Navigation -->
     <string name="nav_home">Beranda</string>
     <string name="nav_weather">Cuaca</string>
-    <string name="nav_encyclopedia">Panduan Ikan</string>
+    <string name="nav_encyclopedia">Panduan</string>
     <string name="nav_settings">Pengaturan</string>
 
     <!-- Home Dashboard -->

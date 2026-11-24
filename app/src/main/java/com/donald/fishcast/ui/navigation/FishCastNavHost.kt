@@ -1,11 +1,12 @@
 package com.donald.fishcast.ui.navigation
 
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
@@ -14,7 +15,6 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import com.donald.fishcast.data.local.AppThemeMode
 import com.donald.fishcast.ui.components.BottomNavItem
 import com.donald.fishcast.ui.components.FishCastBottomNavigationBar
 import com.donald.fishcast.ui.screens.*
@@ -42,34 +42,18 @@ fun FishCastMainContainer(
         BottomNavItem.Settings.route
     )
 
-    Scaffold(
-        contentWindowInsets = WindowInsets(0, 0, 0, 0),
-        bottomBar = {
-            if (showBottomBar) {
-                FishCastBottomNavigationBar(
-                    currentRoute = currentRoute,
-                    onNavigate = { route ->
-                        navController.navigate(route) {
-                            popUpTo(BottomNavItem.Home.route) {
-                                saveState = true
-                            }
-                            launchSingleTop = true
-                            restoreState = true
-                        }
-                    }
-                )
-            }
-        }
-    ) { innerPadding ->
+    // Full-bleed layout: content flows naturally all the way down, smoothly transitioning
+    // underneath the bottom navigation bar and its soft transparent gradient scrim.
+    Box(modifier = Modifier.fillMaxSize()) {
         NavHost(
             navController = navController,
             startDestination = BottomNavItem.Home.route,
-            modifier = Modifier.padding(innerPadding)
+            modifier = Modifier.fillMaxSize()
         ) {
             composable("splash") {
                 SplashScreen(
                     onSplashFinished = {
-                        navController.navigate("home") {
+                        navController.navigate(BottomNavItem.Home.route) {
                             popUpTo("splash") { inclusive = true }
                         }
                     }
@@ -109,11 +93,11 @@ fun FishCastMainContainer(
                 FishEncyclopediaScreen(
                     uiState = uiState,
                     isIndonesian = isIndonesian,
-                    onSearchQueryChanged = { query ->
-                        fishEncyclopediaViewModel.onSearchQueryChanged(query, isIndonesian)
-                    },
                     onFishClick = { fishId ->
                         navController.navigate("fish_detail/$fishId")
+                    },
+                    onSearchQueryChanged = { query ->
+                        fishEncyclopediaViewModel.onSearchQueryChanged(query)
                     }
                 )
             }
@@ -124,7 +108,6 @@ fun FishCastMainContainer(
             ) { backStackEntry ->
                 val fishId = backStackEntry.arguments?.getString("fishId") ?: ""
                 fishDetailViewModel.loadFish(fishId)
-
                 val uiState by fishDetailViewModel.uiState.collectAsState()
                 FishDetailScreen(
                     uiState = uiState,
@@ -134,15 +117,37 @@ fun FishCastMainContainer(
             }
 
             composable(BottomNavItem.Settings.route) {
+                val currentLanguage by settingsViewModel.currentLanguage.collectAsState()
                 val currentThemeMode by settingsViewModel.currentThemeMode.collectAsState()
                 SettingsScreen(
-                    currentLanguage = language,
+                    currentLanguage = currentLanguage,
                     currentThemeMode = currentThemeMode,
                     onLanguageSelected = { lang ->
                         settingsViewModel.setLanguage(lang)
                     },
-                    onThemeModeSelected = { mode ->
-                        settingsViewModel.setThemeMode(mode)
+                    onThemeModeSelected = { theme ->
+                        settingsViewModel.setThemeMode(theme)
+                    }
+                )
+            }
+        }
+
+        if (showBottomBar) {
+            Box(
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .fillMaxWidth()
+            ) {
+                FishCastBottomNavigationBar(
+                    currentRoute = currentRoute,
+                    onNavigate = { route ->
+                        navController.navigate(route) {
+                            popUpTo(BottomNavItem.Home.route) {
+                                saveState = true
+                            }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
                     }
                 )
             }
