@@ -1,30 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <path android:pathData="M31,63.928c0,0 6.4,-11 12.1,-13.1c7.2,-2.6 26,-1.4 26,-1.4l38.1,38.1L107,108.928l-32,-1L31,63.928z">
+
+    <!-- 3D Shadow underneath the emblem -->
+    <path
+        android:pathData="M54,56m-24,0a24,24 0,1 1,48 0a24,24 0,1 1,-48 0"
+        android:fillColor="#33000000" />
+
+    <!-- Outer Frosted Circle Backing -->
+    <path
+        android:pathData="M54,54m-26,0a26,26 0,1 1,52 0a26,26 0,1 1,-52 0"
+        android:fillColor="#22FFFFFF"
+        android:strokeColor="#66E5A93C"
+        android:strokeWidth="1.5" />
+
+    <!-- Compass Star - North Point (Gold) -->
+    <path
+        android:pathData="M54,32 L58,52 L54,50 Z"
+        android:fillColor="#FFE5A93C" />
+    <path
+        android:pathData="M54,32 L50,52 L54,50 Z"
+        android:fillColor="#FFFFD56B" />
+
+    <!-- Compass Star - South Point (Silver/White) -->
+    <path
+        android:pathData="M54,76 L50,56 L54,58 Z"
+        android:fillColor="#CCFFFFFF" />
+    <path
+        android:pathData="M54,76 L58,56 L54,58 Z"
+        android:fillColor="#80FFFFFF" />
+
+    <!-- Compass Star - East Point -->
+    <path
+        android:pathData="M76,54 L56,50 L58,54 Z"
+        android:fillColor="#E6FFFFFF" />
+    <path
+        android:pathData="M76,54 L56,58 L58,54 Z"
+        android:fillColor="#99FFFFFF" />
+
+    <!-- Compass Star - West Point -->
+    <path
+        android:pathData="M32,54 L52,58 L50,54 Z"
+        android:fillColor="#E6FFFFFF" />
+    <path
+        android:pathData="M32,54 L52,50 L50,54 Z"
+        android:fillColor="#99FFFFFF" />
+
+    <!-- Leaping Fish Silhouette (Streamlined, Banking Brand Style) -->
+    <!-- Fish Body with Gradient Shimmer -->
+    <path
+        android:pathData="M42,65 C43,55 50,44 64,41 C73,39 77,44 76,47 C69,47 62,50 56,57 C52,62 48,66 42,65 Z">
         <aapt:attr name="android:fillColor">
             <gradient
-                android:endX="85.84757"
-                android:endY="92.4963"
-                android:startX="42.9492"
-                android:startY="49.59793"
+                android:startX="42"
+                android:startY="65"
+                android:endX="76"
+                android:endY="41"
                 android:type="linear">
-                <item
-                    android:color="#44000000"
-                    android:offset="0.0" />
-                <item
-                    android:color="#00000000"
-                    android:offset="1.0" />
+                <item android:color="#FFFFFFFF" android:offset="0.0" />
+                <item android:color="#FFE8F2FF" android:offset="0.6" />
+                <item android:color="#FFD4E5FF" android:offset="1.0" />
             </gradient>
         </aapt:attr>
     </path>
+
+    <!-- Fish Tail Fin (Gold Accent) -->
     <path
-        android:fillColor="#FFFFFF"
-        android:fillType="nonZero"
-        android:pathData="M65.3,45.828l3.8,-6.6c0.2,-0.4 0.1,-0.9 -0.3,-1.1c-0.4,-0.2 -0.9,-0.1 -1.1,0.3l-3.9,6.7c-6.3,-2.8 -13.4,-2.8 -19.7,0l-3.9,-6.7c-0.2,-0.4 -0.7,-0.5 -1.1,-0.3C38.8,38.328 38.7,38.828 38.9,39.228l3.8,6.6C36.2,49.428 31.7,56.028 31,63.928h46C76.3,56.028 71.8,49.428 65.3,45.828zM43.4,57.328c-0.8,0 -1.5,-0.5 -1.8,-1.2c-0.3,-0.7 -0.1,-1.5 0.4,-2.1c0.5,-0.5 1.4,-0.7 2.1,-0.4c0.7,0.3 1.2,1 1.2,1.8C45.3,56.528 44.5,57.328 43.4,57.328L43.4,57.328zM64.6,57.328c-0.8,0 -1.5,-0.5 -1.8,-1.2s-0.1,-1.5 0.4,-2.1c0.5,-0.5 1.4,-0.7 2.1,-0.4c0.7,0.3 1.2,1 1.2,1.8C66.5,56.528 65.6,57.328 64.6,57.328L64.6,57.328z"
-        android:strokeWidth="1"
-        android:strokeColor="#00000000" />
+        android:pathData="M42,65 C39,63 35,60 33,63 C36,66 38,68 39,71 C41,71 42,68 42,65 Z"
+        android:fillColor="#FFE5A93C" />
+    <path
+        android:pathData="M42,65 C38,66 35,68 34,71 C38,72 40,70 42,65 Z"
+        android:fillColor="#FFFFD56B" />
+
+    <!-- Fish Dorsal Fin (Gold Accent) -->
+    <path
+        android:pathData="M56,45 C59,42 63,41 65,42 C63,44 60,46 56,48 Z"
+        android:fillColor="#FFE5A93C" />
+
+    <!-- Fish Eye (Gold Sapphire Dot) -->
+    <path
+        android:pathData="M70,44m-1.2,0a1.2,1.2 0,1 1,2.4 0a1.2,1.2 0,1 1,-2.4 0"
+        android:fillColor="#FFE5A93C" />
+
+    <!-- Ocean Crest Wave Underneath (Cyan) -->
+    <path
+        android:pathData="M36,68 C43,64 51,69 58,66 C64,63 69,65 74,68 C70,66 65,65 60,67 C53,70 45,66 36,68 Z"
+        android:fillColor="#FF00B4D8" />
+
+    <!-- Central Compass Jewel Pin (Gold) -->
+    <path
+        android:pathData="M54,54m-3.5,0a3.5,3.5 0,1 1,7 0a3.5,3.5 0,1 1,-7 0"
+        android:fillColor="#FFE5A93C" />
+    <path
+        android:pathData="M54,54m-1.8,0a1.8,1.8 0,1 1,3.6 0a1.8,1.8 0,1 1,-3.6 0"
+        android:fillColor="#FFFFFFFF" />
+
 </vector>
