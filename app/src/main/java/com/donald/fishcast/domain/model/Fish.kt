@@ -17,11 +17,15 @@ data class Fish(
     val imageUrl: String,
     val minTemp: Double,
     val maxTemp: Double,
-    val maxWaveHeight: Double
+    val maxWaveHeight: Double,
+    val commonLocationsEn: List<String> = emptyList(),
+    val commonLocationsId: List<String> = emptyList()
 ) {
     fun getName(isIndonesian: Boolean = true): String = if (isIndonesian) nameId else nameEn
     fun getHabitat(isIndonesian: Boolean = true): String = if (isIndonesian) habitatId else habitatEn
     fun getBestTime(isIndonesian: Boolean = true): String = if (isIndonesian) bestTimeId else bestTimeEn
     fun getRecommendedBait(isIndonesian: Boolean = true): String = if (isIndonesian) recommendedBaitId else recommendedBaitEn
     fun getDescription(isIndonesian: Boolean = true): String = if (isIndonesian) descriptionId else descriptionEn
+    fun getCommonLocations(isIndonesian: Boolean = true): List<String> =
+        if (isIndonesian) commonLocationsId else commonLocationsEn
 }

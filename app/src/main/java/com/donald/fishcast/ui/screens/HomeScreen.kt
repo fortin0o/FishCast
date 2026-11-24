@@ -1,9 +1,12 @@
 package com.donald.fishcast.ui.screens
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -16,11 +19,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil.compose.AsyncImage
 import com.donald.fishcast.R
 import com.donald.fishcast.domain.model.*
 import com.donald.fishcast.ui.components.*
@@ -46,9 +53,9 @@ fun HomeScreen(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(paddingValues)
+                .padding(bottom = paddingValues.calculateBottomPadding())
         ) {
-            // Immersive Top Gradient Header
+            // Elegant Hero Header Gradient Background
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -57,21 +64,26 @@ fun HomeScreen(
             )
 
             if (uiState.isLoading) {
-                Column(
+                Box(
                     modifier = Modifier.fillMaxSize(),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center
+                    contentAlignment = Alignment.Center
                 ) {
-                    CircularProgressIndicator(
-                        color = Color.White,
-                        strokeWidth = 4.dp
-                    )
-                    Spacer(modifier = Modifier.height(16.dp))
-                    Text(
-                        text = stringResource(R.string.loading),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = Color.White.copy(alpha = 0.9f)
-                    )
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center
+                    ) {
+                        CircularProgressIndicator(
+                            color = LuxuryGold,
+                            strokeWidth = 3.dp
+                        )
+                        Spacer(modifier = Modifier.height(16.dp))
+                        Text(
+                            text = stringResource(R.string.loading),
+                            style = MaterialTheme.typography.bodyMedium,
+                            fontWeight = FontWeight.Medium,
+                            color = Color.White
+                        )
+                    }
                 }
             } else {
                 LazyColumn(
@@ -79,49 +91,53 @@ fun HomeScreen(
                     contentPadding = PaddingValues(16.dp),
                     verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
-                    // Header Area (Greeting & Refresh Action)
+                    // Header Bar with App Logo / Title & Refresh Button
                     item {
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(top = 8.dp, bottom = 16.dp),
+                                .statusBarsPadding()
+                                .padding(vertical = 8.dp),
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Column {
                                 Text(
-                                    text = if (isIndonesian) "Halo, Angler 🎣" else "Hello, Angler 🎣",
-                                    fontSize = 24.sp,
+                                    text = stringResource(R.string.app_name),
+                                    style = MaterialTheme.typography.headlineMedium,
                                     fontWeight = FontWeight.ExtraBold,
-                                    color = Color.White
+                                    color = Color.White,
+                                    letterSpacing = 0.5.sp
                                 )
                                 Text(
-                                    text = if (isIndonesian) "Pantau kondisi laut & target ikan" else "Monitor sea conditions & fish targets",
+                                    text = stringResource(R.string.app_tagline),
                                     style = MaterialTheme.typography.bodySmall,
-                                    color = Color.White.copy(alpha = 0.8f)
+                                    color = Color.White.copy(alpha = 0.85f)
                                 )
                             }
 
-                            // Refresh Button in frosted glass circle
+                            // Refresh button with luxury banking squircle style
                             Surface(
-                                onClick = onRefresh,
-                                shape = CircleShape,
-                                color = Color.White.copy(alpha = 0.18f),
-                                contentColor = Color.White,
-                                modifier = Modifier.size(40.dp)
+                                shape = RoundedCornerShape(12.dp),
+                                color = Color.White.copy(alpha = 0.2f),
+                                border = androidx.compose.foundation.BorderStroke(1.dp, Color.White.copy(alpha = 0.35f)),
+                                modifier = Modifier
+                                    .size(40.dp)
+                                    .clickable { onRefresh() }
                             ) {
                                 Box(contentAlignment = Alignment.Center) {
                                     Icon(
                                         imageVector = Icons.Default.Refresh,
-                                        contentDescription = stringResource(R.string.retry),
-                                        modifier = Modifier.size(24.dp)
+                                        contentDescription = "Muat Ulang",
+                                        tint = Color.White,
+                                        modifier = Modifier.size(20.dp)
                                     )
                                 }
                             }
                         }
                     }
 
-                    // Location Header Selector (Embedded in gradient)
+                    // Location Selector Card
                     item {
                         LocationHeader(
                             selectedLocation = uiState.selectedLocation,
@@ -131,14 +147,16 @@ fun HomeScreen(
                         )
                     }
 
-                    // Error Message (if any)
-                    uiState.errorMessage?.let {
+                    // Offline Error Warning Banner if applicable
+                    uiState.errorMessage?.let { error ->
                         item {
-                            Card(
-                                colors = CardDefaults.cardColors(
-                                    containerColor = MaterialTheme.colorScheme.errorContainer
+                            Surface(
+                                shape = RoundedCornerShape(12.dp),
+                                color = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.85f),
+                                border = androidx.compose.foundation.BorderStroke(
+                                    1.dp,
+                                    MaterialTheme.colorScheme.error.copy(alpha = 0.4f)
                                 ),
-                                shape = RoundedCornerShape(16.dp),
                                 modifier = Modifier.fillMaxWidth()
                             ) {
                                 Row(
@@ -148,31 +166,111 @@ fun HomeScreen(
                                     Icon(
                                         imageVector = Icons.Default.Info,
                                         contentDescription = null,
-                                        tint = MaterialTheme.colorScheme.onErrorContainer
+                                        tint = MaterialTheme.colorScheme.error,
+                                        modifier = Modifier.size(20.dp)
                                     )
-                                    Spacer(modifier = Modifier.width(8.dp))
+                                    Spacer(modifier = Modifier.width(12.dp))
                                     Text(
                                         text = stringResource(R.string.error_offline),
                                         style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onErrorContainer,
-                                        modifier = Modifier.weight(1f)
+                                        color = MaterialTheme.colorScheme.onErrorContainer
                                     )
-                                    TextButton(onClick = onRefresh) {
-                                        Text(
-                                            text = stringResource(R.string.retry),
-                                            fontWeight = FontWeight.Bold,
-                                            color = MaterialTheme.colorScheme.onErrorContainer
-                                        )
-                                    }
                                 }
                             }
                         }
                     }
 
-                    // Hero Score Card (Titanium / Cobalt Card)
+                    // Fishing Score Card
                     uiState.fishingScore?.let { score ->
                         item {
                             FishingScoreCard(fishingScore = score)
+                        }
+                    }
+
+                    // Spot-Specific Fish Section (Ikan Khas di Spot Ini)
+                    if (uiState.spotFish.isNotEmpty()) {
+                        item {
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(top = 8.dp)
+                            ) {
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Column(modifier = Modifier.weight(1f)) {
+                                        Text(
+                                            text = if (isIndonesian) "IKAN KHAS SPOT INI" else "SPOT TARGET SPECIES",
+                                            style = MaterialTheme.typography.labelSmall,
+                                            fontWeight = FontWeight.Bold,
+                                            color = MaterialTheme.colorScheme.primary,
+                                            letterSpacing = 1.sp
+                                        )
+                                        Text(
+                                            text = if (isIndonesian) "Spesies Populer di ${uiState.selectedLocation.getName(isIndonesian)}" else "Popular at ${uiState.selectedLocation.getName(isIndonesian)}",
+                                            style = MaterialTheme.typography.titleMedium,
+                                            fontWeight = FontWeight.Bold,
+                                            color = MaterialTheme.colorScheme.onSurface,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis
+                                        )
+                                    }
+                                }
+
+                                Spacer(modifier = Modifier.height(12.dp))
+
+                                LazyRow(
+                                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                                    modifier = Modifier.fillMaxWidth()
+                                ) {
+                                    items(uiState.spotFish, key = { it.id }) { fish ->
+                                        Surface(
+                                            shape = RoundedCornerShape(16.dp),
+                                            color = if (isDark) DarkSurfaceSubtle else LightSurfaceSubtle,
+                                            border = BorderStroke(1.dp, if (isDark) DarkBorder else LightBorder),
+                                            modifier = Modifier
+                                                .width(150.dp)
+                                                .clickable { onFishClick(fish.id) }
+                                        ) {
+                                            Column(modifier = Modifier.padding(12.dp)) {
+                                                Box(
+                                                    modifier = Modifier
+                                                        .fillMaxWidth()
+                                                        .height(88.dp)
+                                                        .clip(RoundedCornerShape(12.dp))
+                                                        .background(if (isDark) DarkSurface else LightSurface)
+                                                ) {
+                                                    AsyncImage(
+                                                        model = fish.imageUrl,
+                                                        contentDescription = fish.getName(isIndonesian),
+                                                        contentScale = ContentScale.Crop,
+                                                        placeholder = painterResource(id = R.drawable.ic_launcher_foreground),
+                                                        error = painterResource(id = R.drawable.ic_launcher_foreground),
+                                                        modifier = Modifier.fillMaxSize()
+                                                    )
+                                                }
+                                                Spacer(modifier = Modifier.height(8.dp))
+                                                Text(
+                                                    text = fish.getName(isIndonesian),
+                                                    style = MaterialTheme.typography.titleSmall,
+                                                    fontWeight = FontWeight.Bold,
+                                                    color = MaterialTheme.colorScheme.onSurface,
+                                                    maxLines = 1,
+                                                    overflow = TextOverflow.Ellipsis
+                                                )
+                                                Spacer(modifier = Modifier.height(2.dp))
+                                                Text(
+                                                    text = fish.depth,
+                                                    style = MaterialTheme.typography.labelSmall,
+                                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                                )
+                                            }
+                                        }
+                                    }
+                                }
+                            }
                         }
                     }
 
@@ -278,11 +376,11 @@ fun HomeScreenPreview() {
             bestTimeId = "Pagi Hari",
             recommendedBaitEn = "Squid",
             recommendedBaitId = "Cumi-cumi",
-            descriptionEn = "Prized reef fish.",
-            descriptionId = "Ikan karang primadona.",
+            descriptionEn = "Prized reef fish",
+            descriptionId = "Ikan karang primadona",
             imageUrl = "",
             minTemp = 24.0,
-            maxTemp = 31.0,
+            maxTemp = 30.0,
             maxWaveHeight = 1.5
         )
     )
@@ -295,9 +393,9 @@ fun HomeScreenPreview() {
                 weather = sampleWeather,
                 marine = sampleMarine,
                 fishingScore = sampleScore,
-                recommendedFish = sampleFish
+                recommendedFish = sampleFish,
+                spotFish = sampleFish
             ),
-            isIndonesian = true,
             onLocationSelected = {},
             onRefresh = {},
             onFishClick = {},

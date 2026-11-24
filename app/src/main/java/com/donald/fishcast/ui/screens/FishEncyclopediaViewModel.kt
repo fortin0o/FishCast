@@ -41,7 +41,8 @@ class FishEncyclopediaViewModel(
             val filtered = all.filter { fish ->
                 fish.getName(isIndonesian).lowercase().contains(lower) ||
                         fish.scientificName.lowercase().contains(lower) ||
-                        fish.getHabitat(isIndonesian).lowercase().contains(lower)
+                        fish.getHabitat(isIndonesian).lowercase().contains(lower) ||
+                        fish.getCommonLocations(isIndonesian).any { it.lowercase().contains(lower) }
             }
             _uiState.value = _uiState.value.copy(filteredFish = filtered)
         }

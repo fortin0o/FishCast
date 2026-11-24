@@ -9,6 +9,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Place
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Thermostat
 import androidx.compose.material.icons.filled.VerticalAlignBottom
@@ -239,6 +240,59 @@ fun FishDetailScreen(
                                     color = MaterialTheme.colorScheme.onSurface,
                                     lineHeight = 24.sp
                                 )
+                            }
+                        }
+
+                        // Best Fishing Spots in Indonesia
+                        val commonLocations = fish.getCommonLocations(isIndonesian)
+                        if (commonLocations.isNotEmpty()) {
+                            GlassCard(
+                                modifier = Modifier.fillMaxWidth(),
+                                cornerRadius = 24.dp,
+                                elevation = 4.dp
+                            ) {
+                                Column(modifier = Modifier.padding(24.dp)) {
+                                    Text(
+                                        text = if (isIndonesian) "SPOT POPULER DI INDONESIA" else "TOP FISHING SPOTS IN INDONESIA",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        fontWeight = FontWeight.Bold,
+                                        color = MaterialTheme.colorScheme.primary,
+                                        letterSpacing = 1.sp
+                                    )
+                                    Spacer(modifier = Modifier.height(16.dp))
+                                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        commonLocations.forEach { locName ->
+                                            Surface(
+                                                shape = RoundedCornerShape(12.dp),
+                                                color = if (isDark) DarkSurfaceSubtle else LightSurfaceSubtle,
+                                                border = androidx.compose.foundation.BorderStroke(
+                                                    1.dp,
+                                                    if (isDark) DarkBorder else LightBorder
+                                                ),
+                                                modifier = Modifier.fillMaxWidth()
+                                            ) {
+                                                Row(
+                                                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
+                                                    verticalAlignment = Alignment.CenterVertically
+                                                ) {
+                                                    Icon(
+                                                        imageVector = Icons.Default.Place,
+                                                        contentDescription = null,
+                                                        tint = MaterialTheme.colorScheme.primary,
+                                                        modifier = Modifier.size(18.dp)
+                                                    )
+                                                    Spacer(modifier = Modifier.width(12.dp))
+                                                    Text(
+                                                        text = locName,
+                                                        style = MaterialTheme.typography.bodyMedium,
+                                                        fontWeight = FontWeight.SemiBold,
+                                                        color = MaterialTheme.colorScheme.onSurface
+                                                    )
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
                             }
                         }
 

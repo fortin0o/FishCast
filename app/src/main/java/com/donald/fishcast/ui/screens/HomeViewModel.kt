@@ -20,6 +20,7 @@ data class HomeUiState(
     val marine: MarineInfo? = null,
     val fishingScore: FishingScore? = null,
     val recommendedFish: List<Fish> = emptyList(),
+    val spotFish: List<Fish> = emptyList(),
     val errorMessage: String? = null
 )
 
@@ -49,7 +50,8 @@ class HomeViewModel(
                 val weather = weatherResult.data ?: WeatherInfo(28.5, 1, 12.0, 120, 75)
                 val marine = marineResult.data ?: MarineInfo(0.6, 28.0, 5.5, 135)
                 val score = calculateFishingScoreUseCase(weather, marine)
-                val recommended = fishRepository.getRecommendedFish(weather, marine)
+                val recommended = fishRepository.getRecommendedFish(weather, marine, location)
+                val spotFishList = fishRepository.getFishForLocation(location)
 
                 val errorMsg = if (weatherResult is Resource.Error) weatherResult.message else if (marineResult is Resource.Error) marineResult.message else null
 
@@ -59,22 +61,26 @@ class HomeViewModel(
                     marine = marine,
                     fishingScore = score,
                     recommendedFish = recommended,
+                    spotFish = spotFishList,
                     errorMessage = errorMsg
                 )
             }
 
             // Fallback ensure state is ready even if network timed out
             if (_uiState.value.isLoading) {
+                val location = _uiState.value.selectedLocation
                 val weather = WeatherInfo(28.5, 1, 12.0, 120, 75)
                 val marine = MarineInfo(0.6, 28.0, 5.5, 135)
                 val score = calculateFishingScoreUseCase(weather, marine)
-                val recommended = fishRepository.getRecommendedFish(weather, marine)
+                val recommended = fishRepository.getRecommendedFish(weather, marine, location)
+                val spotFishList = fishRepository.getFishForLocation(location)
                 _uiState.value = _uiState.value.copy(
                     isLoading = false,
                     weather = weather,
                     marine = marine,
                     fishingScore = score,
-                    recommendedFish = recommended
+                    recommendedFish = recommended,
+                    spotFish = spotFishList
                 )
             }
             _isAppReady.value = true
@@ -98,10 +104,11 @@ class HomeViewModel(
             val weatherResult = weatherRepository.getWeatherInfo(location.latitude, location.longitude)
             val marineResult = weatherRepository.getMarineInfo(location.latitude, location.longitude)
 
-            val weather = weatherResult.data ?: WeatherInfo(28.5, 1, 12.0, 120, 75)
+            val weather = weatherResult.data ?: WeatherInfo(28.5, 0, 12.0, 120, 75)
             val marine = marineResult.data ?: MarineInfo(0.6, 28.0, 5.5, 135)
             val score = calculateFishingScoreUseCase(weather, marine)
-            val recommended = fishRepository.getRecommendedFish(weather, marine)
+            val recommended = fishRepository.getRecommendedFish(weather, marine, location)
+            val spotFishList = fishRepository.getFishForLocation(location)
 
             val errorMsg = if (weatherResult is Resource.Error) weatherResult.message else if (marineResult is Resource.Error) marineResult.message else null
 
@@ -111,6 +118,7 @@ class HomeViewModel(
                 marine = marine,
                 fishingScore = score,
                 recommendedFish = recommended,
+                spotFish = spotFishList,
                 errorMessage = errorMsg
             )
         }
