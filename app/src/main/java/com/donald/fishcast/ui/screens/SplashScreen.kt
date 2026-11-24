@@ -73,10 +73,10 @@ fun SplashScreen(
             verticalArrangement = Arrangement.Center,
             modifier = Modifier.scale(scale.value)
         ) {
-            // Glowing Logo Container (Bank app emblem style)
+            // Glowing Logo Container (Bank app emblem style - 8pt grid: 112dp & 88dp)
             Box(
                 modifier = Modifier
-                    .size(110.dp)
+                    .size(112.dp)
                     .clip(CircleShape)
                     .background(Color.White.copy(alpha = 0.12f))
                     .border(2.dp, Color.White.copy(alpha = 0.3f), CircleShape),
@@ -84,7 +84,7 @@ fun SplashScreen(
             ) {
                 Box(
                     modifier = Modifier
-                        .size(86.dp)
+                        .size(88.dp)
                         .clip(CircleShape)
                         .background(Color.White.copy(alpha = 0.18f)),
                     contentAlignment = Alignment.Center
@@ -93,16 +93,16 @@ fun SplashScreen(
                         imageVector = Icons.Default.Explore,
                         contentDescription = null,
                         tint = LuxuryGold,
-                        modifier = Modifier.size(52.dp)
+                        modifier = Modifier.size(48.dp)
                     )
                 }
             }
 
-            Spacer(modifier = Modifier.height(26.dp))
+            Spacer(modifier = Modifier.height(32.dp))
 
             Text(
                 text = stringResource(R.string.app_name),
-                fontSize = 42.sp,
+                fontSize = 40.sp,
                 fontWeight = FontWeight.ExtraBold,
                 color = Color.White,
                 letterSpacing = (-0.5).sp
@@ -120,7 +120,7 @@ fun SplashScreen(
                     fontWeight = FontWeight.Bold,
                     color = LuxuryGold,
                     letterSpacing = 1.2.sp,
-                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp)
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
                 )
             }
         }

@@ -1,7 +1,6 @@
 package com.donald.fishcast.ui.components
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -13,7 +12,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
@@ -38,13 +36,13 @@ fun MarineCard(
 
     GlassCard(
         modifier = modifier.fillMaxWidth(),
-        cornerRadius = 20.dp,
-        elevation = 3.dp
+        cornerRadius = 24.dp,
+        elevation = 4.dp
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(20.dp)
+                .padding(24.dp)
         ) {
             // Header Row
             Row(
@@ -55,7 +53,7 @@ fun MarineCard(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Box(
                         modifier = Modifier
-                            .size(38.dp)
+                            .size(40.dp)
                             .clip(RoundedCornerShape(12.dp))
                             .background(CyanAccent.copy(alpha = if (isDark) 0.25f else 0.15f)),
                         contentAlignment = Alignment.Center
@@ -64,10 +62,10 @@ fun MarineCard(
                             imageVector = Icons.Default.Waves,
                             contentDescription = null,
                             tint = if (isDark) CyanAccent else BankNavyMedium,
-                            modifier = Modifier.size(22.dp)
+                            modifier = Modifier.size(24.dp)
                         )
                     }
-                    Spacer(modifier = Modifier.width(12.dp))
+                    Spacer(modifier = Modifier.width(16.dp))
                     Column {
                         Text(
                             text = "OSEANOGRAFI",
@@ -86,7 +84,7 @@ fun MarineCard(
                 }
 
                 Surface(
-                    shape = RoundedCornerShape(10.dp),
+                    shape = RoundedCornerShape(12.dp),
                     color = if (isDark) statusColor.copy(alpha = 0.2f) else statusBg,
                     contentColor = statusColor
                 ) {
@@ -94,12 +92,12 @@ fun MarineCard(
                         text = statusLabel,
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.Bold,
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
                     )
                 }
             }
 
-            Spacer(modifier = Modifier.height(18.dp))
+            Spacer(modifier = Modifier.height(24.dp))
 
             // Main Metrics Row
             Row(
@@ -111,17 +109,17 @@ fun MarineCard(
                     Row(verticalAlignment = Alignment.Bottom) {
                         Text(
                             text = "${marine.waveHeight}",
-                            fontSize = 44.sp,
+                            fontSize = 48.sp,
                             fontWeight = FontWeight.ExtraBold,
                             color = MaterialTheme.colorScheme.onSurface,
-                            lineHeight = 44.sp
+                            lineHeight = 48.sp
                         )
                         Text(
                             text = "m",
-                            fontSize = 20.sp,
+                            fontSize = 24.sp,
                             fontWeight = FontWeight.Bold,
                             color = CyanAccent,
-                            modifier = Modifier.padding(bottom = 6.dp, start = 4.dp)
+                            modifier = Modifier.padding(bottom = 8.dp, start = 4.dp)
                         )
                     }
                     Text(
@@ -142,7 +140,7 @@ fun MarineCard(
                         )
                     ) {
                         Column(
-                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
                             horizontalAlignment = Alignment.CenterHorizontally
                         ) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -150,7 +148,7 @@ fun MarineCard(
                                     imageVector = Icons.Default.Thermostat,
                                     contentDescription = null,
                                     tint = ElectricBlue,
-                                    modifier = Modifier.size(15.dp)
+                                    modifier = Modifier.size(16.dp)
                                 )
                                 Spacer(modifier = Modifier.width(4.dp))
                                 Text(
@@ -178,7 +176,7 @@ fun MarineCard(
                         )
                     ) {
                         Column(
-                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
                             horizontalAlignment = Alignment.CenterHorizontally
                         ) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -186,7 +184,7 @@ fun MarineCard(
                                     imageVector = Icons.Default.Timer,
                                     contentDescription = null,
                                     tint = CyanAccent,
-                                    modifier = Modifier.size(15.dp)
+                                    modifier = Modifier.size(16.dp)
                                 )
                                 Spacer(modifier = Modifier.width(4.dp))
                                 Text(

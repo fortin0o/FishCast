@@ -7,14 +7,11 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.TrendingUp
-import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.Stars
@@ -90,7 +87,7 @@ fun FishingScoreCard(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(22.dp)
+                .padding(24.dp)
         ) {
             // Header Row: Card Title & Toggle
             Row(
@@ -101,7 +98,7 @@ fun FishingScoreCard(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Box(
                         modifier = Modifier
-                            .size(36.dp)
+                            .size(40.dp)
                             .clip(CircleShape)
                             .background(Color.White.copy(alpha = 0.15f)),
                         contentAlignment = Alignment.Center
@@ -110,10 +107,10 @@ fun FishingScoreCard(
                             imageVector = Icons.AutoMirrored.Filled.TrendingUp,
                             contentDescription = null,
                             tint = LuxuryGold,
-                            modifier = Modifier.size(20.dp)
+                            modifier = Modifier.size(24.dp)
                         )
                     }
-                    Spacer(modifier = Modifier.width(12.dp))
+                    Spacer(modifier = Modifier.width(16.dp))
                     Column {
                         Text(
                             text = "FISHCAST INDEX",
@@ -138,7 +135,7 @@ fun FishingScoreCard(
                     contentColor = Color.White
                 ) {
                     Row(
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
@@ -156,7 +153,7 @@ fun FishingScoreCard(
                 }
             }
 
-            Spacer(modifier = Modifier.height(20.dp))
+            Spacer(modifier = Modifier.height(24.dp))
 
             // Center: Big Score & Status Pill
             Row(
@@ -178,7 +175,7 @@ fun FishingScoreCard(
                             fontSize = 16.sp,
                             fontWeight = FontWeight.Medium,
                             color = Color.White.copy(alpha = 0.65f),
-                            modifier = Modifier.padding(bottom = 6.dp, start = 4.dp)
+                            modifier = Modifier.padding(bottom = 8.dp, start = 4.dp)
                         )
                     }
 
@@ -186,16 +183,16 @@ fun FishingScoreCard(
                     val progress = (fishingScore.score / 100f).coerceIn(0f, 1f)
                     Box(
                         modifier = Modifier
-                            .width(140.dp)
-                            .height(6.dp)
-                            .clip(RoundedCornerShape(3.dp))
+                            .width(144.dp)
+                            .height(8.dp)
+                            .clip(RoundedCornerShape(4.dp))
                             .background(Color.White.copy(alpha = 0.2f))
                     ) {
                         Box(
                             modifier = Modifier
                                 .fillMaxHeight()
                                 .fillMaxWidth(progress)
-                                .clip(RoundedCornerShape(3.dp))
+                                .clip(RoundedCornerShape(4.dp))
                                 .background(statusColor)
                         )
                     }
@@ -207,7 +204,7 @@ fun FishingScoreCard(
                     shadowElevation = 4.dp
                 ) {
                     Row(
-                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Icon(
@@ -216,7 +213,7 @@ fun FishingScoreCard(
                             tint = Color.White,
                             modifier = Modifier.size(16.dp)
                         )
-                        Spacer(modifier = Modifier.width(6.dp))
+                        Spacer(modifier = Modifier.width(8.dp))
                         Text(
                             text = stringResource(statusTextRes),
                             style = MaterialTheme.typography.labelMedium,
@@ -237,7 +234,7 @@ fun FishingScoreCard(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(top = 18.dp)
+                        .padding(top = 16.dp)
                         .clip(RoundedCornerShape(16.dp))
                         .background(Color.Black.copy(alpha = 0.25f))
                         .padding(16.dp)
@@ -250,7 +247,7 @@ fun FishingScoreCard(
                         letterSpacing = 1.sp
                     )
 
-                    Spacer(modifier = Modifier.height(12.dp))
+                    Spacer(modifier = Modifier.height(16.dp))
 
                     ScoreFactorBar(
                         label = "Kecepatan Angin (<15 km/j)",

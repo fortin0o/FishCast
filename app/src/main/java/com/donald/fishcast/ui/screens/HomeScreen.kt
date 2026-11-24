@@ -52,7 +52,7 @@ fun HomeScreen(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(230.dp)
+                    .height(240.dp)
                     .background(headerGradient)
             )
 
@@ -64,9 +64,9 @@ fun HomeScreen(
                 ) {
                     CircularProgressIndicator(
                         color = Color.White,
-                        strokeWidth = 3.dp
+                        strokeWidth = 4.dp
                     )
-                    Spacer(modifier = Modifier.height(14.dp))
+                    Spacer(modifier = Modifier.height(16.dp))
                     Text(
                         text = stringResource(R.string.loading),
                         style = MaterialTheme.typography.bodyMedium,
@@ -76,7 +76,7 @@ fun HomeScreen(
             } else {
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 14.dp),
+                    contentPadding = PaddingValues(16.dp),
                     verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
                     // Header Area (Greeting & Refresh Action)
@@ -84,14 +84,14 @@ fun HomeScreen(
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(top = 4.dp, bottom = 12.dp),
+                                .padding(top = 8.dp, bottom = 16.dp),
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Column {
                                 Text(
                                     text = if (isIndonesian) "Halo, Angler 🎣" else "Hello, Angler 🎣",
-                                    fontSize = 22.sp,
+                                    fontSize = 24.sp,
                                     fontWeight = FontWeight.ExtraBold,
                                     color = Color.White
                                 )
@@ -108,13 +108,13 @@ fun HomeScreen(
                                 shape = CircleShape,
                                 color = Color.White.copy(alpha = 0.18f),
                                 contentColor = Color.White,
-                                modifier = Modifier.size(42.dp)
+                                modifier = Modifier.size(40.dp)
                             ) {
                                 Box(contentAlignment = Alignment.Center) {
                                     Icon(
                                         imageVector = Icons.Default.Refresh,
                                         contentDescription = stringResource(R.string.retry),
-                                        modifier = Modifier.size(20.dp)
+                                        modifier = Modifier.size(24.dp)
                                     )
                                 }
                             }
@@ -142,7 +142,7 @@ fun HomeScreen(
                                 modifier = Modifier.fillMaxWidth()
                             ) {
                                 Row(
-                                    modifier = Modifier.padding(14.dp),
+                                    modifier = Modifier.padding(16.dp),
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     Icon(
@@ -150,7 +150,7 @@ fun HomeScreen(
                                         contentDescription = null,
                                         tint = MaterialTheme.colorScheme.onErrorContainer
                                     )
-                                    Spacer(modifier = Modifier.width(10.dp))
+                                    Spacer(modifier = Modifier.width(8.dp))
                                     Text(
                                         text = stringResource(R.string.error_offline),
                                         style = MaterialTheme.typography.bodySmall,
@@ -225,7 +225,7 @@ fun HomeScreen(
                                         imageVector = Icons.AutoMirrored.Filled.ArrowForward,
                                         contentDescription = null,
                                         tint = MaterialTheme.colorScheme.primary,
-                                        modifier = Modifier.size(14.dp)
+                                        modifier = Modifier.size(16.dp)
                                     )
                                 }
                             }
@@ -234,7 +234,7 @@ fun HomeScreen(
 
                     // Fish Recommendations List
                     item {
-                        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             uiState.recommendedFish.forEach { fish ->
                                 FishCard(
                                     fish = fish,
@@ -246,7 +246,7 @@ fun HomeScreen(
                     }
 
                     item {
-                        Spacer(modifier = Modifier.height(20.dp))
+                        Spacer(modifier = Modifier.height(24.dp))
                     }
                 }
             }

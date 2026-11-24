@@ -1,7 +1,6 @@
 package com.donald.fishcast.ui.screens
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -53,7 +52,7 @@ fun FishEncyclopediaScreen(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 18.dp, vertical = 14.dp)
+                        .padding(horizontal = 16.dp, vertical = 16.dp)
                 ) {
                     Text(
                         text = "KATALOG SPESIES",
@@ -69,7 +68,7 @@ fun FishEncyclopediaScreen(
                         color = MaterialTheme.colorScheme.onSurface
                     )
 
-                    Spacer(modifier = Modifier.height(12.dp))
+                    Spacer(modifier = Modifier.height(16.dp))
 
                     OutlinedTextField(
                         value = uiState.searchQuery,
@@ -86,7 +85,7 @@ fun FishEncyclopediaScreen(
                                 imageVector = Icons.Default.Search,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.size(20.dp)
+                                modifier = Modifier.size(24.dp)
                             )
                         },
                         trailingIcon = {
@@ -96,12 +95,12 @@ fun FishEncyclopediaScreen(
                                         imageVector = Icons.Default.Close,
                                         contentDescription = "Hapus pencarian",
                                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        modifier = Modifier.size(18.dp)
+                                        modifier = Modifier.size(20.dp)
                                     )
                                 }
                             }
                         },
-                        shape = RoundedCornerShape(14.dp),
+                        shape = RoundedCornerShape(16.dp),
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedContainerColor = if (isDark) DarkSurfaceSubtle else LightSurfaceSubtle,
                             unfocusedContainerColor = if (isDark) DarkSurfaceSubtle else LightSurfaceSubtle,
@@ -110,7 +109,7 @@ fun FishEncyclopediaScreen(
                         ),
                         modifier = Modifier
                             .fillMaxWidth()
-                            .shadow(1.dp, RoundedCornerShape(14.dp)),
+                            .shadow(1.dp, RoundedCornerShape(16.dp)),
                         singleLine = true
                     )
                 }
@@ -149,14 +148,14 @@ fun FishEncyclopediaScreen(
                                 modifier = Modifier.size(32.dp)
                             )
                         }
-                        Spacer(modifier = Modifier.height(12.dp))
+                        Spacer(modifier = Modifier.height(16.dp))
                         Text(
                             text = if (isIndonesian) "Ikan tidak ditemukan" else "No fish found",
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurface
                         )
-                        Spacer(modifier = Modifier.height(4.dp))
+                        Spacer(modifier = Modifier.height(8.dp))
                         Text(
                             text = if (isIndonesian) "Coba cari dengan kata kunci lain" else "Try searching with different keywords",
                             style = MaterialTheme.typography.bodySmall,
@@ -170,7 +169,7 @@ fun FishEncyclopediaScreen(
                         .fillMaxSize()
                         .padding(paddingValues),
                     contentPadding = PaddingValues(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     item {
                         Text(
@@ -178,7 +177,7 @@ fun FishEncyclopediaScreen(
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.padding(bottom = 4.dp, start = 4.dp)
+                            modifier = Modifier.padding(bottom = 8.dp, start = 4.dp)
                         )
                     }
 
@@ -194,7 +193,7 @@ fun FishEncyclopediaScreen(
                     }
 
                     item {
-                        Spacer(modifier = Modifier.height(16.dp))
+                        Spacer(modifier = Modifier.height(24.dp))
                     }
                 }
             }

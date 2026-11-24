@@ -1,9 +1,7 @@
 package com.donald.fishcast.ui.components
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Air
@@ -35,13 +33,13 @@ fun WeatherCard(
 
     GlassCard(
         modifier = modifier.fillMaxWidth(),
-        cornerRadius = 20.dp,
-        elevation = 3.dp
+        cornerRadius = 24.dp,
+        elevation = 4.dp
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(20.dp)
+                .padding(24.dp)
         ) {
             // Header Row
             Row(
@@ -52,7 +50,7 @@ fun WeatherCard(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Box(
                         modifier = Modifier
-                            .size(38.dp)
+                            .size(40.dp)
                             .clip(RoundedCornerShape(12.dp))
                             .background(LuxuryGold.copy(alpha = if (isDark) 0.2f else 0.15f)),
                         contentAlignment = Alignment.Center
@@ -61,10 +59,10 @@ fun WeatherCard(
                             imageVector = Icons.Default.WbSunny,
                             contentDescription = null,
                             tint = LuxuryGold,
-                            modifier = Modifier.size(22.dp)
+                            modifier = Modifier.size(24.dp)
                         )
                     }
-                    Spacer(modifier = Modifier.width(12.dp))
+                    Spacer(modifier = Modifier.width(16.dp))
                     Column {
                         Text(
                             text = "METEOROLOGI",
@@ -83,7 +81,7 @@ fun WeatherCard(
                 }
 
                 Surface(
-                    shape = RoundedCornerShape(10.dp),
+                    shape = RoundedCornerShape(12.dp),
                     color = MaterialTheme.colorScheme.primaryContainer,
                     contentColor = MaterialTheme.colorScheme.onPrimaryContainer
                 ) {
@@ -91,12 +89,12 @@ fun WeatherCard(
                         text = WeatherCodeMapper.getWeatherDescription(weather.weatherCode, isIndonesian),
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.Bold,
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
                     )
                 }
             }
 
-            Spacer(modifier = Modifier.height(18.dp))
+            Spacer(modifier = Modifier.height(24.dp))
 
             // Main Metrics Row
             Row(
@@ -108,17 +106,17 @@ fun WeatherCard(
                     Row(verticalAlignment = Alignment.Bottom) {
                         Text(
                             text = "${weather.temperature.toInt()}",
-                            fontSize = 44.sp,
+                            fontSize = 48.sp,
                             fontWeight = FontWeight.ExtraBold,
                             color = MaterialTheme.colorScheme.onSurface,
-                            lineHeight = 44.sp
+                            lineHeight = 48.sp
                         )
                         Text(
                             text = "°C",
-                            fontSize = 22.sp,
+                            fontSize = 24.sp,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.padding(bottom = 6.dp, start = 2.dp)
+                            modifier = Modifier.padding(bottom = 8.dp, start = 4.dp)
                         )
                     }
                     Text(
@@ -139,7 +137,7 @@ fun WeatherCard(
                         )
                     ) {
                         Column(
-                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
                             horizontalAlignment = Alignment.CenterHorizontally
                         ) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -147,7 +145,7 @@ fun WeatherCard(
                                     imageVector = Icons.Default.Air,
                                     contentDescription = null,
                                     tint = ElectricBlue,
-                                    modifier = Modifier.size(15.dp)
+                                    modifier = Modifier.size(16.dp)
                                 )
                                 Spacer(modifier = Modifier.width(4.dp))
                                 Text(
@@ -175,7 +173,7 @@ fun WeatherCard(
                         )
                     ) {
                         Column(
-                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
                             horizontalAlignment = Alignment.CenterHorizontally
                         ) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -183,7 +181,7 @@ fun WeatherCard(
                                     imageVector = Icons.Default.WaterDrop,
                                     contentDescription = null,
                                     tint = CyanAccent,
-                                    modifier = Modifier.size(15.dp)
+                                    modifier = Modifier.size(16.dp)
                                 )
                                 Spacer(modifier = Modifier.width(4.dp))
                                 Text(

@@ -1,14 +1,12 @@
 package com.donald.fishcast.ui.screens
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Air
-import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.Security
 import androidx.compose.material.icons.filled.Thermostat
 import androidx.compose.material.icons.filled.Timer
@@ -56,7 +54,7 @@ fun WeatherDetailScreen(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 20.dp, vertical = 16.dp)
+                        .padding(horizontal = 16.dp, vertical = 16.dp)
                 ) {
                     Text(
                         text = "PRAKIRAAN CUACA & LAUT",
@@ -109,7 +107,7 @@ fun WeatherDetailScreen(
                                 1.dp,
                                 tipColor.copy(alpha = 0.4f)
                             ),
-                            shape = RoundedCornerShape(18.dp),
+                            shape = RoundedCornerShape(16.dp),
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Row(
@@ -118,7 +116,7 @@ fun WeatherDetailScreen(
                             ) {
                                 Box(
                                     modifier = Modifier
-                                        .size(36.dp)
+                                        .size(40.dp)
                                         .clip(CircleShape)
                                         .background(tipColor.copy(alpha = 0.2f)),
                                     contentAlignment = Alignment.Center
@@ -127,10 +125,10 @@ fun WeatherDetailScreen(
                                         imageVector = Icons.Default.Security,
                                         contentDescription = null,
                                         tint = tipColor,
-                                        modifier = Modifier.size(20.dp)
+                                        modifier = Modifier.size(24.dp)
                                     )
                                 }
-                                Spacer(modifier = Modifier.width(12.dp))
+                                Spacer(modifier = Modifier.width(16.dp))
                                 Column {
                                     Text(
                                         text = stringResource(R.string.fishing_recommendation_tip),
@@ -155,10 +153,10 @@ fun WeatherDetailScreen(
                     item {
                         GlassCard(
                             modifier = Modifier.fillMaxWidth(),
-                            cornerRadius = 20.dp,
-                            elevation = 2.dp
+                            cornerRadius = 24.dp,
+                            elevation = 4.dp
                         ) {
-                            Column(modifier = Modifier.padding(18.dp)) {
+                            Column(modifier = Modifier.padding(24.dp)) {
                                 Row(
                                     verticalAlignment = Alignment.CenterVertically,
                                     modifier = Modifier.fillMaxWidth()
@@ -174,10 +172,10 @@ fun WeatherDetailScreen(
                                             imageVector = Icons.Default.WbSunny,
                                             contentDescription = null,
                                             tint = LuxuryGold,
-                                            modifier = Modifier.size(18.dp)
+                                            modifier = Modifier.size(16.dp)
                                         )
                                     }
-                                    Spacer(modifier = Modifier.width(10.dp))
+                                    Spacer(modifier = Modifier.width(8.dp))
                                     Text(
                                         text = stringResource(R.string.card_weather_title),
                                         style = MaterialTheme.typography.titleMedium,
@@ -186,7 +184,7 @@ fun WeatherDetailScreen(
                                     )
                                 }
 
-                                Spacer(modifier = Modifier.height(14.dp))
+                                Spacer(modifier = Modifier.height(16.dp))
 
                                 DetailRow(
                                     icon = Icons.Default.Thermostat,
@@ -194,7 +192,7 @@ fun WeatherDetailScreen(
                                     value = "${weather.temperature}°C"
                                 )
                                 HorizontalDivider(
-                                    modifier = Modifier.padding(vertical = 10.dp),
+                                    modifier = Modifier.padding(vertical = 8.dp),
                                     color = if (isDark) DarkBorder else LightBorderSubtle
                                 )
                                 DetailRow(
@@ -203,7 +201,7 @@ fun WeatherDetailScreen(
                                     value = WeatherCodeMapper.getWeatherDescription(weather.weatherCode, isIndonesian)
                                 )
                                 HorizontalDivider(
-                                    modifier = Modifier.padding(vertical = 10.dp),
+                                    modifier = Modifier.padding(vertical = 8.dp),
                                     color = if (isDark) DarkBorder else LightBorderSubtle
                                 )
                                 DetailRow(
@@ -212,7 +210,7 @@ fun WeatherDetailScreen(
                                     value = "${stringResource(R.string.unit_kmh, weather.windSpeed.toInt())} (${weather.windDirection}°)"
                                 )
                                 HorizontalDivider(
-                                    modifier = Modifier.padding(vertical = 10.dp),
+                                    modifier = Modifier.padding(vertical = 8.dp),
                                     color = if (isDark) DarkBorder else LightBorderSubtle
                                 )
                                 DetailRow(
@@ -230,10 +228,10 @@ fun WeatherDetailScreen(
                     item {
                         GlassCard(
                             modifier = Modifier.fillMaxWidth(),
-                            cornerRadius = 20.dp,
-                            elevation = 2.dp
+                            cornerRadius = 24.dp,
+                            elevation = 4.dp
                         ) {
-                            Column(modifier = Modifier.padding(18.dp)) {
+                            Column(modifier = Modifier.padding(24.dp)) {
                                 Row(
                                     verticalAlignment = Alignment.CenterVertically,
                                     modifier = Modifier.fillMaxWidth()
@@ -249,10 +247,10 @@ fun WeatherDetailScreen(
                                             imageVector = Icons.Default.Waves,
                                             contentDescription = null,
                                             tint = CyanAccent,
-                                            modifier = Modifier.size(18.dp)
+                                            modifier = Modifier.size(16.dp)
                                         )
                                     }
-                                    Spacer(modifier = Modifier.width(10.dp))
+                                    Spacer(modifier = Modifier.width(8.dp))
                                     Text(
                                         text = stringResource(R.string.card_marine_title),
                                         style = MaterialTheme.typography.titleMedium,
@@ -261,7 +259,7 @@ fun WeatherDetailScreen(
                                     )
                                 }
 
-                                Spacer(modifier = Modifier.height(14.dp))
+                                Spacer(modifier = Modifier.height(16.dp))
 
                                 DetailRow(
                                     icon = Icons.Default.Waves,
@@ -269,7 +267,7 @@ fun WeatherDetailScreen(
                                     value = stringResource(R.string.unit_meters, marine.waveHeight.toString())
                                 )
                                 HorizontalDivider(
-                                    modifier = Modifier.padding(vertical = 10.dp),
+                                    modifier = Modifier.padding(vertical = 8.dp),
                                     color = if (isDark) DarkBorder else LightBorderSubtle
                                 )
                                 DetailRow(
@@ -278,7 +276,7 @@ fun WeatherDetailScreen(
                                     value = "${marine.seaTemperature}°C"
                                 )
                                 HorizontalDivider(
-                                    modifier = Modifier.padding(vertical = 10.dp),
+                                    modifier = Modifier.padding(vertical = 8.dp),
                                     color = if (isDark) DarkBorder else LightBorderSubtle
                                 )
                                 DetailRow(
@@ -292,7 +290,7 @@ fun WeatherDetailScreen(
                 }
 
                 item {
-                    Spacer(modifier = Modifier.height(16.dp))
+                    Spacer(modifier = Modifier.height(24.dp))
                 }
             }
         }
@@ -315,7 +313,7 @@ private fun DetailRow(
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(
                 modifier = Modifier
-                    .size(28.dp)
+                    .size(32.dp)
                     .clip(CircleShape)
                     .background(if (isDark) DarkSurfaceSubtle else LightSurfaceSubtle),
                 contentAlignment = Alignment.Center
@@ -327,7 +325,7 @@ private fun DetailRow(
                     modifier = Modifier.size(16.dp)
                 )
             }
-            Spacer(modifier = Modifier.width(10.dp))
+            Spacer(modifier = Modifier.width(8.dp))
             Text(
                 text = label,
                 style = MaterialTheme.typography.bodyMedium,

@@ -1,7 +1,6 @@
 package com.donald.fishcast.ui.screens
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -116,32 +115,32 @@ fun FishDetailScreen(
                         // Header Card: Fish Name & Scientific Name
                         GlassCard(
                             modifier = Modifier.fillMaxWidth(),
-                            cornerRadius = 20.dp,
-                            elevation = 3.dp
+                            cornerRadius = 24.dp,
+                            elevation = 4.dp
                         ) {
-                            Column(modifier = Modifier.padding(18.dp)) {
+                            Column(modifier = Modifier.padding(24.dp)) {
                                 Text(
                                     text = fish.getName(isIndonesian),
-                                    fontSize = 26.sp,
+                                    fontSize = 28.sp,
                                     fontWeight = FontWeight.ExtraBold,
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
                                 Text(
                                     text = fish.scientificName,
-                                    fontSize = 15.sp,
+                                    fontSize = 16.sp,
                                     fontStyle = FontStyle.Italic,
                                     color = MaterialTheme.colorScheme.primary,
                                     fontWeight = FontWeight.Medium
                                 )
 
-                                Spacer(modifier = Modifier.height(14.dp))
+                                Spacer(modifier = Modifier.height(16.dp))
 
                                 Row(
                                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     Surface(
-                                        shape = RoundedCornerShape(10.dp),
+                                        shape = RoundedCornerShape(8.dp),
                                         color = MaterialTheme.colorScheme.primaryContainer
                                     ) {
                                         Text(
@@ -149,12 +148,12 @@ fun FishDetailScreen(
                                             style = MaterialTheme.typography.labelSmall,
                                             fontWeight = FontWeight.Bold,
                                             color = MaterialTheme.colorScheme.onPrimaryContainer,
-                                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+                                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
                                         )
                                     }
 
                                     Surface(
-                                        shape = RoundedCornerShape(10.dp),
+                                        shape = RoundedCornerShape(8.dp),
                                         color = CyanAccent.copy(alpha = if (isDark) 0.2f else 0.12f)
                                     ) {
                                         Text(
@@ -162,7 +161,7 @@ fun FishDetailScreen(
                                             style = MaterialTheme.typography.labelSmall,
                                             fontWeight = FontWeight.Bold,
                                             color = if (isDark) CyanAccent else BankNavyMedium,
-                                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+                                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
                                         )
                                     }
                                 }
@@ -172,12 +171,12 @@ fun FishDetailScreen(
                         // Specifications Breakdown
                         GlassCard(
                             modifier = Modifier.fillMaxWidth(),
-                            cornerRadius = 20.dp,
-                            elevation = 2.dp
+                            cornerRadius = 24.dp,
+                            elevation = 4.dp
                         ) {
                             Column(
-                                modifier = Modifier.padding(18.dp),
-                                verticalArrangement = Arrangement.spacedBy(12.dp)
+                                modifier = Modifier.padding(24.dp),
+                                verticalArrangement = Arrangement.spacedBy(16.dp)
                             ) {
                                 Text(
                                     text = "SPESIFIKASI HABITAT & TEKNIK",
@@ -222,10 +221,10 @@ fun FishDetailScreen(
                         // Description Card
                         GlassCard(
                             modifier = Modifier.fillMaxWidth(),
-                            cornerRadius = 20.dp,
-                            elevation = 2.dp
+                            cornerRadius = 24.dp,
+                            elevation = 4.dp
                         ) {
-                            Column(modifier = Modifier.padding(18.dp)) {
+                            Column(modifier = Modifier.padding(24.dp)) {
                                 Text(
                                     text = stringResource(R.string.description).uppercase(),
                                     style = MaterialTheme.typography.labelSmall,
@@ -233,17 +232,17 @@ fun FishDetailScreen(
                                     color = MaterialTheme.colorScheme.primary,
                                     letterSpacing = 1.sp
                                 )
-                                Spacer(modifier = Modifier.height(10.dp))
+                                Spacer(modifier = Modifier.height(16.dp))
                                 Text(
                                     text = fish.getDescription(isIndonesian),
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = MaterialTheme.colorScheme.onSurface,
-                                    lineHeight = 22.sp
+                                    lineHeight = 24.sp
                                 )
                             }
                         }
 
-                        Spacer(modifier = Modifier.height(16.dp))
+                        Spacer(modifier = Modifier.height(24.dp))
                     }
                 }
             }
@@ -265,7 +264,7 @@ private fun SpecItem(
     ) {
         Box(
             modifier = Modifier
-                .size(34.dp)
+                .size(40.dp)
                 .clip(CircleShape)
                 .background(if (isDark) DarkSurfaceSubtle else LightSurfaceSubtle),
             contentAlignment = Alignment.Center
@@ -274,10 +273,10 @@ private fun SpecItem(
                 imageVector = icon,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(18.dp)
+                modifier = Modifier.size(24.dp)
             )
         }
-        Spacer(modifier = Modifier.width(12.dp))
+        Spacer(modifier = Modifier.width(16.dp))
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = label,
