@@ -25,6 +25,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -38,14 +39,15 @@ import com.donald.fishcast.ui.theme.*
 fun FishingScoreCard(
     fishingScore: FishingScore,
     modifier: Modifier = Modifier,
-    isDarkTheme: Boolean = LocalIsDarkTheme.current
+    isDarkTheme: Boolean = LocalIsDarkTheme.current,
+    isIndonesian: Boolean = true
 ) {
     var expanded by remember { mutableStateOf(false) }
 
-    val (statusTextRes, statusColor, statusBgColor) = when (fishingScore.status) {
-        FishingScoreStatus.EXCELLENT -> Triple(R.string.score_excellent, ScoreExcellent, ScoreExcellentBg)
-        FishingScoreStatus.GOOD -> Triple(R.string.score_good, ScoreGood, ScoreGoodBg)
-        FishingScoreStatus.POOR -> Triple(R.string.score_poor, ScorePoor, ScorePoorBg)
+    val (statusLabel, statusColor) = when (fishingScore.status) {
+        FishingScoreStatus.EXCELLENT -> Pair(if (isIndonesian) "Sangat Bagus" else "Excellent", ScoreExcellent)
+        FishingScoreStatus.GOOD -> Pair(if (isIndonesian) "Kondusif" else "Good", ScoreGood)
+        FishingScoreStatus.POOR -> Pair(if (isIndonesian) "Waspada" else "Caution", ScorePoor)
     }
 
     val cardGradient = if (isDarkTheme) {
@@ -67,38 +69,41 @@ fun FishingScoreCard(
     }
 
     Card(
-        shape = RoundedCornerShape(24.dp),
+        shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(containerColor = Color.Transparent),
         modifier = modifier
             .fillMaxWidth()
             .shadow(
-                elevation = 8.dp,
-                shape = RoundedCornerShape(24.dp),
+                elevation = 6.dp,
+                shape = RoundedCornerShape(20.dp),
                 ambientColor = Color(0x33002952),
                 spotColor = Color(0x40003F7D)
             )
             .border(
                 width = 1.dp,
                 color = if (isDarkTheme) Color(0x4000A3FF) else Color(0x40FFFFFF),
-                shape = RoundedCornerShape(24.dp)
+                shape = RoundedCornerShape(20.dp)
             )
-            .background(cardGradient, shape = RoundedCornerShape(24.dp))
+            .background(cardGradient, shape = RoundedCornerShape(20.dp))
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(24.dp)
+                .padding(16.dp)
         ) {
-            // Header Row: Card Title & Toggle
+            // Header Row: Card Title on Left (weighted), Expand/Collapse toggle on Right
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.weight(1f)
+                ) {
                     Box(
                         modifier = Modifier
-                            .size(40.dp)
+                            .size(36.dp)
                             .clip(CircleShape)
                             .background(Color.White.copy(alpha = 0.15f)),
                         contentAlignment = Alignment.Center
@@ -107,35 +112,41 @@ fun FishingScoreCard(
                             imageVector = Icons.AutoMirrored.Filled.TrendingUp,
                             contentDescription = null,
                             tint = LuxuryGold,
-                            modifier = Modifier.size(24.dp)
+                            modifier = Modifier.size(20.dp)
                         )
                     }
-                    Spacer(modifier = Modifier.width(16.dp))
-                    Column {
+                    Spacer(modifier = Modifier.width(12.dp))
+                    Column(modifier = Modifier.weight(1f)) {
                         Text(
                             text = "FISHCAST INDEX",
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.ExtraBold,
                             color = LuxuryGold,
-                            letterSpacing = 1.2.sp
+                            letterSpacing = 1.2.sp,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
                         )
                         Text(
                             text = stringResource(R.string.score_title),
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
-                            color = Color.White
+                            color = Color.White,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
                         )
                     }
                 }
 
+                Spacer(modifier = Modifier.width(8.dp))
+
                 Surface(
                     onClick = { expanded = !expanded },
-                    shape = RoundedCornerShape(12.dp),
+                    shape = RoundedCornerShape(10.dp),
                     color = Color.White.copy(alpha = 0.15f),
                     contentColor = Color.White
                 ) {
                     Row(
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
@@ -147,13 +158,13 @@ fun FishingScoreCard(
                         Icon(
                             imageVector = if (expanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
                             contentDescription = null,
-                            modifier = Modifier.size(16.dp)
+                            modifier = Modifier.size(14.dp)
                         )
                     }
                 }
             }
 
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(16.dp))
 
             // Center: Big Score & Status Pill
             Row(
@@ -161,71 +172,77 @@ fun FishingScoreCard(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Column {
+                Column(modifier = Modifier.weight(1f, fill = false)) {
                     Row(verticalAlignment = Alignment.Bottom) {
                         Text(
                             text = "${fishingScore.score}",
-                            fontSize = 48.sp,
+                            fontSize = 42.sp,
                             fontWeight = FontWeight.ExtraBold,
                             color = Color.White,
-                            lineHeight = 48.sp
+                            lineHeight = 42.sp
                         )
                         Text(
                             text = " / 100",
-                            fontSize = 16.sp,
+                            fontSize = 15.sp,
                             fontWeight = FontWeight.Medium,
                             color = Color.White.copy(alpha = 0.65f),
-                            modifier = Modifier.padding(bottom = 8.dp, start = 4.dp)
+                            modifier = Modifier.padding(bottom = 6.dp, start = 2.dp)
                         )
                     }
+
+                    Spacer(modifier = Modifier.height(4.dp))
 
                     // Linear Indicator
                     val progress = (fishingScore.score / 100f).coerceIn(0f, 1f)
                     Box(
                         modifier = Modifier
-                            .width(144.dp)
-                            .height(8.dp)
-                            .clip(RoundedCornerShape(4.dp))
+                            .width(112.dp)
+                            .height(6.dp)
+                            .clip(RoundedCornerShape(3.dp))
                             .background(Color.White.copy(alpha = 0.2f))
                     ) {
                         Box(
                             modifier = Modifier
                                 .fillMaxHeight()
                                 .fillMaxWidth(progress)
-                                .clip(RoundedCornerShape(4.dp))
+                                .clip(RoundedCornerShape(3.dp))
                                 .background(statusColor)
                         )
                     }
                 }
 
+                Spacer(modifier = Modifier.width(8.dp))
+
                 Surface(
-                    shape = RoundedCornerShape(16.dp),
+                    shape = RoundedCornerShape(12.dp),
                     color = statusColor,
-                    shadowElevation = 4.dp
+                    shadowElevation = 3.dp
                 ) {
                     Row(
-                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Icon(
                             imageVector = Icons.Default.Stars,
                             contentDescription = null,
                             tint = Color.White,
-                            modifier = Modifier.size(16.dp)
+                            modifier = Modifier.size(15.dp)
                         )
-                        Spacer(modifier = Modifier.width(8.dp))
+                        Spacer(modifier = Modifier.width(6.dp))
                         Text(
-                            text = stringResource(statusTextRes),
-                            style = MaterialTheme.typography.labelMedium,
+                            text = statusLabel,
+                            style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.ExtraBold,
                             color = Color.White,
-                            letterSpacing = 0.3.sp
+                            letterSpacing = 0.2.sp,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
                         )
                     }
                 }
             }
 
-            // Expandable Factor Breakdown (Executive Banking Breakdown style)
+            // Expandable Factor Breakdown
             AnimatedVisibility(
                 visible = expanded,
                 enter = fadeIn() + expandVertically(),
@@ -235,9 +252,9 @@ fun FishingScoreCard(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(top = 16.dp)
-                        .clip(RoundedCornerShape(16.dp))
+                        .clip(RoundedCornerShape(12.dp))
                         .background(Color.Black.copy(alpha = 0.25f))
-                        .padding(16.dp)
+                        .padding(12.dp)
                 ) {
                     Text(
                         text = stringResource(R.string.score_breakdown).uppercase(),
@@ -247,28 +264,28 @@ fun FishingScoreCard(
                         letterSpacing = 1.sp
                     )
 
-                    Spacer(modifier = Modifier.height(16.dp))
+                    Spacer(modifier = Modifier.height(12.dp))
 
                     ScoreFactorBar(
-                        label = "Kecepatan Angin (<15 km/j)",
+                        label = if (isIndonesian) "Kecepatan Angin (<15 km/j)" else "Wind Speed (<15 km/h)",
                         score = fishingScore.factors.windScore,
                         maxScore = 30
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     ScoreFactorBar(
-                        label = "Tinggi Gelombang (<1.0 m)",
+                        label = if (isIndonesian) "Tinggi Gelombang (<1.0 m)" else "Wave Height (<1.0 m)",
                         score = fishingScore.factors.waveScore,
                         maxScore = 30
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     ScoreFactorBar(
-                        label = "Kondisi Cuaca Cerah",
+                        label = if (isIndonesian) "Kondisi Cuaca Kondusif" else "Good Weather Conditions",
                         score = fishingScore.factors.weatherScore,
                         maxScore = 20
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     ScoreFactorBar(
-                        label = "Suhu Optimal (25-30°C)",
+                        label = if (isIndonesian) "Suhu Perairan (25-30°C)" else "Water Temp (25-30°C)",
                         score = fishingScore.factors.tempScore,
                         maxScore = 20
                     )
@@ -293,8 +310,12 @@ private fun ScoreFactorBar(
             Text(
                 text = label,
                 style = MaterialTheme.typography.bodySmall,
-                color = Color.White.copy(alpha = 0.9f)
+                color = Color.White.copy(alpha = 0.9f),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f)
             )
+            Spacer(modifier = Modifier.width(8.dp))
             Text(
                 text = "+$score / $maxScore",
                 style = MaterialTheme.typography.labelSmall,

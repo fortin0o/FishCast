@@ -197,7 +197,7 @@ fun HomeScreen(
                     uiState.fishingScore?.let { score ->
                         item {
                             Box(modifier = Modifier.padding(horizontal = 16.dp)) {
-                                FishingScoreCard(fishingScore = score)
+                                FishingScoreCard(fishingScore = score, isIndonesian = isIndonesian)
                             }
                         }
                     }
@@ -306,7 +306,7 @@ fun HomeScreen(
                     uiState.marine?.let { marine ->
                         item {
                             Box(modifier = Modifier.padding(horizontal = 16.dp)) {
-                                MarineCard(marine = marine)
+                                MarineCard(marine = marine, isIndonesian = isIndonesian)
                             }
                         }
                     }

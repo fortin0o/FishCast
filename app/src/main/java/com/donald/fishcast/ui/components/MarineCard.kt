@@ -14,6 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -24,37 +25,54 @@ import com.donald.fishcast.ui.theme.*
 @Composable
 fun MarineCard(
     marine: MarineInfo,
+    isIndonesian: Boolean = true,
     modifier: Modifier = Modifier
 ) {
     val isDark = LocalIsDarkTheme.current
 
+    // Short, punchy status labels that never wrap awkwardly
     val (statusLabel, statusColor, statusBg) = when {
-        marine.waveHeight <= 1.0 -> Triple("Gelombang Tenang (Aman)", ScoreExcellent, ScoreExcellentBg)
-        marine.waveHeight <= 2.0 -> Triple("Gelombang Sedang (Waspada)", ScoreGood, ScoreGoodBg)
-        else -> Triple("Gelombang Tinggi (Berisiko)", ScorePoor, ScorePoorBg)
+        marine.waveHeight <= 1.0 -> Triple(
+            if (isIndonesian) "Tenang (Aman)" else "Calm (Safe)",
+            ScoreExcellent,
+            ScoreExcellentBg
+        )
+        marine.waveHeight <= 1.8 -> Triple(
+            if (isIndonesian) "Sedang (Waspada)" else "Moderate (Caution)",
+            ScoreGood,
+            ScoreGoodBg
+        )
+        else -> Triple(
+            if (isIndonesian) "Tinggi (Berisiko)" else "Rough (Warning)",
+            ScorePoor,
+            ScorePoorBg
+        )
     }
 
     GlassCard(
         modifier = modifier.fillMaxWidth(),
-        cornerRadius = 24.dp,
-        elevation = 4.dp
+        cornerRadius = 20.dp,
+        elevation = 3.dp
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(24.dp)
+                .padding(16.dp)
         ) {
-            // Header Row
+            // Header Row: Icon + Title on left (weight), Status Badge on right
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween,
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.weight(1f)
+                ) {
                     Box(
                         modifier = Modifier
-                            .size(40.dp)
-                            .clip(RoundedCornerShape(12.dp))
+                            .size(36.dp)
+                            .clip(RoundedCornerShape(10.dp))
                             .background(CyanAccent.copy(alpha = if (isDark) 0.25f else 0.15f)),
                         contentAlignment = Alignment.Center
                     ) {
@@ -62,29 +80,35 @@ fun MarineCard(
                             imageVector = Icons.Default.Waves,
                             contentDescription = null,
                             tint = if (isDark) CyanAccent else BankNavyMedium,
-                            modifier = Modifier.size(24.dp)
+                            modifier = Modifier.size(20.dp)
                         )
                     }
-                    Spacer(modifier = Modifier.width(16.dp))
-                    Column {
+                    Spacer(modifier = Modifier.width(12.dp))
+                    Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "OSEANOGRAFI",
+                            text = if (isIndonesian) "OSEANOGRAFI" else "OCEANOGRAPHY",
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.Bold,
                             color = CyanAccent,
-                            letterSpacing = 1.sp
+                            letterSpacing = 1.sp,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
                         )
                         Text(
                             text = stringResource(R.string.card_marine_title),
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onSurface
+                            color = MaterialTheme.colorScheme.onSurface,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
                         )
                     }
                 }
 
+                Spacer(modifier = Modifier.width(8.dp))
+
                 Surface(
-                    shape = RoundedCornerShape(12.dp),
+                    shape = RoundedCornerShape(10.dp),
                     color = if (isDark) statusColor.copy(alpha = 0.2f) else statusBg,
                     contentColor = statusColor
                 ) {
@@ -92,47 +116,53 @@ fun MarineCard(
                         text = statusLabel,
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.Bold,
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                     )
                 }
             }
 
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(16.dp))
 
-            // Main Metrics Row
+            // Main Metrics Row: Big Wave Height on Left, Metrics Pills on Right
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Column {
+                Column(modifier = Modifier.weight(1f, fill = false)) {
                     Row(verticalAlignment = Alignment.Bottom) {
                         Text(
                             text = "${marine.waveHeight}",
-                            fontSize = 48.sp,
+                            fontSize = 42.sp,
                             fontWeight = FontWeight.ExtraBold,
                             color = MaterialTheme.colorScheme.onSurface,
-                            lineHeight = 48.sp
+                            lineHeight = 42.sp
                         )
                         Text(
                             text = "m",
-                            fontSize = 24.sp,
+                            fontSize = 20.sp,
                             fontWeight = FontWeight.Bold,
                             color = CyanAccent,
-                            modifier = Modifier.padding(bottom = 8.dp, start = 4.dp)
+                            modifier = Modifier.padding(bottom = 6.dp, start = 2.dp)
                         )
                     }
                     Text(
                         text = stringResource(R.string.wave_height),
                         style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
                     )
                 }
+
+                Spacer(modifier = Modifier.width(8.dp))
 
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     // Sea temp pill
                     Surface(
-                        shape = RoundedCornerShape(12.dp),
+                        shape = RoundedCornerShape(10.dp),
                         color = if (isDark) DarkSurfaceSubtle else LightSurfaceSubtle,
                         border = androidx.compose.foundation.BorderStroke(
                             1.dp,
@@ -140,7 +170,7 @@ fun MarineCard(
                         )
                     ) {
                         Column(
-                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
                             horizontalAlignment = Alignment.CenterHorizontally
                         ) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -148,27 +178,32 @@ fun MarineCard(
                                     imageVector = Icons.Default.Thermostat,
                                     contentDescription = null,
                                     tint = ElectricBlue,
-                                    modifier = Modifier.size(16.dp)
+                                    modifier = Modifier.size(14.dp)
                                 )
                                 Spacer(modifier = Modifier.width(4.dp))
                                 Text(
                                     text = "${marine.seaTemperature.toInt()}°C",
-                                    style = MaterialTheme.typography.labelMedium,
+                                    style = MaterialTheme.typography.labelSmall,
                                     fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.onSurface
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    maxLines = 1
                                 )
                             }
+                            Spacer(modifier = Modifier.height(2.dp))
                             Text(
-                                text = "Suhu Laut",
+                                text = stringResource(R.string.sea_temperature),
                                 style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                fontSize = 10.sp,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
                             )
                         }
                     }
 
                     // Period pill
                     Surface(
-                        shape = RoundedCornerShape(12.dp),
+                        shape = RoundedCornerShape(10.dp),
                         color = if (isDark) DarkSurfaceSubtle else LightSurfaceSubtle,
                         border = androidx.compose.foundation.BorderStroke(
                             1.dp,
@@ -176,7 +211,7 @@ fun MarineCard(
                         )
                     ) {
                         Column(
-                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
                             horizontalAlignment = Alignment.CenterHorizontally
                         ) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -184,20 +219,25 @@ fun MarineCard(
                                     imageVector = Icons.Default.Timer,
                                     contentDescription = null,
                                     tint = CyanAccent,
-                                    modifier = Modifier.size(16.dp)
+                                    modifier = Modifier.size(14.dp)
                                 )
                                 Spacer(modifier = Modifier.width(4.dp))
                                 Text(
                                     text = "${marine.wavePeriod}s",
-                                    style = MaterialTheme.typography.labelMedium,
+                                    style = MaterialTheme.typography.labelSmall,
                                     fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.onSurface
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    maxLines = 1
                                 )
                             }
+                            Spacer(modifier = Modifier.height(2.dp))
                             Text(
-                                text = "Periode",
+                                text = stringResource(R.string.wave_period),
                                 style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                fontSize = 10.sp,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
                             )
                         }
                     }
@@ -210,13 +250,7 @@ fun MarineCard(
 @Preview(showBackground = true)
 @Composable
 fun MarineCardPreview() {
-    val sampleMarine = MarineInfo(
-        waveHeight = 0.6,
-        seaTemperature = 28.0,
-        wavePeriod = 5.5,
-        waveDirection = 135
-    )
-
+    val sampleMarine = MarineInfo(0.6, 28.0, 5.5, 135)
     FishCastTheme {
         Box(modifier = Modifier.padding(16.dp)) {
             MarineCard(marine = sampleMarine)

@@ -1,6 +1,7 @@
 package com.donald.fishcast.ui.screens
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -22,6 +23,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -252,11 +254,13 @@ fun FishDetailScreen(
                                     horizontalArrangement = Arrangement.SpaceBetween,
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
-                                    Column {
+                                    Column(modifier = Modifier.weight(1f)) {
                                         Text(
                                             text = if (isIndonesian) "Daya Tarik Melawan Kail" else "Fight Power",
                                             style = MaterialTheme.typography.bodySmall,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis
                                         )
                                         Row(
                                             verticalAlignment = Alignment.CenterVertically,
@@ -267,10 +271,10 @@ fun FishDetailScreen(
                                                     imageVector = Icons.Default.Star,
                                                     contentDescription = null,
                                                     tint = if (index < guideInfo.fightPower) LuxuryGold else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.25f),
-                                                    modifier = Modifier.size(20.dp)
+                                                    modifier = Modifier.size(18.dp)
                                                 )
                                             }
-                                            Spacer(modifier = Modifier.width(8.dp))
+                                            Spacer(modifier = Modifier.width(6.dp))
                                             Text(
                                                 text = "${guideInfo.fightPower}/5",
                                                 style = MaterialTheme.typography.titleSmall,
@@ -280,26 +284,31 @@ fun FishDetailScreen(
                                         }
                                     }
 
+                                    Spacer(modifier = Modifier.width(8.dp))
+
                                     Surface(
                                         shape = RoundedCornerShape(8.dp),
                                         color = if (isDark) DarkSurfaceSubtle else LightSurfaceSubtle,
                                         border = androidx.compose.foundation.BorderStroke(1.dp, if (isDark) DarkBorder else LightBorder)
                                     ) {
                                         Column(
-                                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
                                             horizontalAlignment = Alignment.End
                                         ) {
                                             Text(
                                                 text = if (isIndonesian) "Tingkat Keahlian" else "Difficulty",
                                                 style = MaterialTheme.typography.labelSmall,
                                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                fontSize = 10.sp
+                                                fontSize = 10.sp,
+                                                maxLines = 1
                                             )
                                             Text(
                                                 text = guideInfo.getDifficulty(isIndonesian),
                                                 style = MaterialTheme.typography.labelSmall,
                                                 fontWeight = FontWeight.Bold,
-                                                color = MaterialTheme.colorScheme.primary
+                                                color = MaterialTheme.colorScheme.primary,
+                                                maxLines = 1,
+                                                overflow = TextOverflow.Ellipsis
                                             )
                                         }
                                     }
@@ -327,7 +336,10 @@ fun FishDetailScreen(
                                             text = guideInfo.getAggressiveness(isIndonesian),
                                             style = MaterialTheme.typography.bodySmall,
                                             fontWeight = FontWeight.SemiBold,
-                                            color = MaterialTheme.colorScheme.onSurface
+                                            color = MaterialTheme.colorScheme.onSurface,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis,
+                                            modifier = Modifier.weight(1f)
                                         )
                                     }
                                 }
@@ -351,7 +363,7 @@ fun FishDetailScreen(
 
                                 Spacer(modifier = Modifier.height(16.dp))
 
-                                // Technique Chips
+                                // Technique Chips (Horizontally Scrollable so they never overflow outside the card)
                                 Text(
                                     text = if (isIndonesian) "Teknik Pancing yang Efektif:" else "Effective Techniques:",
                                     style = MaterialTheme.typography.labelSmall,
@@ -361,7 +373,9 @@ fun FishDetailScreen(
                                 Spacer(modifier = Modifier.height(8.dp))
                                 Row(
                                     horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                    modifier = Modifier.fillMaxWidth()
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .horizontalScroll(rememberScrollState())
                                 ) {
                                     guideInfo.getTechniques(isIndonesian).forEach { tech ->
                                         Surface(
@@ -374,6 +388,7 @@ fun FishDetailScreen(
                                                 style = MaterialTheme.typography.labelSmall,
                                                 fontWeight = FontWeight.Bold,
                                                 color = MaterialTheme.colorScheme.primary,
+                                                maxLines = 1,
                                                 modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
                                             )
                                         }
