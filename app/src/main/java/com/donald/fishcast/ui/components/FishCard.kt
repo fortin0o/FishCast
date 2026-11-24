@@ -35,7 +35,7 @@ fun FishCard(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val isDark = isSystemInDarkTheme()
+    val isDark = LocalIsDarkTheme.current
 
     GlassCard(
         onClick = onClick,

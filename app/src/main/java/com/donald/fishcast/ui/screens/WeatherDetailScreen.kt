@@ -39,7 +39,7 @@ fun WeatherDetailScreen(
     isIndonesian: Boolean = true,
     modifier: Modifier = Modifier
 ) {
-    val isDark = isSystemInDarkTheme()
+    val isDark = LocalIsDarkTheme.current
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
@@ -305,7 +305,7 @@ private fun DetailRow(
     label: String,
     value: String
 ) {
-    val isDark = isSystemInDarkTheme()
+    val isDark = LocalIsDarkTheme.current
 
     Row(
         modifier = Modifier.fillMaxWidth(),

@@ -43,7 +43,7 @@ fun FishDetailScreen(
     onBackClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val isDark = isSystemInDarkTheme()
+    val isDark = LocalIsDarkTheme.current
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
@@ -257,7 +257,7 @@ private fun SpecItem(
     label: String,
     value: String
 ) {
-    val isDark = isSystemInDarkTheme()
+    val isDark = LocalIsDarkTheme.current
 
     Row(
         modifier = Modifier.fillMaxWidth(),

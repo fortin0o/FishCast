@@ -34,7 +34,7 @@ fun LocationHeader(
     modifier: Modifier = Modifier
 ) {
     var expanded by remember { mutableStateOf(false) }
-    val isDark = isSystemInDarkTheme()
+    val isDark = LocalIsDarkTheme.current
 
     val containerColor = if (isTransparentBackground) {
         Color.White.copy(alpha = 0.15f)

@@ -31,7 +31,7 @@ fun WeatherCard(
     isIndonesian: Boolean = false,
     modifier: Modifier = Modifier
 ) {
-    val isDark = isSystemInDarkTheme()
+    val isDark = LocalIsDarkTheme.current
 
     GlassCard(
         modifier = modifier.fillMaxWidth(),

@@ -36,7 +36,7 @@ fun HomeScreen(
     onViewAllFishClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val isDark = isSystemInDarkTheme()
+    val isDark = LocalIsDarkTheme.current
     val headerGradient = if (isDark) HeroHeaderGradientDark else HeroHeaderGradientLight
 
     Scaffold(

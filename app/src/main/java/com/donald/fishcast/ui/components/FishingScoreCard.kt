@@ -41,7 +41,7 @@ import com.donald.fishcast.ui.theme.*
 fun FishingScoreCard(
     fishingScore: FishingScore,
     modifier: Modifier = Modifier,
-    isDarkTheme: Boolean = isSystemInDarkTheme()
+    isDarkTheme: Boolean = LocalIsDarkTheme.current
 ) {
     var expanded by remember { mutableStateOf(false) }
 

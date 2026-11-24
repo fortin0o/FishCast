@@ -52,7 +52,7 @@ fun FishCastBottomNavigationBar(
         BottomNavItem.Settings
     )
 
-    val isDark = isSystemInDarkTheme()
+    val isDark = LocalIsDarkTheme.current
 
     Surface(
         color = if (isDark) DarkSurface else LightSurface,

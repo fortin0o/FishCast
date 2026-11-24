@@ -40,7 +40,7 @@ fun SettingsScreen(
     onThemeModeSelected: (AppThemeMode) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val isDark = isSystemInDarkTheme()
+    val isDark = LocalIsDarkTheme.current
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
@@ -281,7 +281,7 @@ private fun LanguageOptionPill(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val isDark = isSystemInDarkTheme()
+    val isDark = LocalIsDarkTheme.current
 
     Surface(
         onClick = onClick,
@@ -334,7 +334,7 @@ private fun ThemeOptionRow(
     isSelected: Boolean,
     onClick: () -> Unit
 ) {
-    val isDark = isSystemInDarkTheme()
+    val isDark = LocalIsDarkTheme.current
 
     Surface(
         onClick = onClick,

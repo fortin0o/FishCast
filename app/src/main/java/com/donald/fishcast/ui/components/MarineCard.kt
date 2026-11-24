@@ -28,7 +28,7 @@ fun MarineCard(
     marine: MarineInfo,
     modifier: Modifier = Modifier
 ) {
-    val isDark = isSystemInDarkTheme()
+    val isDark = LocalIsDarkTheme.current
 
     val (statusLabel, statusColor, statusBg) = when {
         marine.waveHeight <= 1.0 -> Triple("Gelombang Tenang (Aman)", ScoreExcellent, ScoreExcellentBg)
