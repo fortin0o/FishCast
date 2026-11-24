@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -107,7 +108,9 @@ fun FishCastMainContainer(
                 arguments = listOf(navArgument("fishId") { type = NavType.StringType })
             ) { backStackEntry ->
                 val fishId = backStackEntry.arguments?.getString("fishId") ?: ""
-                fishDetailViewModel.loadFish(fishId)
+                LaunchedEffect(fishId) {
+                    fishDetailViewModel.loadFish(fishId)
+                }
                 val uiState by fishDetailViewModel.uiState.collectAsState()
                 FishDetailScreen(
                     uiState = uiState,

@@ -22,8 +22,11 @@ class FishDetailViewModel(
     val uiState: StateFlow<FishDetailUiState> = _uiState.asStateFlow()
 
     fun loadFish(fishId: String) {
+        if (_uiState.value.fish?.id == fishId && !_uiState.value.isLoading) return
         viewModelScope.launch {
-            _uiState.value = _uiState.value.copy(isLoading = true)
+            if (_uiState.value.fish?.id != fishId) {
+                _uiState.value = _uiState.value.copy(isLoading = true)
+            }
             val fish = fishRepository.getFishById(fishId)
             _uiState.value = _uiState.value.copy(
                 isLoading = false,
