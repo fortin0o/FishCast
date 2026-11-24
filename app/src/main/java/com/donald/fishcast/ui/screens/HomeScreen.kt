@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
@@ -36,7 +35,7 @@ import com.donald.fishcast.ui.theme.*
 @Composable
 fun HomeScreen(
     uiState: HomeUiState,
-    isIndonesian: Boolean = true,
+    isIndonesian: Boolean,
     onLocationSelected: (LocationInfo) -> Unit,
     onRefresh: () -> Unit,
     onFishClick: (String) -> Unit,
@@ -55,14 +54,6 @@ fun HomeScreen(
                 .fillMaxSize()
                 .padding(bottom = paddingValues.calculateBottomPadding())
         ) {
-            // Elegant Hero Header Gradient Background
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(260.dp)
-                    .background(headerGradient)
-            )
-
             if (uiState.isLoading) {
                 Box(
                     modifier = Modifier.fillMaxSize(),
@@ -81,83 +72,103 @@ fun HomeScreen(
                             text = stringResource(R.string.loading),
                             style = MaterialTheme.typography.bodyMedium,
                             fontWeight = FontWeight.Medium,
-                            color = Color.White
+                            color = MaterialTheme.colorScheme.onBackground
                         )
                     }
                 }
             } else {
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(16.dp),
+                    contentPadding = PaddingValues(bottom = 24.dp),
                     verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
-                    // Header Bar with App Logo / Title & Refresh Button
+                    // =========================================================================
+                    // 1. DYNAMIC HERO HEADER (SCROLLS NATURALLY WITH CONTENT)
+                    // The 2-tone blue header is attached to the scroll list so it moves up
+                    // and out of the viewport on scroll, keeping text high-contrast & clean.
+                    // =========================================================================
                     item {
-                        Row(
+                        Box(
                             modifier = Modifier
                                 .fillMaxWidth()
+                                .background(
+                                    brush = headerGradient,
+                                    shape = RoundedCornerShape(bottomStart = 28.dp, bottomEnd = 28.dp)
+                                )
                                 .statusBarsPadding()
-                                .padding(vertical = 8.dp),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
+                                .padding(horizontal = 16.dp)
+                                .padding(top = 8.dp, bottom = 24.dp)
                         ) {
-                            Column {
-                                Text(
-                                    text = stringResource(R.string.app_name),
-                                    style = MaterialTheme.typography.headlineMedium,
-                                    fontWeight = FontWeight.ExtraBold,
-                                    color = Color.White,
-                                    letterSpacing = 0.5.sp
-                                )
-                                Text(
-                                    text = stringResource(R.string.app_tagline),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = Color.White.copy(alpha = 0.85f)
-                                )
-                            }
+                            Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                                // Header Row: App Name, Tagline, Refresh Button
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Column(modifier = Modifier.weight(1f)) {
+                                        Text(
+                                            text = stringResource(R.string.app_name),
+                                            style = MaterialTheme.typography.headlineMedium,
+                                            fontWeight = FontWeight.ExtraBold,
+                                            color = Color.White,
+                                            letterSpacing = 0.5.sp
+                                        )
+                                        Text(
+                                            text = stringResource(R.string.app_tagline),
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = Color.White.copy(alpha = 0.85f)
+                                        )
+                                    }
 
-                            // Refresh button with luxury banking squircle style
-                            Surface(
-                                shape = RoundedCornerShape(12.dp),
-                                color = Color.White.copy(alpha = 0.2f),
-                                border = androidx.compose.foundation.BorderStroke(1.dp, Color.White.copy(alpha = 0.35f)),
-                                modifier = Modifier
-                                    .size(40.dp)
-                                    .clickable { onRefresh() }
-                            ) {
-                                Box(contentAlignment = Alignment.Center) {
-                                    Icon(
-                                        imageVector = Icons.Default.Refresh,
-                                        contentDescription = "Muat Ulang",
-                                        tint = Color.White,
-                                        modifier = Modifier.size(20.dp)
-                                    )
+                                    Spacer(modifier = Modifier.width(12.dp))
+
+                                    // Refresh button with luxury banking squircle style
+                                    Surface(
+                                        shape = RoundedCornerShape(12.dp),
+                                        color = Color.White.copy(alpha = 0.2f),
+                                        border = BorderStroke(1.dp, Color.White.copy(alpha = 0.35f)),
+                                        modifier = Modifier
+                                            .size(40.dp)
+                                            .clickable { onRefresh() }
+                                    ) {
+                                        Box(contentAlignment = Alignment.Center) {
+                                            Icon(
+                                                imageVector = Icons.Default.Refresh,
+                                                contentDescription = "Muat Ulang",
+                                                tint = Color.White,
+                                                modifier = Modifier.size(20.dp)
+                                            )
+                                        }
+                                    }
                                 }
+
+                                // Location Selector Card (Translucent pill on blue header)
+                                LocationHeader(
+                                    selectedLocation = uiState.selectedLocation,
+                                    onLocationSelected = onLocationSelected,
+                                    isIndonesian = isIndonesian,
+                                    isTransparentBackground = true
+                                )
                             }
                         }
                     }
 
-                    // Location Selector Card
-                    item {
-                        LocationHeader(
-                            selectedLocation = uiState.selectedLocation,
-                            onLocationSelected = onLocationSelected,
-                            isIndonesian = isIndonesian,
-                            isTransparentBackground = true
-                        )
-                    }
-
-                    // Offline Error Warning Banner if applicable
+                    // =========================================================================
+                    // 2. ERROR WARNING BANNER (IF APPLICABLE)
+                    // =========================================================================
                     uiState.errorMessage?.let { error ->
                         item {
                             Surface(
                                 shape = RoundedCornerShape(12.dp),
                                 color = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.85f),
-                                border = androidx.compose.foundation.BorderStroke(
+                                border = BorderStroke(
                                     1.dp,
                                     MaterialTheme.colorScheme.error.copy(alpha = 0.4f)
                                 ),
-                                modifier = Modifier.fillMaxWidth()
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = 16.dp)
                             ) {
                                 Row(
                                     modifier = Modifier.padding(16.dp),
@@ -180,20 +191,27 @@ fun HomeScreen(
                         }
                     }
 
-                    // Fishing Score Card
+                    // =========================================================================
+                    // 3. FISHING SCORE CARD
+                    // =========================================================================
                     uiState.fishingScore?.let { score ->
                         item {
-                            FishingScoreCard(fishingScore = score)
+                            Box(modifier = Modifier.padding(horizontal = 16.dp)) {
+                                FishingScoreCard(fishingScore = score)
+                            }
                         }
                     }
 
-                    // Spot-Specific Fish Section (Ikan Khas di Spot Ini)
+                    // =========================================================================
+                    // 4. SPOT-SPECIFIC FISH SECTION (IKAN KHAS DI SPOT INI)
+                    // =========================================================================
                     if (uiState.spotFish.isNotEmpty()) {
                         item {
                             Column(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .padding(top = 8.dp)
+                                    .padding(horizontal = 16.dp)
+                                    .padding(top = 4.dp)
                             ) {
                                 Row(
                                     modifier = Modifier.fillMaxWidth(),
@@ -274,26 +292,34 @@ fun HomeScreen(
                         }
                     }
 
-                    // Weather Status
+                    // =========================================================================
+                    // 5. WEATHER & MARINE STATUS CARDS
+                    // =========================================================================
                     uiState.weather?.let { weather ->
                         item {
-                            WeatherCard(weather = weather, isIndonesian = isIndonesian)
+                            Box(modifier = Modifier.padding(horizontal = 16.dp)) {
+                                WeatherCard(weather = weather, isIndonesian = isIndonesian)
+                            }
                         }
                     }
 
-                    // Marine & Wave Status
                     uiState.marine?.let { marine ->
                         item {
-                            MarineCard(marine = marine)
+                            Box(modifier = Modifier.padding(horizontal = 16.dp)) {
+                                MarineCard(marine = marine)
+                            }
                         }
                     }
 
-                    // Section Title: Recommended Fish
+                    // =========================================================================
+                    // 6. SECTION TITLE: RECOMMENDED FISH (PREDIKSI TANGKAPAN IKAN)
+                    // =========================================================================
                     item {
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(top = 8.dp),
+                                .padding(horizontal = 16.dp)
+                                .padding(top = 4.dp),
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
@@ -330,9 +356,14 @@ fun HomeScreen(
                         }
                     }
 
-                    // Fish Recommendations List
+                    // =========================================================================
+                    // 7. FISH RECOMMENDATIONS LIST
+                    // =========================================================================
                     item {
-                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Column(
+                            modifier = Modifier.padding(horizontal = 16.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
                             uiState.recommendedFish.forEach { fish ->
                                 FishCard(
                                     fish = fish,
@@ -341,10 +372,6 @@ fun HomeScreen(
                                 )
                             }
                         }
-                    }
-
-                    item {
-                        Spacer(modifier = Modifier.height(24.dp))
                     }
                 }
             }
@@ -396,6 +423,7 @@ fun HomeScreenPreview() {
                 recommendedFish = sampleFish,
                 spotFish = sampleFish
             ),
+            isIndonesian = true,
             onLocationSelected = {},
             onRefresh = {},
             onFishClick = {},
