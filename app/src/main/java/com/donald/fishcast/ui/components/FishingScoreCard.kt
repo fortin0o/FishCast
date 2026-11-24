@@ -139,7 +139,7 @@ fun FishingScoreCard(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = if (expanded) "Tutup" else "Detail",
+                            text = if (expanded) stringResource(R.string.collapse) else stringResource(R.string.details),
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.Bold
                         )

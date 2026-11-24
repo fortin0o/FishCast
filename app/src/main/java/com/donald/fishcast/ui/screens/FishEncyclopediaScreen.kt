@@ -38,32 +38,29 @@ fun FishEncyclopediaScreen(
     modifier: Modifier = Modifier
 ) {
     val isDark = LocalIsDarkTheme.current
-    var selectedCategory by remember { mutableStateOf("Semua") }
+    val allLabel = if (isIndonesian) "Semua" else "All"
+    val reefLabel = if (isIndonesian) "Karang & Tubiran" else "Coral & Reef"
+    val pelagicLabel = if (isIndonesian) "Pelagis Samudra" else "Open Pelagic"
+    val estuaryLabel = if (isIndonesian) "Muara & Bakau" else "Estuary & Mangrove"
+    val coastalLabel = if (isIndonesian) "Pesisir Dangkal" else "Shallow Coastal"
 
-    val categories = listOf("Semua", "Karang & Tubiran", "Pelagis Samudra", "Muara & Bakau", "Pesisir Dangkal")
+    var selectedCategory by remember(isIndonesian) { mutableStateOf(allLabel) }
 
-    val displayedFish = remember(uiState.filteredFish, selectedCategory) {
-        if (selectedCategory == "Semua") {
+    val categories = remember(isIndonesian) {
+        listOf(allLabel, reefLabel, pelagicLabel, estuaryLabel, coastalLabel)
+    }
+
+    val displayedFish = remember(uiState.filteredFish, selectedCategory, isIndonesian) {
+        if (selectedCategory == allLabel) {
             uiState.filteredFish
         } else {
             uiState.filteredFish.filter { fish ->
+                val hab = fish.getHabitat(isIndonesian).lowercase()
                 when (selectedCategory) {
-                    "Karang & Tubiran" -> fish.habitatId.contains("karang", ignoreCase = true) ||
-                            fish.habitatId.contains("batu", ignoreCase = true) ||
-                            fish.habitatId.contains("tubiran", ignoreCase = true)
-                    "Pelagis Samudra" -> fish.habitatId.contains("pelagis", ignoreCase = true) ||
-                            fish.habitatId.contains("samudra", ignoreCase = true) ||
-                            fish.habitatId.contains("lepas", ignoreCase = true) ||
-                            fish.habitatId.contains("palung", ignoreCase = true) ||
-                            fish.habitatId.contains("rumpon", ignoreCase = true)
-                    "Muara & Bakau" -> fish.habitatId.contains("muara", ignoreCase = true) ||
-                            fish.habitatId.contains("mangrove", ignoreCase = true) ||
-                            fish.habitatId.contains("bakau", ignoreCase = true) ||
-                            fish.habitatId.contains("payau", ignoreCase = true)
-                    "Pesisir Dangkal" -> fish.habitatId.contains("pantai", ignoreCase = true) ||
-                            fish.habitatId.contains("dangkal", ignoreCase = true) ||
-                            fish.habitatId.contains("pesisir", ignoreCase = true) ||
-                            fish.habitatId.contains("lamun", ignoreCase = true)
+                    reefLabel -> hab.contains("karang") || hab.contains("batu") || hab.contains("tubiran") || hab.contains("reef")
+                    pelagicLabel -> hab.contains("pelagis") || hab.contains("samudra") || hab.contains("lepas") || hab.contains("palung") || hab.contains("rumpon") || hab.contains("pelagic") || hab.contains("ocean")
+                    estuaryLabel -> hab.contains("muara") || hab.contains("mangrove") || hab.contains("bakau") || hab.contains("payau") || hab.contains("estuar")
+                    coastalLabel -> hab.contains("pantai") || hab.contains("dangkal") || hab.contains("pesisir") || hab.contains("lamun") || hab.contains("coastal")
                     else -> true
                 }
             }
@@ -85,10 +82,11 @@ fun FishEncyclopediaScreen(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
+                        .statusBarsPadding()
                         .padding(horizontal = 16.dp, vertical = 16.dp)
                 ) {
                     Text(
-                        text = "KATALOG SPESIES NUSANTARA",
+                        text = if (isIndonesian) "KATALOG SPESIES NUSANTARA" else "INDONESIAN FISH SPECIES CATALOG",
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.primary,

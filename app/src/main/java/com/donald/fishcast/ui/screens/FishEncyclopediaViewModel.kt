@@ -39,10 +39,13 @@ class FishEncyclopediaViewModel(
         } else {
             val lower = query.lowercase().trim()
             val filtered = all.filter { fish ->
-                fish.getName(isIndonesian).lowercase().contains(lower) ||
+                fish.nameId.lowercase().contains(lower) ||
+                        fish.nameEn.lowercase().contains(lower) ||
                         fish.scientificName.lowercase().contains(lower) ||
-                        fish.getHabitat(isIndonesian).lowercase().contains(lower) ||
-                        fish.getCommonLocations(isIndonesian).any { it.lowercase().contains(lower) }
+                        fish.habitatId.lowercase().contains(lower) ||
+                        fish.habitatEn.lowercase().contains(lower) ||
+                        fish.commonLocationsId.any { it.lowercase().contains(lower) } ||
+                        fish.commonLocationsEn.any { it.lowercase().contains(lower) }
             }
             _uiState.value = _uiState.value.copy(filteredFish = filtered)
         }

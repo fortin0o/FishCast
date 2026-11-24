@@ -45,6 +45,14 @@
     <string name="recommended_fish_subtitle">Target ikan terbaik berdasarkan kondisi cuaca &amp; laut saat ini.</string>
     <string name="view_all">Lihat Semua</string>
     <string name="see_details">Lihat Detail</string>
+    <string name="collapse">Tutup</string>
+    <string name="details">Detail</string>
+    <string name="category_all">Semua</string>
+    <string name="category_reef">Karang &amp; Tubiran</string>
+    <string name="category_pelagic">Pelagis Samudra</string>
+    <string name="category_estuary">Muara &amp; Bakau</string>
+    <string name="category_coastal">Pesisir Dangkal</string>
+    <string name="back">Kembali</string>
 
     <!-- Fish Encyclopedia & Detail -->
     <string name="encyclopedia_title">Ensiklopedi Ikan</string>

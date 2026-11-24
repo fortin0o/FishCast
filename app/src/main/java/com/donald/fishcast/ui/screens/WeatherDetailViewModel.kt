@@ -38,6 +38,10 @@ class WeatherDetailViewModel(
         loadData()
     }
 
+    fun refresh() {
+        loadData()
+    }
+
     private fun loadData() {
         val location = _uiState.value.selectedLocation
         _uiState.value = _uiState.value.copy(isLoading = true)

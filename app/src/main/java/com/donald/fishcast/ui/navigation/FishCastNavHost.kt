@@ -99,7 +99,8 @@ fun FishCastMainContainer(
                 val uiState by weatherDetailViewModel.uiState.collectAsState()
                 WeatherDetailScreen(
                     uiState = uiState,
-                    isIndonesian = isIndonesian
+                    isIndonesian = isIndonesian,
+                    onRefresh = { weatherDetailViewModel.refresh() }
                 )
             }
 

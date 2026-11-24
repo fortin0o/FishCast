@@ -151,13 +151,23 @@ fun LocationHeader(
     if (showSheet) {
         val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
         var searchQuery by remember { mutableStateOf("") }
-        var selectedRegion by remember { mutableStateOf("Semua") }
+        val allLabel = if (isIndonesian) "Semua" else "All"
+        var selectedRegion by remember(isIndonesian) { mutableStateOf(allLabel) }
 
-        val regions = listOf("Semua", "Jawa", "Sumatera", "Bali & Nusa Tenggara", "Kalimantan", "Sulawesi", "Maluku", "Papua")
+        val regions = remember(isIndonesian) {
+            if (isIndonesian) {
+                listOf("Semua", "Jawa", "Sumatera", "Bali & Nusa Tenggara", "Kalimantan", "Sulawesi", "Maluku", "Papua")
+            } else {
+                listOf("All", "Java", "Sumatra", "Bali & Nusa Tenggara", "Kalimantan", "Sulawesi", "Maluku", "Papua")
+            }
+        }
 
-        val filteredLocations = remember(searchQuery, selectedRegion) {
+        val filteredLocations = remember(searchQuery, selectedRegion, isIndonesian) {
+            val isAll = selectedRegion == "Semua" || selectedRegion == "All"
             LocationInfo.DEFAULT_LOCATIONS.filter { loc ->
-                val matchesRegion = selectedRegion == "Semua" || loc.getRegion(isIndonesian).contains(selectedRegion, ignoreCase = true)
+                val matchesRegion = isAll ||
+                        loc.getRegion(isIndonesian).contains(selectedRegion, ignoreCase = true) ||
+                        loc.getRegion(!isIndonesian).contains(selectedRegion, ignoreCase = true)
                 val matchesSearch = searchQuery.isBlank() ||
                         loc.getName(isIndonesian).contains(searchQuery, ignoreCase = true) ||
                         loc.getRegion(isIndonesian).contains(searchQuery, ignoreCase = true) ||

@@ -45,6 +45,14 @@
     <string name="recommended_fish_subtitle">Best targeted species based on current weather &amp; ocean conditions.</string>
     <string name="view_all">View All</string>
     <string name="see_details">See Details</string>
+    <string name="collapse">Close</string>
+    <string name="details">Details</string>
+    <string name="category_all">All</string>
+    <string name="category_reef">Coral &amp; Reef</string>
+    <string name="category_pelagic">Open Pelagic</string>
+    <string name="category_estuary">Estuary &amp; Mangrove</string>
+    <string name="category_coastal">Shallow Coastal</string>
+    <string name="back">Back</string>
 
     <!-- Fish Encyclopedia & Detail -->
     <string name="encyclopedia_title">Fish Encyclopedia</string>
