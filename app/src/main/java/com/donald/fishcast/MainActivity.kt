@@ -33,7 +33,7 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        installSplashScreen()
+        val splashScreen = installSplashScreen()
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
@@ -51,6 +51,10 @@ class MainActivity : ComponentActivity() {
         val fishEncyclopediaViewModel = FishEncyclopediaViewModel(fishRepository)
         val fishDetailViewModel = FishDetailViewModel(fishRepository)
         val settingsViewModel = SettingsViewModel(userPreferencesManager)
+
+        splashScreen.setKeepOnScreenCondition {
+            !homeViewModel.isAppReady.value
+        }
 
         setContent {
             val language by settingsViewModel.currentLanguage.collectAsState()

@@ -32,8 +32,9 @@ fun FishCastMainContainer(
 
     val language by settingsViewModel.currentLanguage.collectAsState()
     val isIndonesian = language == "id"
+    val isAppReady by homeViewModel.isAppReady.collectAsState()
 
-    val showBottomBar = currentRoute in listOf(
+    val showBottomBar = isAppReady && currentRoute in listOf(
         BottomNavItem.Home.route,
         BottomNavItem.Weather.route,
         BottomNavItem.Encyclopedia.route,

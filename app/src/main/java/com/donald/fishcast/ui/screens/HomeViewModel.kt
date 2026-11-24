@@ -11,6 +11,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 
 data class HomeUiState(
     val isLoading: Boolean = true,
@@ -31,8 +32,53 @@ class HomeViewModel(
     private val _uiState = MutableStateFlow(HomeUiState())
     val uiState: StateFlow<HomeUiState> = _uiState.asStateFlow()
 
+    private val _isAppReady = MutableStateFlow(false)
+    val isAppReady: StateFlow<Boolean> = _isAppReady.asStateFlow()
+
     init {
-        loadData()
+        loadInitialData()
+    }
+
+    private fun loadInitialData() {
+        viewModelScope.launch {
+            withTimeoutOrNull(2500L) {
+                val location = _uiState.value.selectedLocation
+                val weatherResult = weatherRepository.getWeatherInfo(location.latitude, location.longitude)
+                val marineResult = weatherRepository.getMarineInfo(location.latitude, location.longitude)
+
+                val weather = weatherResult.data ?: WeatherInfo(28.5, 1, 12.0, 120, 75)
+                val marine = marineResult.data ?: MarineInfo(0.6, 28.0, 5.5, 135)
+                val score = calculateFishingScoreUseCase(weather, marine)
+                val recommended = fishRepository.getRecommendedFish(weather, marine)
+
+                val errorMsg = if (weatherResult is Resource.Error) weatherResult.message else if (marineResult is Resource.Error) marineResult.message else null
+
+                _uiState.value = _uiState.value.copy(
+                    isLoading = false,
+                    weather = weather,
+                    marine = marine,
+                    fishingScore = score,
+                    recommendedFish = recommended,
+                    errorMessage = errorMsg
+                )
+            }
+
+            // Fallback ensure state is ready even if network timed out
+            if (_uiState.value.isLoading) {
+                val weather = WeatherInfo(28.5, 1, 12.0, 120, 75)
+                val marine = MarineInfo(0.6, 28.0, 5.5, 135)
+                val score = calculateFishingScoreUseCase(weather, marine)
+                val recommended = fishRepository.getRecommendedFish(weather, marine)
+                _uiState.value = _uiState.value.copy(
+                    isLoading = false,
+                    weather = weather,
+                    marine = marine,
+                    fishingScore = score,
+                    recommendedFish = recommended
+                )
+            }
+            _isAppReady.value = true
+        }
     }
 
     fun onLocationSelected(location: LocationInfo) {
