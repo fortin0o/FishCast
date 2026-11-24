@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Ocean Crest Wave Underneath (Cyan) -->
+    <path
+        android:pathData="M36,68 C43,64 51,69 58,66 C64,63 69,65 74,68 C70,66 65,65 60,67 C53,70 45,66 36,68 Z"
+        android:fillColor="#FF00B4D8" />
+</vector>

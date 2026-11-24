@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Fish Body with Gradient Shimmer -->
+    <path
+        android:pathData="M42,65 C43,55 50,44 64,41 C73,39 77,44 76,47 C69,47 62,50 56,57 C52,62 48,66 42,65 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="42"
+                android:startY="65"
+                android:endX="76"
+                android:endY="41"
+                android:type="linear">
+                <item android:color="#FFFFFFFF" android:offset="0.0" />
+                <item android:color="#FFE8F2FF" android:offset="0.6" />
+                <item android:color="#FFD4E5FF" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Fish Tail Fin (Gold Accent) -->
+    <path
+        android:pathData="M42,65 C39,63 35,60 33,63 C36,66 38,68 39,71 C41,71 42,68 42,65 Z"
+        android:fillColor="#FFE5A93C" />
+    <path
+        android:pathData="M42,65 C38,66 35,68 34,71 C38,72 40,70 42,65 Z"
+        android:fillColor="#FFFFD56B" />
+
+    <!-- Fish Dorsal Fin (Gold Accent) -->
+    <path
+        android:pathData="M56,45 C59,42 63,41 65,42 C63,44 60,46 56,48 Z"
+        android:fillColor="#FFE5A93C" />
+
+    <!-- Fish Eye (Gold Sapphire Dot) -->
+    <path
+        android:pathData="M70,44m-1.2,0a1.2,1.2 0,1 1,2.4 0a1.2,1.2 0,1 1,-2.4 0"
+        android:fillColor="#FFE5A93C" />
+</vector>

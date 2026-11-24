@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="splash_background">#001F3F</color>
+    <color name="splash_background">#001933</color>
     <color name="splash_gold">#E5A93C</color>
     <color name="splash_navy">#003865</color>
     <color name="purple_200">#FFBB86FC</color>
