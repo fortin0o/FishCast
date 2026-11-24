@@ -13,12 +13,26 @@
     "recommendedBaitId": "Cumi-cumi, Udang Hidup, Ikan Lemuru",
     "descriptionEn": "Red Snapper is one of the most prized marine fish in Indonesian tropical waters. Known for its distinct reddish color and strong fight, it thrives in warm, reef-rich waters with moderate current.",
     "descriptionId": "Kakap Merah merupakan salah satu ikan laut primadona di perairan tropis Indonesia. Dikenal dengan warna kemerahan yang khas dan tarikannya yang kuat, ikan ini hidup subur di perairan hangat berkarang dengan arus sedang.",
-    "imageUrl": "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "file:///android_asset/fish_images/red_snapper.jpg",
     "minTemp": 24.0,
     "maxTemp": 31.0,
     "maxWaveHeight": 1.5,
-    "commonLocationsEn": ["Thousand Islands", "Sunda Strait", "Karimunjawa", "Natuna", "Belitung", "Raja Ampat"],
-    "commonLocationsId": ["Kepulauan Seribu", "Selat Sunda", "Karimunjawa", "Natuna", "Belitung", "Raja Ampat"]
+    "commonLocationsEn": [
+      "Thousand Islands",
+      "Sunda Strait",
+      "Karimunjawa",
+      "Natuna",
+      "Belitung",
+      "Raja Ampat"
+    ],
+    "commonLocationsId": [
+      "Kepulauan Seribu",
+      "Selat Sunda",
+      "Karimunjawa",
+      "Natuna",
+      "Belitung",
+      "Raja Ampat"
+    ]
   },
   {
     "id": "grouper",
@@ -34,12 +48,24 @@
     "recommendedBaitId": "Kepiting, Ikan Hidup, Tentakel Cumi",
     "descriptionEn": "Groupers are heavy bottom-dwelling ambush predators. They strike violently from rocky crevices and require strong tackle to pull away from structure.",
     "descriptionId": "Kerapu adalah predator dasar laut bertubuh tegap dan bertenaga besar. Mereka mengintai mangsa dari celah karang dan membutuhkan peranti pancing berkekuatan tinggi.",
-    "imageUrl": "https://images.unsplash.com/photo-1524704654690-b56c05c78a00?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "file:///android_asset/fish_images/grouper.jpg",
     "minTemp": 23.0,
     "maxTemp": 30.0,
     "maxWaveHeight": 1.2,
-    "commonLocationsEn": ["Karimunjawa", "Bali Strait", "Spermonde Makassar", "Ambon Bay", "Alor"],
-    "commonLocationsId": ["Karimunjawa", "Selat Bali", "Spermonde Makassar", "Teluk Ambon", "Pulau Alor"]
+    "commonLocationsEn": [
+      "Karimunjawa",
+      "Bali Strait",
+      "Spermonde Makassar",
+      "Ambon Bay",
+      "Alor"
+    ],
+    "commonLocationsId": [
+      "Karimunjawa",
+      "Selat Bali",
+      "Spermonde Makassar",
+      "Teluk Ambon",
+      "Pulau Alor"
+    ]
   },
   {
     "id": "yellowfin_tuna",
@@ -55,12 +81,26 @@
     "recommendedBaitId": "Metal Jig, Umpan Trolling, Ikan Terbang / Tongkol Kecil",
     "descriptionEn": "Yellowfin Tuna are fast, powerful pelagic torpedoes traveling in schools around temperature thermoclines. Highly prized for high-speed sport runs.",
     "descriptionId": "Tuna Sirip Kuning adalah perenang pelagis berkecepatan tinggi yang berenang dalam kawanan di pertemuan suhu samudra. Sangat diburu pemancing karena tarikan tenaganya yang luar biasa.",
-    "imageUrl": "https://images.unsplash.com/photo-1534043464124-3be32fe000c9?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "file:///android_asset/fish_images/yellowfin_tuna.jpg",
     "minTemp": 25.0,
     "maxTemp": 31.0,
     "maxWaveHeight": 2.0,
-    "commonLocationsEn": ["Pelabuhan Ratu", "Pacitan", "Nusa Penida", "Manado", "Banda Neira", "Biak"],
-    "commonLocationsId": ["Pelabuhan Ratu", "Pacitan", "Nusa Penida", "Teluk Manado", "Banda Neira", "Teluk Cenderawasih"]
+    "commonLocationsEn": [
+      "Pelabuhan Ratu",
+      "Pacitan",
+      "Nusa Penida",
+      "Manado",
+      "Banda Neira",
+      "Biak"
+    ],
+    "commonLocationsId": [
+      "Pelabuhan Ratu",
+      "Pacitan",
+      "Nusa Penida",
+      "Teluk Manado",
+      "Banda Neira",
+      "Teluk Cenderawasih"
+    ]
   },
   {
     "id": "giant_trevally",
@@ -76,12 +116,24 @@
     "recommendedBaitId": "Popper Permukaan, Stickbait, Ikan Belanak Hidup",
     "descriptionEn": "Known as the apex reef predator, Giant Trevally strikes topwater poppers with thunderous explosive power. They favor rough churning currents near reefs.",
     "descriptionId": "Dikenal sebagai raja predator terumbu karang nusantara. Kuwe Gerong menyambar umpan popper di permukaan air dengan ledakan air yang sangat spektakuler.",
-    "imageUrl": "https://images.unsplash.com/photo-1508873696983-2df515122519?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "file:///android_asset/fish_images/giant_trevally.jpg",
     "minTemp": 25.0,
     "maxTemp": 32.0,
     "maxWaveHeight": 1.8,
-    "commonLocationsEn": ["Labuan Bajo Komodo", "Raja Ampat", "Ujung Kulon", "Sabang", "Morotai"],
-    "commonLocationsId": ["Labuan Bajo Komodo", "Raja Ampat", "Ujung Kulon", "Sabang Aceh", "Morotai Halmahera"]
+    "commonLocationsEn": [
+      "Labuan Bajo Komodo",
+      "Raja Ampat",
+      "Ujung Kulon",
+      "Sabang",
+      "Morotai"
+    ],
+    "commonLocationsId": [
+      "Labuan Bajo Komodo",
+      "Raja Ampat",
+      "Ujung Kulon",
+      "Sabang Aceh",
+      "Morotai Halmahera"
+    ]
   },
   {
     "id": "spanish_mackerel",
@@ -97,12 +149,24 @@
     "recommendedBaitId": "Sendok/Spoon Logam, Jig Lempar, Ikan Kembung Segar, Selar",
     "descriptionEn": "Spanish Mackerel feature razor-sharp teeth and lightning speed. Highly sought-after by coastal trollers and cast fishermen across Indonesian waters.",
     "descriptionId": "Ikan Tenggiri memiliki barisan gigi tajam seperti silet dan kecepatan meluncur secepat kilat. Merupakan ikan konsumsi dan target pancing favorit di seluruh pesisir Indonesia.",
-    "imageUrl": "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "file:///android_asset/fish_images/spanish_mackerel.jpg",
     "minTemp": 24.0,
     "maxTemp": 30.0,
     "maxWaveHeight": 1.2,
-    "commonLocationsEn": ["Thousand Islands", "Natuna", "Belitung", "Sunda Strait", "Spermonde Makassar"],
-    "commonLocationsId": ["Kepulauan Seribu", "Natuna Anambas", "Belitung", "Selat Sunda", "Makassar"]
+    "commonLocationsEn": [
+      "Thousand Islands",
+      "Natuna",
+      "Belitung",
+      "Sunda Strait",
+      "Spermonde Makassar"
+    ],
+    "commonLocationsId": [
+      "Kepulauan Seribu",
+      "Natuna Anambas",
+      "Belitung",
+      "Selat Sunda",
+      "Makassar"
+    ]
   },
   {
     "id": "mahi_mahi",
@@ -118,12 +182,24 @@
     "recommendedBaitId": "Umpan Permukaan Konahead, Cumi, Ikan Terbang Kecil",
     "descriptionEn": "Mahi Mahi are dazzling golden-green acrobats that leap repeatedly when hooked. They congregate under floating debris and FADs (Rumpon) in blue waters.",
     "descriptionId": "Ikan Lemadang memiliki kilau warna emas kehijauan yang memukau dan suka melompat berakrobatik di udara. Sering berkumpul di sekitar rumpon laut dalam Indonesia.",
-    "imageUrl": "https://images.unsplash.com/photo-1534043464124-3be32fe000c9?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "file:///android_asset/fish_images/mahi_mahi.jpg",
     "minTemp": 26.0,
     "maxTemp": 32.0,
     "maxWaveHeight": 1.5,
-    "commonLocationsEn": ["Pelabuhan Ratu", "Nusa Penida", "Amed Bali", "Lampung Bay", "Manado"],
-    "commonLocationsId": ["Pelabuhan Ratu", "Nusa Penida", "Amed Karangasem", "Teluk Lampung", "Teluk Manado"]
+    "commonLocationsEn": [
+      "Pelabuhan Ratu",
+      "Nusa Penida",
+      "Amed Bali",
+      "Lampung Bay",
+      "Manado"
+    ],
+    "commonLocationsId": [
+      "Pelabuhan Ratu",
+      "Nusa Penida",
+      "Amed Karangasem",
+      "Teluk Lampung",
+      "Teluk Manado"
+    ]
   },
   {
     "id": "barramundi",
@@ -139,12 +215,24 @@
     "recommendedBaitId": "Minnow Lure Mengapung, Soft Plastic Udang, Udang Vaname Hidup",
     "descriptionEn": "Barramundi inhabit mangrove root tangles and estuary ambush points. They are notorious for vigorous headshakes and gill-rattling airborne jumps.",
     "descriptionId": "Kakap Putih adalah predator muara sejati yang bersembunyi di akar bakau dan tiang dermaga. Terkenal suka melompat ke udara sambil menggelengkan insangnya yang tajam.",
-    "imageUrl": "https://images.unsplash.com/photo-1508873696983-2df515122519?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "file:///android_asset/fish_images/barramundi.jpg",
     "minTemp": 24.0,
     "maxTemp": 31.0,
     "maxWaveHeight": 0.8,
-    "commonLocationsEn": ["Madura Strait", "Mahakam Delta", "Merauke Estuary", "Bintan Riau", "Kotabaru"],
-    "commonLocationsId": ["Selat Madura", "Delta Mahakam", "Muara Merauke", "Pulau Bintan", "Pulau Laut Kotabaru"]
+    "commonLocationsEn": [
+      "Madura Strait",
+      "Mahakam Delta",
+      "Merauke Estuary",
+      "Bintan Riau",
+      "Kotabaru"
+    ],
+    "commonLocationsId": [
+      "Selat Madura",
+      "Delta Mahakam",
+      "Muara Merauke",
+      "Pulau Bintan",
+      "Pulau Laut Kotabaru"
+    ]
   },
   {
     "id": "barracuda",
@@ -160,12 +248,22 @@
     "recommendedBaitId": "Umpan Trolling Cepat, Sendok Logam Perak Berkilau, Ikan Kembung",
     "descriptionEn": "Great Barracudas are solitary ambushers armed with double rows of dagger teeth. They strike high-speed trolling lures with violent ferocity.",
     "descriptionId": "Barakuda adalah pemburu soliter bergigi belati ganda yang sangat agresif. Mereka menyambar umpan berkecepatan tinggi dengan hentakan yang mengejutkan.",
-    "imageUrl": "https://images.unsplash.com/photo-1524704654690-b56c05c78a00?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "file:///android_asset/fish_images/barracuda.jpg",
     "minTemp": 25.0,
     "maxTemp": 31.0,
     "maxWaveHeight": 1.5,
-    "commonLocationsEn": ["Derawan Islands", "Lembeh Strait", "Amed Bali", "Bali Strait"],
-    "commonLocationsId": ["Kepulauan Derawan", "Selat Lembeh Bitung", "Amed Bali", "Selat Bali"]
+    "commonLocationsEn": [
+      "Derawan Islands",
+      "Lembeh Strait",
+      "Amed Bali",
+      "Bali Strait"
+    ],
+    "commonLocationsId": [
+      "Kepulauan Derawan",
+      "Selat Lembeh Bitung",
+      "Amed Bali",
+      "Selat Bali"
+    ]
   },
   {
     "id": "skipjack_tuna",
@@ -181,12 +279,24 @@
     "recommendedBaitId": "Bulu Trolling, Sendok Kecil, Umpan Teri Segar",
     "descriptionEn": "Skipjack Tuna are aggressive schooling surface feeders. Highly iconic in eastern Indonesian waters such as Manado, Maluku, and Banda.",
     "descriptionId": "Ikan Cakalang adalah pelagis yang berburu secara berkelompok di permukaan air. Menjadi ikon perikanan Indonesia Timur seperti Manado, Maluku, dan Laut Banda.",
-    "imageUrl": "https://images.unsplash.com/photo-1534043464124-3be32fe000c9?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "file:///android_asset/fish_images/skipjack_tuna.jpg",
     "minTemp": 24.0,
     "maxTemp": 30.0,
     "maxWaveHeight": 1.6,
-    "commonLocationsEn": ["Manado Bay", "Banda Neira", "Ambon Bay", "Biak Cenderawasih", "Sumbawa"],
-    "commonLocationsId": ["Teluk Manado", "Banda Neira", "Teluk Ambon", "Biak Teluk Cenderawasih", "Teluk Saleh"]
+    "commonLocationsEn": [
+      "Manado Bay",
+      "Banda Neira",
+      "Ambon Bay",
+      "Biak Cenderawasih",
+      "Sumbawa"
+    ],
+    "commonLocationsId": [
+      "Teluk Manado",
+      "Banda Neira",
+      "Teluk Ambon",
+      "Biak Teluk Cenderawasih",
+      "Teluk Saleh"
+    ]
   },
   {
     "id": "sailfish",
@@ -202,12 +312,24 @@
     "recommendedBaitId": "Ikan Julung-julung Hidup, Trolling Ikan Terbang, Umpan Bird",
     "descriptionEn": "The fastest fish in the ocean, capable of bursts up to 110 km/h. Its majestic dorsal sail and tail-walking acrobatics make it the crown jewel of sportfishing.",
     "descriptionId": "Ikan tercepat di dunia yang mampu melesat hingga 110 km/jam. Layar punggungnya yang megah dan aksi menari di atas air menjadikannya mahkota sportfishing nusantara.",
-    "imageUrl": "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "file:///android_asset/fish_images/sailfish.jpg",
     "minTemp": 25.0,
     "maxTemp": 31.0,
     "maxWaveHeight": 1.4,
-    "commonLocationsEn": ["Ujung Kulon", "Pelabuhan Ratu", "Mentawai", "Raja Ampat", "Komodo"],
-    "commonLocationsId": ["Ujung Kulon Binuangeun", "Pelabuhan Ratu", "Kepulauan Mentawai", "Raja Ampat", "Labuan Bajo Komodo"]
+    "commonLocationsEn": [
+      "Ujung Kulon",
+      "Pelabuhan Ratu",
+      "Mentawai",
+      "Raja Ampat",
+      "Komodo"
+    ],
+    "commonLocationsId": [
+      "Ujung Kulon Binuangeun",
+      "Pelabuhan Ratu",
+      "Kepulauan Mentawai",
+      "Raja Ampat",
+      "Labuan Bajo Komodo"
+    ]
   },
   {
     "id": "black_marlin",
@@ -223,12 +345,24 @@
     "recommendedBaitId": "Ikan Cakalang Utuh Segar, Lure Konahead Besar, Skirt Trolling",
     "descriptionEn": "The ultimate heavyweight saltwater trophy. Reaching well over 400 kg, Black Marlin tests angler stamina and heavy tackle to the absolute limit.",
     "descriptionId": "Trophy ikan terberat dan terkuat di samudra. Mampu mencapai bobot ratusan kilogram, Marlin Hitam menuntut ketahanan fisik pemancing dan peralatan kelas berat.",
-    "imageUrl": "https://images.unsplash.com/photo-1534043464124-3be32fe000c9?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "file:///android_asset/fish_images/black_marlin.jpg",
     "minTemp": 24.0,
     "maxTemp": 30.0,
     "maxWaveHeight": 2.2,
-    "commonLocationsEn": ["Pelabuhan Ratu", "Mentawai", "Banda Neira", "Rote Timor", "Pacitan"],
-    "commonLocationsId": ["Pelabuhan Ratu", "Kepulauan Mentawai", "Banda Neira", "Pulau Rote", "Laut Lepas Pacitan"]
+    "commonLocationsEn": [
+      "Pelabuhan Ratu",
+      "Mentawai",
+      "Banda Neira",
+      "Rote Timor",
+      "Pacitan"
+    ],
+    "commonLocationsId": [
+      "Pelabuhan Ratu",
+      "Kepulauan Mentawai",
+      "Banda Neira",
+      "Pulau Rote",
+      "Laut Lepas Pacitan"
+    ]
   },
   {
     "id": "wahoo",
@@ -244,12 +378,24 @@
     "recommendedBaitId": "High-Speed Trolling Lure, Umpan Tongkol Rangka Kawat Baja",
     "descriptionEn": "A solitary torpedo predator known for sizzling initial reel runs exceeding 80 km/h. It requires steel wire traces to withstand razor-sharp serrated teeth.",
     "descriptionId": "Predator torpedo soliter dengan kecepatan tarikan awal mendesis melebihi 80 km/jam. Memerlukan leader kawat baja tahan potong dari giginya yang bergerigi tajam.",
-    "imageUrl": "https://images.unsplash.com/photo-1508873696983-2df515122519?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "file:///android_asset/fish_images/wahoo.jpg",
     "minTemp": 24.0,
     "maxTemp": 30.0,
     "maxWaveHeight": 1.6,
-    "commonLocationsEn": ["Nusa Penida", "Alor", "Sabang", "Morotai", "Pelabuhan Ratu"],
-    "commonLocationsId": ["Nusa Penida Bali", "Pulau Alor", "Sabang Aceh", "Morotai Halmahera", "Pelabuhan Ratu"]
+    "commonLocationsEn": [
+      "Nusa Penida",
+      "Alor",
+      "Sabang",
+      "Morotai",
+      "Pelabuhan Ratu"
+    ],
+    "commonLocationsId": [
+      "Nusa Penida Bali",
+      "Pulau Alor",
+      "Sabang Aceh",
+      "Morotai Halmahera",
+      "Pelabuhan Ratu"
+    ]
   },
   {
     "id": "dogtooth_tuna",
@@ -265,12 +411,24 @@
     "recommendedBaitId": "Heavy Metal Jig (200-400 gr), Umpan Sunglir Hidup, Tongkol",
     "descriptionEn": "Regarded as the most brutal adversary in vertical jigging. Dogtooth dives straight into razor-sharp coral rocks instantly upon hookup to sever the line.",
     "descriptionId": "Musuh paling beringas dalam teknik speed jigging laut dalam. Begitu terkait kail, Dogtooth langsung menukik ke dasar karang tajam untuk memutuskan senar.",
-    "imageUrl": "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "file:///android_asset/fish_images/dogtooth_tuna.jpg",
     "minTemp": 23.0,
     "maxTemp": 29.0,
     "maxWaveHeight": 2.0,
-    "commonLocationsEn": ["Alor Strait", "Banda Neira", "Labuan Bajo Komodo", "Derawan", "Raja Ampat"],
-    "commonLocationsId": ["Selat Pantar Alor", "Banda Neira", "Labuan Bajo Komodo", "Kepulauan Derawan", "Raja Ampat"]
+    "commonLocationsEn": [
+      "Alor Strait",
+      "Banda Neira",
+      "Labuan Bajo Komodo",
+      "Derawan",
+      "Raja Ampat"
+    ],
+    "commonLocationsId": [
+      "Selat Pantar Alor",
+      "Banda Neira",
+      "Labuan Bajo Komodo",
+      "Kepulauan Derawan",
+      "Raja Ampat"
+    ]
   },
   {
     "id": "bluefin_trevally",
@@ -286,12 +444,22 @@
     "recommendedBaitId": "Popper Ukuran Sedang, Minnow Berkilau, Micro Jig",
     "descriptionEn": "Easily recognized by its electric blue fins and iridescent speckles. Extremely fast and aggressive target for light tackle casting on shallow reefs.",
     "descriptionId": "Mudah dikenali dari sirip birunya yang menyala seperti neon elektrik. Sangat agresif menyambar umpan casting ringan di terumbu karang dangkal.",
-    "imageUrl": "https://images.unsplash.com/photo-1508873696983-2df515122519?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "file:///android_asset/fish_images/bluefin_trevally.jpg",
     "minTemp": 25.0,
     "maxTemp": 31.0,
     "maxWaveHeight": 1.4,
-    "commonLocationsEn": ["Nusa Penida", "Bali Strait", "Thousand Islands", "Wakatobi"],
-    "commonLocationsId": ["Nusa Penida Bali", "Selat Bali", "Kepulauan Seribu", "Wakatobi"]
+    "commonLocationsEn": [
+      "Nusa Penida",
+      "Bali Strait",
+      "Thousand Islands",
+      "Wakatobi"
+    ],
+    "commonLocationsId": [
+      "Nusa Penida Bali",
+      "Selat Bali",
+      "Kepulauan Seribu",
+      "Wakatobi"
+    ]
   },
   {
     "id": "mangrove_jack",
@@ -307,12 +475,22 @@
     "recommendedBaitId": "Crankbait Menyelam Dalam, Soft Frog, Anak Kepiting, Udang Hidup",
     "descriptionEn": "A fierce ruby-bronze ambush predator living inside submerged snags. It hits with ruthless force and immediately bolts into thick roots.",
     "descriptionId": "Predator perairan muara berwarna tembaga kemerahan yang bersembunyi di akar bakau. Sambaran kilatnya sangat brutal untuk menyeret umpan masuk ke dalam sangkar kayu.",
-    "imageUrl": "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "file:///android_asset/fish_images/mangrove_jack.jpg",
     "minTemp": 24.0,
     "maxTemp": 32.0,
     "maxWaveHeight": 0.7,
-    "commonLocationsEn": ["Mahakam Delta", "Bintan Riau", "Kotabaru", "Merauke Estuary"],
-    "commonLocationsId": ["Delta Mahakam", "Pulau Bintan", "Pulau Laut Kotabaru", "Muara Merauke"]
+    "commonLocationsEn": [
+      "Mahakam Delta",
+      "Bintan Riau",
+      "Kotabaru",
+      "Merauke Estuary"
+    ],
+    "commonLocationsId": [
+      "Delta Mahakam",
+      "Pulau Bintan",
+      "Pulau Laut Kotabaru",
+      "Muara Merauke"
+    ]
   },
   {
     "id": "leopard_coral_trout",
@@ -328,12 +506,24 @@
     "recommendedBaitId": "Slow Pitch Jig, Inchiku Lure, Ikan Teri Karang Segar",
     "descriptionEn": "The most prestigious and delicious reef fish in Indonesia. Boasts vibrant red coloration with radiant blue dots, prized both for sport and dining.",
     "descriptionId": "Ikan karang paling bernilai tinggi dan berasa lezat di nusantara. Berwarna merah menyala dengan bintik biru indah, target dambaan teknik slow jigging.",
-    "imageUrl": "https://images.unsplash.com/photo-1524704654690-b56c05c78a00?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "file:///android_asset/fish_images/leopard_coral_trout.jpg",
     "minTemp": 25.0,
     "maxTemp": 30.0,
     "maxWaveHeight": 1.2,
-    "commonLocationsEn": ["Wakatobi", "Labuan Bajo Komodo", "Raja Ampat", "Morotai", "Natuna"],
-    "commonLocationsId": ["Taman Nasional Wakatobi", "Labuan Bajo Komodo", "Raja Ampat", "Pulau Morotai", "Natuna Anambas"]
+    "commonLocationsEn": [
+      "Wakatobi",
+      "Labuan Bajo Komodo",
+      "Raja Ampat",
+      "Morotai",
+      "Natuna"
+    ],
+    "commonLocationsId": [
+      "Taman Nasional Wakatobi",
+      "Labuan Bajo Komodo",
+      "Raja Ampat",
+      "Pulau Morotai",
+      "Natuna Anambas"
+    ]
   },
   {
     "id": "giant_grouper",
@@ -349,12 +539,22 @@
     "recommendedBaitId": "Ikan Kakap Hidup, Gurita Utuh Segar, Daging Pari",
     "descriptionEn": "The largest bony reef fish in the world, growing up to 3 meters and 400 kg. Known to swallow large fish whole with massive jaw suction.",
     "descriptionId": "Spesies kerapu terbesar di dunia yang dapat mencapai bobot ratusan kilogram. Memiliki daya hisap mulut raksasa yang mampu menelan ikan besar secara utuh.",
-    "imageUrl": "https://images.unsplash.com/photo-1524704654690-b56c05c78a00?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "file:///android_asset/fish_images/giant_grouper.jpg",
     "minTemp": 24.0,
     "maxTemp": 30.0,
     "maxWaveHeight": 1.4,
-    "commonLocationsEn": ["Togean Islands", "Biak Cenderawasih", "Karimunjawa", "Mentawai"],
-    "commonLocationsId": ["Kepulauan Togean", "Teluk Cenderawasih", "Karimunjawa", "Kepulauan Mentawai"]
+    "commonLocationsEn": [
+      "Togean Islands",
+      "Biak Cenderawasih",
+      "Karimunjawa",
+      "Mentawai"
+    ],
+    "commonLocationsId": [
+      "Kepulauan Togean",
+      "Teluk Cenderawasih",
+      "Karimunjawa",
+      "Kepulauan Mentawai"
+    ]
   },
   {
     "id": "yellowtail_fusilier",
@@ -370,12 +570,22 @@
     "recommendedBaitId": "Rebon/Udang Kecil, Irisan Cumi Halus, Rangkaian Sabiki",
     "descriptionEn": "Bright blue-bodied schooling fish with a bright golden-yellow tail. Highly sought after by coastal anglers using light tackle and sabiki rigs.",
     "descriptionId": "Ikan bergerombol berwarna biru cerah dengan ekor kuning keemasan. Sangat populer bagi pemancing rekreasi keluarga dan teknik sabiki di Kepulauan Seribu dan Karimunjawa.",
-    "imageUrl": "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "file:///android_asset/fish_images/yellowtail_fusilier.jpg",
     "minTemp": 25.0,
     "maxTemp": 31.0,
     "maxWaveHeight": 1.0,
-    "commonLocationsEn": ["Thousand Islands", "Karimunjawa", "Natuna", "Belitung"],
-    "commonLocationsId": ["Kepulauan Seribu", "Karimunjawa", "Natuna", "Belitung Selat Gaspar"]
+    "commonLocationsEn": [
+      "Thousand Islands",
+      "Karimunjawa",
+      "Natuna",
+      "Belitung"
+    ],
+    "commonLocationsId": [
+      "Kepulauan Seribu",
+      "Karimunjawa",
+      "Natuna",
+      "Belitung Selat Gaspar"
+    ]
   },
   {
     "id": "rabbitfish",
@@ -391,12 +601,22 @@
     "recommendedBaitId": "Lumut Laut Hijau, Umpan Racikan Terigu, Nasi Lumat, Udang Halus",
     "descriptionEn": "Famous for the delicate art of 'Negeg' fishing using garong treble hooks and sensitive fiber poles. Possesses venomous defensive dorsal spines.",
     "descriptionId": "Ikan legendaris seni mancing 'Negeg' menggunakan mata kail garong dan joran tegek lentur. Hati-hati dengan duri siripnya yang mengandung racun penyengat.",
-    "imageUrl": "https://images.unsplash.com/photo-1524704654690-b56c05c78a00?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "file:///android_asset/fish_images/rabbitfish.jpg",
     "minTemp": 25.0,
     "maxTemp": 31.0,
     "maxWaveHeight": 0.8,
-    "commonLocationsEn": ["Thousand Islands", "Karimunjawa", "Bali Strait", "Madura Strait"],
-    "commonLocationsId": ["Kepulauan Seribu", "Karimunjawa", "Selat Bali", "Selat Madura"]
+    "commonLocationsEn": [
+      "Thousand Islands",
+      "Karimunjawa",
+      "Bali Strait",
+      "Madura Strait"
+    ],
+    "commonLocationsId": [
+      "Kepulauan Seribu",
+      "Karimunjawa",
+      "Selat Bali",
+      "Selat Madura"
+    ]
   },
   {
     "id": "talang_talang",
@@ -412,12 +632,24 @@
     "recommendedBaitId": "Popper Permukaan, Sendok Logam Berkilau, Ikan Belanak Hidup",
     "descriptionEn": "A sleek silver fighter famous for aerial acrobatics and blistering surface runs. Often patrols shallow sandy channels and river entrances.",
     "descriptionId": "Petarung perak berpostur pipih yang gemar melompat tinggi di atas permukaan air. Sering berpatroli memburu mangsa di mulut muara dan perairan dangkal.",
-    "imageUrl": "https://images.unsplash.com/photo-1508873696983-2df515122519?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "file:///android_asset/fish_images/talang_talang.jpg",
     "minTemp": 24.0,
     "maxTemp": 31.0,
     "maxWaveHeight": 1.2,
-    "commonLocationsEn": ["Thousand Islands", "Madura Strait", "Karimata Strait", "Mahakam Delta", "Sibolga"],
-    "commonLocationsId": ["Kepulauan Seribu", "Selat Madura", "Selat Karimata", "Delta Mahakam", "Teluk Sibolga"]
+    "commonLocationsEn": [
+      "Thousand Islands",
+      "Madura Strait",
+      "Karimata Strait",
+      "Mahakam Delta",
+      "Sibolga"
+    ],
+    "commonLocationsId": [
+      "Kepulauan Seribu",
+      "Selat Madura",
+      "Selat Karimata",
+      "Delta Mahakam",
+      "Teluk Sibolga"
+    ]
   },
   {
     "id": "black_pomfret",
@@ -433,12 +665,22 @@
     "recommendedBaitId": "Cacing Laut, Daging Udang Kupas, Umpan Olahan Pelet Halus",
     "descriptionEn": "A diamond-shaped coastal fish famous for its delectable white meat. Often feeds near sandy bottom sediments in moderate currents.",
     "descriptionId": "Ikan pesisir bertubuh pipih belah ketupat dengan daging yang sangat gurih dan empuk. Mencari makan di dasar lumpur berpasir pada arus sedang.",
-    "imageUrl": "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "file:///android_asset/fish_images/black_pomfret.jpg",
     "minTemp": 25.0,
     "maxTemp": 31.0,
     "maxWaveHeight": 0.9,
-    "commonLocationsEn": ["Madura Strait", "Merauke Estuary", "Java Sea", "Karimata"],
-    "commonLocationsId": ["Selat Madura", "Muara Merauke", "Pesisir Laut Jawa", "Selat Karimata"]
+    "commonLocationsEn": [
+      "Madura Strait",
+      "Merauke Estuary",
+      "Java Sea",
+      "Karimata"
+    ],
+    "commonLocationsId": [
+      "Selat Madura",
+      "Muara Merauke",
+      "Pesisir Laut Jawa",
+      "Selat Karimata"
+    ]
   },
   {
     "id": "silver_pomfret",
@@ -454,12 +696,22 @@
     "recommendedBaitId": "Daging Udang Kupas Halus, Cumi-cumi Kecil, Undur-undur Laut",
     "descriptionEn": "One of the highest-value commercial and sporting coastal fish. It has radiant silver skin and requires delicate presentations with light monofilament lines.",
     "descriptionId": "Salah satu ikan termahal di pasar dan buruan bergengsi pemancing muara. Memiliki sisik perak berkilau dan membutuhkan teknik pancing halus dengan senar kecil.",
-    "imageUrl": "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "file:///android_asset/fish_images/silver_pomfret.jpg",
     "minTemp": 25.0,
     "maxTemp": 31.0,
     "maxWaveHeight": 0.8,
-    "commonLocationsEn": ["Karimata Strait", "Bintan Riau", "Mahakam Delta", "Madura Strait"],
-    "commonLocationsId": ["Selat Karimata", "Pulau Bintan", "Delta Mahakam", "Selat Madura"]
+    "commonLocationsEn": [
+      "Karimata Strait",
+      "Bintan Riau",
+      "Mahakam Delta",
+      "Madura Strait"
+    ],
+    "commonLocationsId": [
+      "Selat Karimata",
+      "Pulau Bintan",
+      "Delta Mahakam",
+      "Selat Madura"
+    ]
   },
   {
     "id": "kawakawa",
@@ -475,11 +727,23 @@
     "recommendedBaitId": "Micro Jig (15-40 gr), Bulu Sabiki, Ikan Teri Segar",
     "descriptionEn": "A fast pelagic mini-tuna marked with distinct dark wavy patterns and belly dots. Frequently boils on surface baitfish near coastal shores.",
     "descriptionId": "Mini-tuna pelagis pesisir bercorak garis bergelombang gelap di punggung dan bintik khas di dada. Sering membuat buih air mendidih saat memburu kawanan teri di dekat pantai.",
-    "imageUrl": "https://images.unsplash.com/photo-1534043464124-3be32fe000c9?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "file:///android_asset/fish_images/kawakawa.jpg",
     "minTemp": 25.0,
     "maxTemp": 32.0,
     "maxWaveHeight": 1.4,
-    "commonLocationsEn": ["Baron Yogyakarta", "Amed Bali", "Sibolga", "Ambon Bay", "Kotabaru"],
-    "commonLocationsId": ["Pantai Baron Yogyakarta", "Amed Karangasem", "Teluk Sibolga", "Teluk Ambon", "Pulau Laut Kotabaru"]
+    "commonLocationsEn": [
+      "Baron Yogyakarta",
+      "Amed Bali",
+      "Sibolga",
+      "Ambon Bay",
+      "Kotabaru"
+    ],
+    "commonLocationsId": [
+      "Pantai Baron Yogyakarta",
+      "Amed Karangasem",
+      "Teluk Sibolga",
+      "Teluk Ambon",
+      "Pulau Laut Kotabaru"
+    ]
   }
 ]
