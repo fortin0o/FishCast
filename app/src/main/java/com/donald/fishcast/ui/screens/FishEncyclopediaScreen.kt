@@ -3,15 +3,17 @@ package com.donald.fishcast.ui.screens
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.SearchOff
 import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -36,6 +38,37 @@ fun FishEncyclopediaScreen(
     modifier: Modifier = Modifier
 ) {
     val isDark = LocalIsDarkTheme.current
+    var selectedCategory by remember { mutableStateOf("Semua") }
+
+    val categories = listOf("Semua", "Karang & Tubiran", "Pelagis Samudra", "Muara & Bakau", "Pesisir Dangkal")
+
+    val displayedFish = remember(uiState.filteredFish, selectedCategory) {
+        if (selectedCategory == "Semua") {
+            uiState.filteredFish
+        } else {
+            uiState.filteredFish.filter { fish ->
+                when (selectedCategory) {
+                    "Karang & Tubiran" -> fish.habitatId.contains("karang", ignoreCase = true) ||
+                            fish.habitatId.contains("batu", ignoreCase = true) ||
+                            fish.habitatId.contains("tubiran", ignoreCase = true)
+                    "Pelagis Samudra" -> fish.habitatId.contains("pelagis", ignoreCase = true) ||
+                            fish.habitatId.contains("samudra", ignoreCase = true) ||
+                            fish.habitatId.contains("lepas", ignoreCase = true) ||
+                            fish.habitatId.contains("palung", ignoreCase = true) ||
+                            fish.habitatId.contains("rumpon", ignoreCase = true)
+                    "Muara & Bakau" -> fish.habitatId.contains("muara", ignoreCase = true) ||
+                            fish.habitatId.contains("mangrove", ignoreCase = true) ||
+                            fish.habitatId.contains("bakau", ignoreCase = true) ||
+                            fish.habitatId.contains("payau", ignoreCase = true)
+                    "Pesisir Dangkal" -> fish.habitatId.contains("pantai", ignoreCase = true) ||
+                            fish.habitatId.contains("dangkal", ignoreCase = true) ||
+                            fish.habitatId.contains("pesisir", ignoreCase = true) ||
+                            fish.habitatId.contains("lamun", ignoreCase = true)
+                    else -> true
+                }
+            }
+        }
+    }
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
@@ -55,7 +88,7 @@ fun FishEncyclopediaScreen(
                         .padding(horizontal = 16.dp, vertical = 16.dp)
                 ) {
                     Text(
-                        text = "KATALOG SPESIES",
+                        text = "KATALOG SPESIES NUSANTARA",
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.primary,
@@ -112,6 +145,41 @@ fun FishEncyclopediaScreen(
                             .shadow(1.dp, RoundedCornerShape(16.dp)),
                         singleLine = true
                     )
+
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    // Category Filter Chips
+                    LazyRow(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        items(categories) { cat ->
+                            val isSelected = selectedCategory == cat
+                            FilterChip(
+                                selected = isSelected,
+                                onClick = { selectedCategory = cat },
+                                label = {
+                                    Text(
+                                        text = cat,
+                                        style = MaterialTheme.typography.labelSmall,
+                                        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium
+                                    )
+                                },
+                                shape = RoundedCornerShape(8.dp),
+                                colors = FilterChipDefaults.filterChipColors(
+                                    selectedContainerColor = MaterialTheme.colorScheme.primary,
+                                    selectedLabelColor = Color.White,
+                                    containerColor = if (isDark) DarkSurfaceSubtle else LightSurfaceSubtle,
+                                    labelColor = MaterialTheme.colorScheme.onSurface
+                                ),
+                                border = FilterChipDefaults.filterChipBorder(
+                                    enabled = true,
+                                    selected = isSelected,
+                                    borderColor = if (isSelected) Color.Transparent else if (isDark) DarkBorder else LightBorder
+                                )
+                            )
+                        }
+                    }
                 }
             }
         }
@@ -126,7 +194,7 @@ fun FishEncyclopediaScreen(
                 CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
             }
         } else {
-            if (uiState.filteredFish.isEmpty()) {
+            if (displayedFish.isEmpty()) {
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
@@ -157,7 +225,7 @@ fun FishEncyclopediaScreen(
                         )
                         Spacer(modifier = Modifier.height(8.dp))
                         Text(
-                            text = if (isIndonesian) "Coba cari dengan kata kunci lain" else "Try searching with different keywords",
+                            text = if (isIndonesian) "Coba cari dengan kata kunci lain atau ganti kategori" else "Try searching with different keywords or category",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -169,31 +237,51 @@ fun FishEncyclopediaScreen(
                         .fillMaxSize()
                         .padding(paddingValues),
                     contentPadding = PaddingValues(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
+                    // Summary Info Banner
                     item {
-                        Text(
-                            text = if (isIndonesian) "${uiState.filteredFish.size} Spesies Ikan Ditemukan" else "${uiState.filteredFish.size} Fish Species Found",
-                            style = MaterialTheme.typography.labelSmall,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.padding(bottom = 8.dp, start = 4.dp)
-                        )
+                        Surface(
+                            shape = RoundedCornerShape(12.dp),
+                            color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.4f),
+                            border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.2f)),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.Info,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.primary,
+                                    modifier = Modifier.size(20.dp)
+                                )
+                                Spacer(modifier = Modifier.width(12.dp))
+                                Column {
+                                    Text(
+                                        text = if (isIndonesian) "${displayedFish.size} Spesies Tersedia di Katalog" else "${displayedFish.size} Species Available in Catalog",
+                                        style = MaterialTheme.typography.titleSmall,
+                                        fontWeight = FontWeight.Bold,
+                                        color = MaterialTheme.colorScheme.onSurface
+                                    )
+                                    Text(
+                                        text = if (isIndonesian) "Meliputi 38 Spot Pemancingan di Seluruh Nusantara" else "Covers 38 Fishing Spots across Indonesia",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        fontSize = 11.sp
+                                    )
+                                }
+                            }
+                        }
                     }
 
-                    items(
-                        items = uiState.filteredFish,
-                        key = { it.id }
-                    ) { fish ->
+                    items(displayedFish, key = { it.id }) { fish ->
                         FishCard(
                             fish = fish,
                             isIndonesian = isIndonesian,
                             onClick = { onFishClick(fish.id) }
                         )
-                    }
-
-                    item {
-                        Spacer(modifier = Modifier.height(24.dp))
                     }
                 }
             }
@@ -204,7 +292,7 @@ fun FishEncyclopediaScreen(
 @Preview(showBackground = true)
 @Composable
 fun FishEncyclopediaScreenPreview() {
-    val sampleFish = listOf(
+    val sampleList = listOf(
         Fish(
             id = "red_snapper",
             nameEn = "Red Snapper",
@@ -214,15 +302,17 @@ fun FishEncyclopediaScreenPreview() {
             habitatId = "Terumbu Karang",
             depth = "10 - 90 m",
             bestTimeEn = "Morning",
-            bestTimeId = "Pagi",
+            bestTimeId = "Pagi Hari",
             recommendedBaitEn = "Squid",
-            recommendedBaitId = "Cumi",
+            recommendedBaitId = "Cumi-cumi",
             descriptionEn = "Prized reef fish.",
             descriptionId = "Ikan karang primadona.",
             imageUrl = "",
             minTemp = 24.0,
             maxTemp = 31.0,
-            maxWaveHeight = 1.5
+            maxWaveHeight = 1.5,
+            commonLocationsEn = listOf("Seribu", "Karimunjawa"),
+            commonLocationsId = listOf("Kepulauan Seribu", "Karimunjawa")
         )
     )
 
@@ -230,8 +320,8 @@ fun FishEncyclopediaScreenPreview() {
         FishEncyclopediaScreen(
             uiState = FishEncyclopediaUiState(
                 isLoading = false,
-                allFish = sampleFish,
-                filteredFish = sampleFish
+                allFish = sampleList,
+                filteredFish = sampleList
             ),
             isIndonesian = true,
             onSearchQueryChanged = {},

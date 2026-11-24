@@ -8,17 +8,13 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Place
-import androidx.compose.material.icons.filled.Schedule
-import androidx.compose.material.icons.filled.Thermostat
-import androidx.compose.material.icons.filled.VerticalAlignBottom
-import androidx.compose.material.icons.filled.Waves
+import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
@@ -32,6 +28,7 @@ import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.donald.fishcast.R
 import com.donald.fishcast.domain.model.Fish
+import com.donald.fishcast.domain.model.FishGuideHelper
 import com.donald.fishcast.ui.components.GlassCard
 import com.donald.fishcast.ui.theme.*
 
@@ -84,17 +81,19 @@ fun FishDetailScreen(
         } else {
             val fish = uiState.fish
             if (fish != null) {
+                val guideInfo = FishGuideHelper.getGuideInfo(fish.id)
+
                 Column(
                     modifier = Modifier
                         .fillMaxSize()
                         .padding(paddingValues)
                         .verticalScroll(rememberScrollState())
                 ) {
-                    // Image Banner with rounded bottom corners
+                    // Hero Image Banner with gradient overlay
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(240.dp)
+                            .height(260.dp)
                             .background(if (isDark) DarkSurfaceSubtle else LightSurfaceSubtle)
                     ) {
                         AsyncImage(
@@ -105,6 +104,67 @@ fun FishDetailScreen(
                             error = painterResource(id = R.drawable.ic_launcher_foreground),
                             modifier = Modifier.fillMaxSize()
                         )
+
+                        // Bottom gradient shadow for readable text overlay
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(120.dp)
+                                .align(Alignment.BottomCenter)
+                                .background(
+                                    Brush.verticalGradient(
+                                        colors = listOf(Color.Transparent, Color.Black.copy(alpha = 0.75f))
+                                    )
+                                )
+                        )
+
+                        // Floating badges inside image
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .align(Alignment.BottomStart)
+                                .padding(16.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.Bottom
+                        ) {
+                            Surface(
+                                shape = RoundedCornerShape(8.dp),
+                                color = LuxuryGold
+                            ) {
+                                Text(
+                                    text = if (isIndonesian) "Target Populer" else "Popular Target",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    color = Color.Black,
+                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                                )
+                            }
+
+                            Surface(
+                                shape = RoundedCornerShape(8.dp),
+                                color = Color.Black.copy(alpha = 0.6f),
+                                border = androidx.compose.foundation.BorderStroke(1.dp, Color.White.copy(alpha = 0.3f))
+                            ) {
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Default.VerticalAlignBottom,
+                                        contentDescription = null,
+                                        tint = CyanAccent,
+                                        modifier = Modifier.size(14.dp)
+                                    )
+                                    Spacer(modifier = Modifier.width(4.dp))
+                                    Text(
+                                        text = fish.depth,
+                                        style = MaterialTheme.typography.labelSmall,
+                                        fontWeight = FontWeight.Bold,
+                                        color = Color.White
+                                    )
+                                }
+                            }
+                        }
                     }
 
                     Column(
@@ -122,13 +182,14 @@ fun FishDetailScreen(
                             Column(modifier = Modifier.padding(24.dp)) {
                                 Text(
                                     text = fish.getName(isIndonesian),
-                                    fontSize = 28.sp,
+                                    fontSize = 26.sp,
                                     fontWeight = FontWeight.ExtraBold,
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
+                                Spacer(modifier = Modifier.height(4.dp))
                                 Text(
                                     text = fish.scientificName,
-                                    fontSize = 16.sp,
+                                    fontSize = 15.sp,
                                     fontStyle = FontStyle.Italic,
                                     color = MaterialTheme.colorScheme.primary,
                                     fontWeight = FontWeight.Medium
@@ -149,7 +210,7 @@ fun FishDetailScreen(
                                             style = MaterialTheme.typography.labelSmall,
                                             fontWeight = FontWeight.Bold,
                                             color = MaterialTheme.colorScheme.onPrimaryContainer,
-                                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
+                                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
                                         )
                                     }
 
@@ -158,14 +219,199 @@ fun FishDetailScreen(
                                         color = CyanAccent.copy(alpha = if (isDark) 0.2f else 0.12f)
                                     ) {
                                         Text(
-                                            text = "Maks Gelombang: ${fish.maxWaveHeight}m",
+                                            text = "Maks Ombak: ${fish.maxWaveHeight}m",
                                             style = MaterialTheme.typography.labelSmall,
                                             fontWeight = FontWeight.Bold,
                                             color = if (isDark) CyanAccent else BankNavyMedium,
-                                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
+                                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
                                         )
                                     }
                                 }
+                            }
+                        }
+
+                        // Fight Power & Aggressiveness Rating Card (New)
+                        GlassCard(
+                            modifier = Modifier.fillMaxWidth(),
+                            cornerRadius = 24.dp,
+                            elevation = 4.dp
+                        ) {
+                            Column(modifier = Modifier.padding(24.dp)) {
+                                Text(
+                                    text = if (isIndonesian) "KARAKTERISTIK TARIKAN & DAYA TARIK" else "FIGHT POWER & AGGRESSIVENESS",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.primary,
+                                    letterSpacing = 1.sp
+                                )
+
+                                Spacer(modifier = Modifier.height(16.dp))
+
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Column {
+                                        Text(
+                                            text = if (isIndonesian) "Daya Tarik Melawan Kail" else "Fight Power",
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+                                        Row(
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            modifier = Modifier.padding(top = 4.dp)
+                                        ) {
+                                            repeat(5) { index ->
+                                                Icon(
+                                                    imageVector = Icons.Default.Star,
+                                                    contentDescription = null,
+                                                    tint = if (index < guideInfo.fightPower) LuxuryGold else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.25f),
+                                                    modifier = Modifier.size(20.dp)
+                                                )
+                                            }
+                                            Spacer(modifier = Modifier.width(8.dp))
+                                            Text(
+                                                text = "${guideInfo.fightPower}/5",
+                                                style = MaterialTheme.typography.titleSmall,
+                                                fontWeight = FontWeight.Bold,
+                                                color = LuxuryGold
+                                            )
+                                        }
+                                    }
+
+                                    Surface(
+                                        shape = RoundedCornerShape(8.dp),
+                                        color = if (isDark) DarkSurfaceSubtle else LightSurfaceSubtle,
+                                        border = androidx.compose.foundation.BorderStroke(1.dp, if (isDark) DarkBorder else LightBorder)
+                                    ) {
+                                        Column(
+                                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                                            horizontalAlignment = Alignment.End
+                                        ) {
+                                            Text(
+                                                text = if (isIndonesian) "Tingkat Keahlian" else "Difficulty",
+                                                style = MaterialTheme.typography.labelSmall,
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                fontSize = 10.sp
+                                            )
+                                            Text(
+                                                text = guideInfo.getDifficulty(isIndonesian),
+                                                style = MaterialTheme.typography.labelSmall,
+                                                fontWeight = FontWeight.Bold,
+                                                color = MaterialTheme.colorScheme.primary
+                                            )
+                                        }
+                                    }
+                                }
+
+                                Spacer(modifier = Modifier.height(12.dp))
+
+                                Surface(
+                                    shape = RoundedCornerShape(12.dp),
+                                    color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f),
+                                    modifier = Modifier.fillMaxWidth()
+                                ) {
+                                    Row(
+                                        modifier = Modifier.padding(12.dp),
+                                        verticalAlignment = Alignment.CenterVertically
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Default.Bolt,
+                                            contentDescription = null,
+                                            tint = LuxuryGold,
+                                            modifier = Modifier.size(18.dp)
+                                        )
+                                        Spacer(modifier = Modifier.width(8.dp))
+                                        Text(
+                                            text = guideInfo.getAggressiveness(isIndonesian),
+                                            style = MaterialTheme.typography.bodySmall,
+                                            fontWeight = FontWeight.SemiBold,
+                                            color = MaterialTheme.colorScheme.onSurface
+                                        )
+                                    }
+                                }
+                            }
+                        }
+
+                        // Tackle & Technique Guide Card (New)
+                        GlassCard(
+                            modifier = Modifier.fillMaxWidth(),
+                            cornerRadius = 24.dp,
+                            elevation = 4.dp
+                        ) {
+                            Column(modifier = Modifier.padding(24.dp)) {
+                                Text(
+                                    text = if (isIndonesian) "PANDUAN TEKNIK & PIRANTI PANCING" else "TECHNIQUE & TACKLE GUIDE",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.primary,
+                                    letterSpacing = 1.sp
+                                )
+
+                                Spacer(modifier = Modifier.height(16.dp))
+
+                                // Technique Chips
+                                Text(
+                                    text = if (isIndonesian) "Teknik Pancing yang Efektif:" else "Effective Techniques:",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    fontWeight = FontWeight.Bold
+                                )
+                                Spacer(modifier = Modifier.height(8.dp))
+                                Row(
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                    modifier = Modifier.fillMaxWidth()
+                                ) {
+                                    guideInfo.getTechniques(isIndonesian).forEach { tech ->
+                                        Surface(
+                                            shape = RoundedCornerShape(8.dp),
+                                            color = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f),
+                                            border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.25f))
+                                        ) {
+                                            Text(
+                                                text = tech,
+                                                style = MaterialTheme.typography.labelSmall,
+                                                fontWeight = FontWeight.Bold,
+                                                color = MaterialTheme.colorScheme.primary,
+                                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
+                                            )
+                                        }
+                                    }
+                                }
+
+                                Spacer(modifier = Modifier.height(16.dp))
+                                HorizontalDivider(color = if (isDark) DarkBorder else LightBorderSubtle)
+                                Spacer(modifier = Modifier.height(16.dp))
+
+                                // Recommended Tackle Setup
+                                SpecItem(
+                                    icon = Icons.Default.Tune,
+                                    label = if (isIndonesian) "Setup Joran, Reel & Senar" else "Recommended Rod, Reel & Line",
+                                    value = guideInfo.getRecommendedTackle(isIndonesian)
+                                )
+
+                                Spacer(modifier = Modifier.height(12.dp))
+                                HorizontalDivider(color = if (isDark) DarkBorder else LightBorderSubtle)
+                                Spacer(modifier = Modifier.height(12.dp))
+
+                                // Recommended Bait
+                                SpecItem(
+                                    icon = Icons.Default.Info,
+                                    label = stringResource(R.string.recommended_bait),
+                                    value = fish.getRecommendedBait(isIndonesian)
+                                )
+
+                                Spacer(modifier = Modifier.height(12.dp))
+                                HorizontalDivider(color = if (isDark) DarkBorder else LightBorderSubtle)
+                                Spacer(modifier = Modifier.height(12.dp))
+
+                                // Best Season
+                                SpecItem(
+                                    icon = Icons.Default.CalendarMonth,
+                                    label = if (isIndonesian) "Musim Terbaik di Indonesia" else "Best Season in Indonesia",
+                                    value = guideInfo.getSeason(isIndonesian)
+                                )
                             }
                         }
 
@@ -180,7 +426,7 @@ fun FishDetailScreen(
                                 verticalArrangement = Arrangement.spacedBy(16.dp)
                             ) {
                                 Text(
-                                    text = "SPESIFIKASI HABITAT & TEKNIK",
+                                    text = if (isIndonesian) "SPESIFIKASI HABITAT & LINGKUNGAN" else "HABITAT & ENVIRONMENT SPECS",
                                     style = MaterialTheme.typography.labelSmall,
                                     fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.primary,
@@ -212,9 +458,9 @@ fun FishDetailScreen(
                                 HorizontalDivider(color = if (isDark) DarkBorder else LightBorderSubtle)
 
                                 SpecItem(
-                                    icon = Icons.Default.Info,
-                                    label = stringResource(R.string.recommended_bait),
-                                    value = fish.getRecommendedBait(isIndonesian)
+                                    icon = Icons.Default.Restaurant,
+                                    label = if (isIndonesian) "Nilai Kuliner & Olahraga" else "Culinary & Sport Value",
+                                    value = guideInfo.getCulinaryRating(isIndonesian)
                                 )
                             }
                         }
@@ -243,7 +489,68 @@ fun FishDetailScreen(
                             }
                         }
 
-                        // Best Fishing Spots in Indonesia
+                        // Angler Pro Tips Card (New)
+                        GlassCard(
+                            modifier = Modifier.fillMaxWidth(),
+                            cornerRadius = 24.dp,
+                            elevation = 4.dp
+                        ) {
+                            Column(modifier = Modifier.padding(24.dp)) {
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Icon(
+                                        imageVector = Icons.Default.Lightbulb,
+                                        contentDescription = null,
+                                        tint = LuxuryGold,
+                                        modifier = Modifier.size(20.dp)
+                                    )
+                                    Spacer(modifier = Modifier.width(8.dp))
+                                    Text(
+                                        text = if (isIndonesian) "TIPS & TRIK PEMANCING PROFESIONAL" else "ANGLER PRO TIPS",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        fontWeight = FontWeight.Bold,
+                                        color = MaterialTheme.colorScheme.primary,
+                                        letterSpacing = 1.sp
+                                    )
+                                }
+
+                                Spacer(modifier = Modifier.height(16.dp))
+
+                                guideInfo.getProTips(isIndonesian).forEachIndexed { index, tip ->
+                                    Row(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .padding(vertical = 4.dp),
+                                        verticalAlignment = Alignment.Top
+                                    ) {
+                                        Surface(
+                                            shape = CircleShape,
+                                            color = LuxuryGold.copy(alpha = 0.2f),
+                                            modifier = Modifier.size(22.dp)
+                                        ) {
+                                            Box(contentAlignment = Alignment.Center) {
+                                                Text(
+                                                    text = "${index + 1}",
+                                                    style = MaterialTheme.typography.labelSmall,
+                                                    fontWeight = FontWeight.Bold,
+                                                    color = LuxuryGold,
+                                                    fontSize = 11.sp
+                                                )
+                                            }
+                                        }
+                                        Spacer(modifier = Modifier.width(12.dp))
+                                        Text(
+                                            text = tip,
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.onSurface,
+                                            lineHeight = 20.sp,
+                                            modifier = Modifier.weight(1f)
+                                        )
+                                    }
+                                }
+                            }
+                        }
+
+                        // Best Fishing Spots in Indonesia Card
                         val commonLocations = fish.getCommonLocations(isIndonesian)
                         if (commonLocations.isNotEmpty()) {
                             GlassCard(
@@ -314,34 +621,41 @@ private fun SpecItem(
 
     Row(
         modifier = Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.Top
     ) {
-        Box(
-            modifier = Modifier
-                .size(40.dp)
-                .clip(CircleShape)
-                .background(if (isDark) DarkSurfaceSubtle else LightSurfaceSubtle),
-            contentAlignment = Alignment.Center
+        Surface(
+            shape = RoundedCornerShape(10.dp),
+            color = if (isDark) DarkSurfaceSubtle else LightSurfaceSubtle,
+            modifier = Modifier.size(36.dp)
         ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(24.dp)
-            )
+            Box(contentAlignment = Alignment.Center) {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(18.dp)
+                )
+            }
         }
+
         Spacer(modifier = Modifier.width(16.dp))
+
         Column(modifier = Modifier.weight(1f)) {
             Text(
-                text = label,
+                text = label.uppercase(),
                 style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.primary,
+                letterSpacing = 0.5.sp,
+                fontSize = 11.sp
             )
+            Spacer(modifier = Modifier.height(2.dp))
             Text(
                 text = value,
                 style = MaterialTheme.typography.bodyMedium,
                 fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.onSurface
+                color = MaterialTheme.colorScheme.onSurface,
+                lineHeight = 20.sp
             )
         }
     }
@@ -351,32 +665,30 @@ private fun SpecItem(
 @Composable
 fun FishDetailScreenPreview() {
     val sampleFish = Fish(
-        id = "red_snapper",
-        nameEn = "Red Snapper",
-        nameId = "Kakap Merah",
-        scientificName = "Lutjanus campechanus",
-        habitatEn = "Coral reefs, rocky sea floors, and offshore structures",
-        habitatId = "Terumbu karang, dasar laut berbatu",
-        depth = "10 - 90 m",
-        bestTimeEn = "Early Morning & Late Afternoon",
-        bestTimeId = "Pagi Hari & Sore Hari",
-        recommendedBaitEn = "Squid, Live Shrimp, Sardines",
-        recommendedBaitId = "Cumi-cumi, Udang Hidup",
-        descriptionEn = "Red Snapper is one of the most prized marine fish in tropical coastal waters.",
-        descriptionId = "Kakap Merah merupakan salah satu ikan laut primadona di perairan tropis.",
+        id = "giant_trevally",
+        nameEn = "Giant Trevally",
+        nameId = "Kuwe Gerong (GT)",
+        scientificName = "Caranx ignobilis",
+        habitatEn = "Reef Edges",
+        habitatId = "Pinggiran Karang & Selat",
+        depth = "2 - 50 m",
+        bestTimeEn = "High Tide & Early Morning",
+        bestTimeId = "Saat Pasang & Pagi Buta",
+        recommendedBaitEn = "Popper, Stickbait",
+        recommendedBaitId = "Popper, Stickbait",
+        descriptionEn = "Apex reef predator with immense power.",
+        descriptionId = "Raja predator karang nusantara bertenaga dahsyat.",
         imageUrl = "",
-        minTemp = 24.0,
-        maxTemp = 31.0,
-        maxWaveHeight = 1.5
+        minTemp = 25.0,
+        maxTemp = 32.0,
+        maxWaveHeight = 1.8,
+        commonLocationsEn = listOf("Labuan Bajo", "Raja Ampat"),
+        commonLocationsId = listOf("Labuan Bajo Komodo", "Raja Ampat")
     )
 
     FishCastTheme {
         FishDetailScreen(
-            uiState = FishDetailUiState(
-                isLoading = false,
-                fish = sampleFish
-            ),
-            isIndonesian = true,
+            uiState = FishDetailUiState(isLoading = false, fish = sampleFish),
             onBackClick = {}
         )
     }
