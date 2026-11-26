@@ -125,7 +125,7 @@ fun FishCard(
                     ) {
                         Surface(
                             shape = RoundedCornerShape(6.dp),
-                            color = CyanAccent.copy(alpha = if (isDark) 0.2f else 0.12f)
+                            color = if (isDark) MarineTealDark.copy(alpha = 0.15f) else CyanAccent.copy(alpha = 0.12f)
                         ) {
                             Row(
                                 verticalAlignment = Alignment.CenterVertically,
@@ -134,7 +134,7 @@ fun FishCard(
                                 Icon(
                                     imageVector = Icons.Default.VerticalAlignBottom,
                                     contentDescription = null,
-                                    tint = if (isDark) CyanAccent else BankNavyMedium,
+                                    tint = if (isDark) MarineTealDark else BankNavyMedium,
                                     modifier = Modifier.size(12.dp)
                                 )
                                 Spacer(modifier = Modifier.width(4.dp))
@@ -142,7 +142,7 @@ fun FishCard(
                                     text = fish.depth,
                                     style = MaterialTheme.typography.labelSmall,
                                     fontWeight = FontWeight.Bold,
-                                    color = if (isDark) CyanAccent else BankNavyMedium,
+                                    color = if (isDark) MarineTealDark else BankNavyMedium,
                                     fontSize = 11.sp
                                 )
                             }

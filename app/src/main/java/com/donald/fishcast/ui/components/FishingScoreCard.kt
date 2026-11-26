@@ -53,9 +53,9 @@ fun FishingScoreCard(
     val cardGradient = if (isDarkTheme) {
         Brush.linearGradient(
             colors = listOf(
-                Color(0xFF0F1A2C),
-                Color(0xFF16253D),
-                Color(0xFF1D3252)
+                Color(0xFF141C2B),
+                Color(0xFF192437),
+                Color(0xFF1F2D44)
             )
         )
     } else {
@@ -76,12 +76,12 @@ fun FishingScoreCard(
             .shadow(
                 elevation = 6.dp,
                 shape = RoundedCornerShape(20.dp),
-                ambientColor = Color(0x33002952),
-                spotColor = Color(0x40003F7D)
+                ambientColor = if (isDarkTheme) Color.Black.copy(alpha = 0.5f) else Color(0x33002952),
+                spotColor = if (isDarkTheme) Color.Black.copy(alpha = 0.6f) else Color(0x40003F7D)
             )
             .border(
                 width = 1.dp,
-                color = if (isDarkTheme) Color(0x4000A3FF) else Color(0x40FFFFFF),
+                color = if (isDarkTheme) Color(0x2EFFFFFF) else Color(0x40FFFFFF),
                 shape = RoundedCornerShape(20.dp)
             )
             .background(cardGradient, shape = RoundedCornerShape(20.dp))

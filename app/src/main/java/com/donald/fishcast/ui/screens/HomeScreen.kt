@@ -1,5 +1,6 @@
 package com.donald.fishcast.ui.screens
 
+import android.content.res.Configuration
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -19,6 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -44,6 +46,8 @@ fun HomeScreen(
 ) {
     val isDark = LocalIsDarkTheme.current
     val headerGradient = if (isDark) HeroHeaderGradientDark else HeroHeaderGradientLight
+    val configuration = LocalConfiguration.current
+    val isLandscape = configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
@@ -79,13 +83,11 @@ fun HomeScreen(
             } else {
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(bottom = 108.dp),
+                    contentPadding = PaddingValues(bottom = if (isLandscape) 24.dp else 108.dp),
                     verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
                     // =========================================================================
                     // 1. DYNAMIC HERO HEADER (SCROLLS NATURALLY WITH CONTENT)
-                    // The 2-tone blue header is attached to the scroll list so it moves up
-                    // and out of the viewport on scroll, keeping text high-contrast & clean.
                     // =========================================================================
                     item {
                         Box(
@@ -97,16 +99,15 @@ fun HomeScreen(
                                 )
                                 .statusBarsPadding()
                                 .padding(horizontal = 16.dp)
-                                .padding(top = 8.dp, bottom = 24.dp)
+                                .padding(top = 8.dp, bottom = if (isLandscape) 16.dp else 24.dp)
                         ) {
-                            Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                                // Header Row: App Name, Tagline, Refresh Button
+                            if (isLandscape) {
                                 Row(
                                     modifier = Modifier.fillMaxWidth(),
                                     horizontalArrangement = Arrangement.SpaceBetween,
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
-                                    Column(modifier = Modifier.weight(1f)) {
+                                    Column(modifier = Modifier.weight(0.42f)) {
                                         Text(
                                             text = stringResource(R.string.app_name),
                                             style = MaterialTheme.typography.headlineMedium,
@@ -117,263 +118,404 @@ fun HomeScreen(
                                         Text(
                                             text = stringResource(R.string.app_tagline),
                                             style = MaterialTheme.typography.bodySmall,
-                                            color = Color.White.copy(alpha = 0.85f)
-                                        )
-                                    }
-
-                                    Spacer(modifier = Modifier.width(12.dp))
-
-                                    // Refresh button with luxury banking squircle style
-                                    Surface(
-                                        shape = RoundedCornerShape(12.dp),
-                                        color = Color.White.copy(alpha = 0.2f),
-                                        border = BorderStroke(1.dp, Color.White.copy(alpha = 0.35f)),
-                                        modifier = Modifier
-                                            .size(40.dp)
-                                            .clickable { onRefresh() }
-                                    ) {
-                                        Box(contentAlignment = Alignment.Center) {
-                                            Icon(
-                                                imageVector = Icons.Default.Refresh,
-                                                contentDescription = "Muat Ulang",
-                                                tint = Color.White,
-                                                modifier = Modifier.size(20.dp)
-                                            )
-                                        }
-                                    }
-                                }
-
-                                // Location Selector Card (Translucent pill on blue header)
-                                LocationHeader(
-                                    selectedLocation = uiState.selectedLocation,
-                                    onLocationSelected = onLocationSelected,
-                                    isIndonesian = isIndonesian,
-                                    isTransparentBackground = true
-                                )
-                            }
-                        }
-                    }
-
-                    // =========================================================================
-                    // 2. ERROR WARNING BANNER (IF APPLICABLE)
-                    // =========================================================================
-                    uiState.errorMessage?.let { error ->
-                        item {
-                            Surface(
-                                shape = RoundedCornerShape(12.dp),
-                                color = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.85f),
-                                border = BorderStroke(
-                                    1.dp,
-                                    MaterialTheme.colorScheme.error.copy(alpha = 0.4f)
-                                ),
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(horizontal = 16.dp)
-                            ) {
-                                Row(
-                                    modifier = Modifier.padding(16.dp),
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Default.Info,
-                                        contentDescription = null,
-                                        tint = MaterialTheme.colorScheme.error,
-                                        modifier = Modifier.size(20.dp)
-                                    )
-                                    Spacer(modifier = Modifier.width(12.dp))
-                                    Text(
-                                        text = stringResource(R.string.error_offline),
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onErrorContainer
-                                    )
-                                }
-                            }
-                        }
-                    }
-
-                    // =========================================================================
-                    // 3. FISHING SCORE CARD
-                    // =========================================================================
-                    uiState.fishingScore?.let { score ->
-                        item {
-                            Box(modifier = Modifier.padding(horizontal = 16.dp)) {
-                                FishingScoreCard(fishingScore = score, isIndonesian = isIndonesian)
-                            }
-                        }
-                    }
-
-                    // =========================================================================
-                    // 4. SPOT-SPECIFIC FISH SECTION (IKAN KHAS DI SPOT INI)
-                    // =========================================================================
-                    if (uiState.spotFish.isNotEmpty()) {
-                        item {
-                            Column(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(horizontal = 16.dp)
-                                    .padding(top = 4.dp)
-                            ) {
-                                Row(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.SpaceBetween,
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    Column(modifier = Modifier.weight(1f)) {
-                                        Text(
-                                            text = if (isIndonesian) "IKAN KHAS SPOT INI" else "SPOT TARGET SPECIES",
-                                            style = MaterialTheme.typography.labelSmall,
-                                            fontWeight = FontWeight.Bold,
-                                            color = MaterialTheme.colorScheme.primary,
-                                            letterSpacing = 1.sp
-                                        )
-                                        Text(
-                                            text = if (isIndonesian) "Spesies Populer di ${uiState.selectedLocation.getName(isIndonesian)}" else "Popular at ${uiState.selectedLocation.getName(isIndonesian)}",
-                                            style = MaterialTheme.typography.titleMedium,
-                                            fontWeight = FontWeight.Bold,
-                                            color = MaterialTheme.colorScheme.onSurface,
+                                            color = Color.White.copy(alpha = 0.85f),
                                             maxLines = 1,
                                             overflow = TextOverflow.Ellipsis
                                         )
                                     }
-                                }
 
-                                Spacer(modifier = Modifier.height(12.dp))
+                                    Spacer(modifier = Modifier.width(16.dp))
 
-                                LazyRow(
-                                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                                    modifier = Modifier.fillMaxWidth()
-                                ) {
-                                    items(uiState.spotFish, key = { it.id }) { fish ->
+                                    Row(
+                                        modifier = Modifier.weight(0.58f),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.End
+                                    ) {
+                                        Box(modifier = Modifier.weight(1f)) {
+                                            LocationHeader(
+                                                selectedLocation = uiState.selectedLocation,
+                                                onLocationSelected = onLocationSelected,
+                                                isIndonesian = isIndonesian,
+                                                isTransparentBackground = true
+                                            )
+                                        }
+
+                                        Spacer(modifier = Modifier.width(12.dp))
+
                                         Surface(
-                                            shape = RoundedCornerShape(16.dp),
-                                            color = if (isDark) DarkSurfaceSubtle else LightSurfaceSubtle,
-                                            border = BorderStroke(1.dp, if (isDark) DarkBorder else LightBorder),
+                                            shape = RoundedCornerShape(12.dp),
+                                            color = Color.White.copy(alpha = 0.2f),
+                                            border = BorderStroke(1.dp, Color.White.copy(alpha = 0.35f)),
                                             modifier = Modifier
-                                                .width(150.dp)
-                                                .clickable { onFishClick(fish.id) }
+                                                .size(40.dp)
+                                                .clickable { onRefresh() }
                                         ) {
-                                            Column(modifier = Modifier.padding(12.dp)) {
-                                                Box(
-                                                    modifier = Modifier
-                                                        .fillMaxWidth()
-                                                        .height(88.dp)
-                                                        .clip(RoundedCornerShape(12.dp))
-                                                        .background(if (isDark) DarkSurface else LightSurface)
-                                                ) {
-                                                    AsyncImage(
-                                                        model = fish.imageUrl,
-                                                        contentDescription = fish.getName(isIndonesian),
-                                                        contentScale = ContentScale.Crop,
-                                                        placeholder = painterResource(id = R.drawable.ic_launcher_foreground),
-                                                        error = painterResource(id = R.drawable.ic_launcher_foreground),
-                                                        modifier = Modifier.fillMaxSize()
-                                                    )
-                                                }
-                                                Spacer(modifier = Modifier.height(8.dp))
-                                                Text(
-                                                    text = fish.getName(isIndonesian),
-                                                    style = MaterialTheme.typography.titleSmall,
-                                                    fontWeight = FontWeight.Bold,
-                                                    color = MaterialTheme.colorScheme.onSurface,
-                                                    maxLines = 1,
-                                                    overflow = TextOverflow.Ellipsis
-                                                )
-                                                Spacer(modifier = Modifier.height(2.dp))
-                                                Text(
-                                                    text = fish.depth,
-                                                    style = MaterialTheme.typography.labelSmall,
-                                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                            Box(contentAlignment = Alignment.Center) {
+                                                Icon(
+                                                    imageVector = Icons.Default.Refresh,
+                                                    contentDescription = "Muat Ulang",
+                                                    tint = Color.White,
+                                                    modifier = Modifier.size(20.dp)
                                                 )
                                             }
                                         }
                                     }
                                 }
-                            }
-                        }
-                    }
+                            } else {
+                                Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        horizontalArrangement = Arrangement.SpaceBetween,
+                                        verticalAlignment = Alignment.CenterVertically
+                                    ) {
+                                        Column(modifier = Modifier.weight(1f)) {
+                                            Text(
+                                                text = stringResource(R.string.app_name),
+                                                style = MaterialTheme.typography.headlineMedium,
+                                                fontWeight = FontWeight.ExtraBold,
+                                                color = Color.White,
+                                                letterSpacing = 0.5.sp
+                                            )
+                                            Text(
+                                                text = stringResource(R.string.app_tagline),
+                                                style = MaterialTheme.typography.bodySmall,
+                                                color = Color.White.copy(alpha = 0.85f)
+                                            )
+                                        }
 
-                    // =========================================================================
-                    // 5. WEATHER & MARINE STATUS CARDS
-                    // =========================================================================
-                    uiState.weather?.let { weather ->
-                        item {
-                            Box(modifier = Modifier.padding(horizontal = 16.dp)) {
-                                WeatherCard(weather = weather, isIndonesian = isIndonesian)
-                            }
-                        }
-                    }
+                                        Spacer(modifier = Modifier.width(12.dp))
 
-                    uiState.marine?.let { marine ->
-                        item {
-                            Box(modifier = Modifier.padding(horizontal = 16.dp)) {
-                                MarineCard(marine = marine, isIndonesian = isIndonesian)
-                            }
-                        }
-                    }
+                                        Surface(
+                                            shape = RoundedCornerShape(12.dp),
+                                            color = Color.White.copy(alpha = 0.2f),
+                                            border = BorderStroke(1.dp, Color.White.copy(alpha = 0.35f)),
+                                            modifier = Modifier
+                                                .size(40.dp)
+                                                .clickable { onRefresh() }
+                                        ) {
+                                            Box(contentAlignment = Alignment.Center) {
+                                                Icon(
+                                                    imageVector = Icons.Default.Refresh,
+                                                    contentDescription = "Muat Ulang",
+                                                    tint = Color.White,
+                                                    modifier = Modifier.size(20.dp)
+                                                )
+                                            }
+                                        }
+                                    }
 
-                    // =========================================================================
-                    // 6. SECTION TITLE: RECOMMENDED FISH (PREDIKSI TANGKAPAN IKAN)
-                    // =========================================================================
-                    item {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 16.dp)
-                                .padding(top = 4.dp),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    text = stringResource(R.string.recommended_fish_title),
-                                    style = MaterialTheme.typography.titleMedium,
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.onSurface
-                                )
-                                Text(
-                                    text = stringResource(R.string.recommended_fish_subtitle),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
-                            TextButton(onClick = onViewAllFishClick) {
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Text(
-                                        text = stringResource(R.string.view_all),
-                                        style = MaterialTheme.typography.labelMedium,
-                                        fontWeight = FontWeight.Bold,
-                                        color = MaterialTheme.colorScheme.primary
-                                    )
-                                    Spacer(modifier = Modifier.width(4.dp))
-                                    Icon(
-                                        imageVector = Icons.AutoMirrored.Filled.ArrowForward,
-                                        contentDescription = null,
-                                        tint = MaterialTheme.colorScheme.primary,
-                                        modifier = Modifier.size(16.dp)
+                                    LocationHeader(
+                                        selectedLocation = uiState.selectedLocation,
+                                        onLocationSelected = onLocationSelected,
+                                        isIndonesian = isIndonesian,
+                                        isTransparentBackground = true
                                     )
                                 }
                             }
                         }
                     }
 
-                    // =========================================================================
-                    // 7. FISH RECOMMENDATIONS LIST
-                    // =========================================================================
-                    item {
-                        Column(
-                            modifier = Modifier.padding(horizontal = 16.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            uiState.recommendedFish.forEach { fish ->
-                                FishCard(
-                                    fish = fish,
+                    if (isLandscape) {
+                        // =========================================================================
+                        // LANDSCAPE MODE: 2-COLUMN TELEMETRY DASHBOARD
+                        // =========================================================================
+                        item {
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = 16.dp),
+                                horizontalArrangement = Arrangement.spacedBy(16.dp),
+                                verticalAlignment = Alignment.Top
+                            ) {
+                                // Left Column: Fishing Score & Spot-specific fishes
+                                Column(
+                                    modifier = Modifier.weight(1f),
+                                    verticalArrangement = Arrangement.spacedBy(16.dp)
+                                ) {
+                                    uiState.errorMessage?.let { error ->
+                                        ErrorBanner()
+                                    }
+
+                                    uiState.fishingScore?.let { score ->
+                                        FishingScoreCard(fishingScore = score, isIndonesian = isIndonesian)
+                                    }
+
+                                    if (uiState.spotFish.isNotEmpty()) {
+                                        SpotFishSection(
+                                            spotFish = uiState.spotFish,
+                                            locationName = uiState.selectedLocation.getName(isIndonesian),
+                                            isIndonesian = isIndonesian,
+                                            isDark = isDark,
+                                            onFishClick = onFishClick
+                                        )
+                                    }
+                                }
+
+                                // Right Column: Weather, Marine, and Recommended Fish
+                                Column(
+                                    modifier = Modifier.weight(1f),
+                                    verticalArrangement = Arrangement.spacedBy(16.dp)
+                                ) {
+                                    uiState.weather?.let { weather ->
+                                        WeatherCard(weather = weather, isIndonesian = isIndonesian)
+                                    }
+
+                                    uiState.marine?.let { marine ->
+                                        MarineCard(marine = marine, isIndonesian = isIndonesian)
+                                    }
+
+                                    RecommendedFishSection(
+                                        recommendedFish = uiState.recommendedFish,
+                                        isIndonesian = isIndonesian,
+                                        onFishClick = onFishClick,
+                                        onViewAllFishClick = onViewAllFishClick
+                                    )
+                                }
+                            }
+                        }
+                    } else {
+                        // =========================================================================
+                        // PORTRAIT MODE: STACKED SINGLE COLUMN
+                        // =========================================================================
+                        uiState.errorMessage?.let { error ->
+                            item {
+                                Box(modifier = Modifier.padding(horizontal = 16.dp)) {
+                                    ErrorBanner()
+                                }
+                            }
+                        }
+
+                        uiState.fishingScore?.let { score ->
+                            item {
+                                Box(modifier = Modifier.padding(horizontal = 16.dp)) {
+                                    FishingScoreCard(fishingScore = score, isIndonesian = isIndonesian)
+                                }
+                            }
+                        }
+
+                        if (uiState.spotFish.isNotEmpty()) {
+                            item {
+                                Box(modifier = Modifier.padding(horizontal = 16.dp)) {
+                                    SpotFishSection(
+                                        spotFish = uiState.spotFish,
+                                        locationName = uiState.selectedLocation.getName(isIndonesian),
+                                        isIndonesian = isIndonesian,
+                                        isDark = isDark,
+                                        onFishClick = onFishClick
+                                    )
+                                }
+                            }
+                        }
+
+                        uiState.weather?.let { weather ->
+                            item {
+                                Box(modifier = Modifier.padding(horizontal = 16.dp)) {
+                                    WeatherCard(weather = weather, isIndonesian = isIndonesian)
+                                }
+                            }
+                        }
+
+                        uiState.marine?.let { marine ->
+                            item {
+                                Box(modifier = Modifier.padding(horizontal = 16.dp)) {
+                                    MarineCard(marine = marine, isIndonesian = isIndonesian)
+                                }
+                            }
+                        }
+
+                        item {
+                            Box(modifier = Modifier.padding(horizontal = 16.dp)) {
+                                RecommendedFishSection(
+                                    recommendedFish = uiState.recommendedFish,
                                     isIndonesian = isIndonesian,
-                                    onClick = { onFishClick(fish.id) }
+                                    onFishClick = onFishClick,
+                                    onViewAllFishClick = onViewAllFishClick
                                 )
                             }
                         }
                     }
                 }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ErrorBanner() {
+    Surface(
+        shape = RoundedCornerShape(12.dp),
+        color = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.85f),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.4f)),
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Row(
+            modifier = Modifier.padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(
+                imageVector = Icons.Default.Info,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.error,
+                modifier = Modifier.size(20.dp)
+            )
+            Spacer(modifier = Modifier.width(12.dp))
+            Text(
+                text = stringResource(R.string.error_offline),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onErrorContainer
+            )
+        }
+    }
+}
+
+@Composable
+private fun SpotFishSection(
+    spotFish: List<Fish>,
+    locationName: String,
+    isIndonesian: Boolean,
+    isDark: Boolean,
+    onFishClick: (String) -> Unit
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = 4.dp)
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = if (isIndonesian) "IKAN KHAS SPOT INI" else "SPOT TARGET SPECIES",
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.primary,
+                    letterSpacing = 1.sp
+                )
+                Text(
+                    text = if (isIndonesian) "Spesies Populer di $locationName" else "Popular at $locationName",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+        }
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        LazyRow(
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            items(spotFish, key = { it.id }) { fish ->
+                Surface(
+                    shape = RoundedCornerShape(16.dp),
+                    color = if (isDark) DarkSurfaceSubtle else LightSurfaceSubtle,
+                    border = BorderStroke(1.dp, if (isDark) DarkBorder else LightBorder),
+                    modifier = Modifier
+                        .width(150.dp)
+                        .clickable { onFishClick(fish.id) }
+                ) {
+                    Column(modifier = Modifier.padding(12.dp)) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(88.dp)
+                                .clip(RoundedCornerShape(12.dp))
+                                .background(if (isDark) DarkSurface else LightSurface)
+                        ) {
+                            AsyncImage(
+                                model = fish.imageUrl,
+                                contentDescription = fish.getName(isIndonesian),
+                                contentScale = ContentScale.Crop,
+                                placeholder = painterResource(id = R.drawable.ic_launcher_foreground),
+                                error = painterResource(id = R.drawable.ic_launcher_foreground),
+                                modifier = Modifier.fillMaxSize()
+                            )
+                        }
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Text(
+                            text = fish.getName(isIndonesian),
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                        Spacer(modifier = Modifier.height(2.dp))
+                        Text(
+                            text = fish.depth,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun RecommendedFishSection(
+    recommendedFish: List<Fish>,
+    isIndonesian: Boolean,
+    onFishClick: (String) -> Unit,
+    onViewAllFishClick: () -> Unit
+) {
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 4.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = stringResource(R.string.recommended_fish_title),
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                Text(
+                    text = stringResource(R.string.recommended_fish_subtitle),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            TextButton(onClick = onViewAllFishClick) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        text = stringResource(R.string.view_all),
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                    Spacer(modifier = Modifier.width(4.dp))
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.ArrowForward,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(16.dp)
+                    )
+                }
+            }
+        }
+
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            recommendedFish.forEach { fish ->
+                FishCard(
+                    fish = fish,
+                    isIndonesian = isIndonesian,
+                    onClick = { onFishClick(fish.id) }
+                )
             }
         }
     }

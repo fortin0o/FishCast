@@ -73,13 +73,13 @@ fun MarineCard(
                         modifier = Modifier
                             .size(36.dp)
                             .clip(RoundedCornerShape(10.dp))
-                            .background(CyanAccent.copy(alpha = if (isDark) 0.25f else 0.15f)),
+                            .background(if (isDark) MarineTealDark.copy(alpha = 0.2f) else CyanAccent.copy(alpha = 0.15f)),
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
                             imageVector = Icons.Default.Waves,
                             contentDescription = null,
-                            tint = if (isDark) CyanAccent else BankNavyMedium,
+                            tint = if (isDark) MarineTealDark else BankNavyMedium,
                             modifier = Modifier.size(20.dp)
                         )
                     }
@@ -89,7 +89,7 @@ fun MarineCard(
                             text = if (isIndonesian) "OSEANOGRAFI" else "OCEANOGRAPHY",
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.Bold,
-                            color = CyanAccent,
+                            color = if (isDark) MarineTealDark else CyanAccent,
                             letterSpacing = 1.sp,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
@@ -144,7 +144,7 @@ fun MarineCard(
                             text = "m",
                             fontSize = 20.sp,
                             fontWeight = FontWeight.Bold,
-                            color = CyanAccent,
+                            color = if (isDark) MarineTealDark else CyanAccent,
                             modifier = Modifier.padding(bottom = 6.dp, start = 2.dp)
                         )
                     }
@@ -177,7 +177,7 @@ fun MarineCard(
                                 Icon(
                                     imageVector = Icons.Default.Thermostat,
                                     contentDescription = null,
-                                    tint = ElectricBlue,
+                                    tint = if (isDark) OceanicBlueDark else ElectricBlue,
                                     modifier = Modifier.size(14.dp)
                                 )
                                 Spacer(modifier = Modifier.width(4.dp))
@@ -218,7 +218,7 @@ fun MarineCard(
                                 Icon(
                                     imageVector = Icons.Default.Timer,
                                     contentDescription = null,
-                                    tint = CyanAccent,
+                                    tint = if (isDark) MarineTealDark else CyanAccent,
                                     modifier = Modifier.size(14.dp)
                                 )
                                 Spacer(modifier = Modifier.width(4.dp))

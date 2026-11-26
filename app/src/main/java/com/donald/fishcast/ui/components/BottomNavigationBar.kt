@@ -16,6 +16,7 @@ import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.Waves
 import androidx.compose.material.icons.filled.WbSunny
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.Settings
@@ -113,7 +114,7 @@ fun FishCastBottomNavigationBar(
 
                     val iconColor by animateColorAsState(
                         targetValue = if (selected) {
-                            if (isDark) LuxuryGold else BankNavyPrimary
+                            if (isDark) OceanicBlueDark else BankNavyPrimary
                         } else {
                             if (isDark) DarkOnSurfaceVariant else LightOnSurfaceVariant
                         },
@@ -123,7 +124,7 @@ fun FishCastBottomNavigationBar(
 
                     val textColor by animateColorAsState(
                         targetValue = if (selected) {
-                            if (isDark) Color.White else BankNavyPrimary
+                            if (isDark) OceanicBlueDark else BankNavyPrimary
                         } else {
                             if (isDark) DarkOnSurfaceVariant else LightOnSurfaceVariant
                         },
@@ -189,7 +190,7 @@ fun FishCastBottomNavigationBar(
                                 .clip(CircleShape)
                                 .background(
                                     if (selected) {
-                                        if (isDark) LuxuryGold else BankNavyPrimary
+                                        if (isDark) OceanicBlueDark else BankNavyPrimary
                                     } else {
                                         Color.Transparent
                                     }
@@ -198,6 +199,129 @@ fun FishCastBottomNavigationBar(
                     }
                 }
             }
+        }
+    }
+}
+
+@Composable
+fun FishCastNavigationRail(
+    currentRoute: String?,
+    onNavigate: (String) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val items = listOf(
+        BottomNavItem.Home,
+        BottomNavItem.Weather,
+        BottomNavItem.Encyclopedia,
+        BottomNavItem.Settings
+    )
+
+    val isDark = LocalIsDarkTheme.current
+    val navSurfaceColor = if (isDark) DarkSurface else LightSurface
+    val navBorderColor = if (isDark) DarkBorder else LightBorder
+
+    Surface(
+        color = navSurfaceColor,
+        border = BorderStroke(1.dp, navBorderColor),
+        shadowElevation = 8.dp,
+        modifier = modifier
+            .fillMaxHeight()
+            .width(84.dp)
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxHeight()
+                .statusBarsPadding()
+                .navigationBarsPadding()
+                .padding(vertical = 12.dp, horizontal = 4.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.SpaceBetween
+        ) {
+            // App Mini Branding Badge
+            Box(
+                modifier = Modifier
+                    .size(40.dp)
+                    .clip(CircleShape)
+                    .background(MaterialTheme.colorScheme.primaryContainer),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Waves,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(22.dp)
+                )
+            }
+
+            // Navigation Destinations
+            Column(
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                items.forEach { item ->
+                    val selected = currentRoute == item.route
+
+                    val iconColor by animateColorAsState(
+                        targetValue = if (selected) {
+                            if (isDark) OceanicBlueDark else BankNavyPrimary
+                        } else {
+                            if (isDark) DarkOnSurfaceVariant else LightOnSurfaceVariant
+                        },
+                        animationSpec = tween(durationMillis = 200, easing = FastOutSlowInEasing),
+                        label = "railIconColor"
+                    )
+
+                    val textColor by animateColorAsState(
+                        targetValue = if (selected) {
+                            if (isDark) OceanicBlueDark else BankNavyPrimary
+                        } else {
+                            if (isDark) DarkOnSurfaceVariant else LightOnSurfaceVariant
+                        },
+                        animationSpec = tween(durationMillis = 200, easing = FastOutSlowInEasing),
+                        label = "railTextColor"
+                    )
+
+                    Surface(
+                        onClick = { onNavigate(item.route) },
+                        shape = RoundedCornerShape(12.dp),
+                        color = if (selected) {
+                            MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)
+                        } else {
+                            Color.Transparent
+                        },
+                        modifier = Modifier
+                            .width(74.dp)
+                            .padding(vertical = 2.dp)
+                    ) {
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.Center,
+                            modifier = Modifier.padding(vertical = 8.dp, horizontal = 4.dp)
+                        ) {
+                            Icon(
+                                imageVector = if (selected) item.selectedIcon else item.unselectedIcon,
+                                contentDescription = stringResource(item.titleRes),
+                                tint = iconColor,
+                                modifier = Modifier.size(22.dp)
+                            )
+                            Spacer(modifier = Modifier.height(4.dp))
+                            Text(
+                                text = stringResource(item.titleRes),
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                                fontSize = 10.sp,
+                                color = textColor,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                textAlign = TextAlign.Center
+                            )
+                        }
+                    }
+                }
+            }
+
+            // Bottom anchor
+            Spacer(modifier = Modifier.height(8.dp))
         }
     }
 }

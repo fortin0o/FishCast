@@ -201,7 +201,7 @@ fun WeatherCard(
                                 Icon(
                                     imageVector = Icons.Default.WaterDrop,
                                     contentDescription = null,
-                                    tint = CyanAccent,
+                                    tint = if (isDark) MarineTealDark else CyanAccent,
                                     modifier = Modifier.size(14.dp)
                                 )
                                 Spacer(modifier = Modifier.width(4.dp))

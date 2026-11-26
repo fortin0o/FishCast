@@ -12,14 +12,14 @@ import androidx.compose.ui.graphics.Color
 val LocalIsDarkTheme = staticCompositionLocalOf { false }
 
 private val DarkColorScheme = darkColorScheme(
-    primary = ElectricBlue,
+    primary = OceanicBlueDark,
     onPrimary = Color.White,
-    primaryContainer = BankNavyDark,
-    onPrimaryContainer = Color.White,
-    secondary = CyanAccent,
-    onSecondary = Color.Black,
-    secondaryContainer = DarkSurfaceSubtle,
-    onSecondaryContainer = CyanAccent,
+    primaryContainer = OceanicBlueDarkContainer,
+    onPrimaryContainer = Color(0xFFD6E4FF),
+    secondary = MarineTealDark,
+    onSecondary = Color(0xFF0B1B26),
+    secondaryContainer = MarineTealDarkContainer,
+    onSecondaryContainer = Color(0xFFC7EDFA),
     tertiary = LuxuryGold,
     onTertiary = Color.Black,
     background = DarkBackground,
@@ -32,7 +32,7 @@ private val DarkColorScheme = darkColorScheme(
     outlineVariant = DarkBorderSubtle,
     error = ScorePoor,
     onError = Color.White,
-    errorContainer = ScorePoorBg
+    errorContainer = ScorePoorBgDark
 )
 
 private val LightColorScheme = lightColorScheme(

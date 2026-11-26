@@ -1,6 +1,9 @@
 package com.donald.fishcast.ui.navigation
 
+import android.content.res.Configuration
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
@@ -9,6 +12,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -18,6 +22,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.donald.fishcast.ui.components.BottomNavItem
 import com.donald.fishcast.ui.components.FishCastBottomNavigationBar
+import com.donald.fishcast.ui.components.FishCastNavigationRail
 import com.donald.fishcast.ui.screens.*
 
 @Composable
@@ -43,9 +48,20 @@ fun FishCastMainContainer(
         BottomNavItem.Settings.route
     )
 
-    // Full-bleed layout: content flows naturally all the way down, smoothly transitioning
-    // underneath the bottom navigation bar and its soft transparent gradient scrim.
-    Box(modifier = Modifier.fillMaxSize()) {
+    val configuration = LocalConfiguration.current
+    val isLandscape = configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
+
+    val onNavigate: (String) -> Unit = { route ->
+        navController.navigate(route) {
+            popUpTo(BottomNavItem.Home.route) {
+                saveState = true
+            }
+            launchSingleTop = true
+            restoreState = true
+        }
+    }
+
+    val navHostContent = @Composable {
         NavHost(
             navController = navController,
             startDestination = BottomNavItem.Home.route,
@@ -134,25 +150,39 @@ fun FishCastMainContainer(
                 )
             }
         }
+    }
 
-        if (showBottomBar) {
+    if (isLandscape) {
+        Row(modifier = Modifier.fillMaxSize()) {
+            if (showBottomBar) {
+                FishCastNavigationRail(
+                    currentRoute = currentRoute,
+                    onNavigate = onNavigate
+                )
+            }
             Box(
                 modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .fillMaxWidth()
+                    .weight(1f)
+                    .fillMaxHeight()
             ) {
-                FishCastBottomNavigationBar(
-                    currentRoute = currentRoute,
-                    onNavigate = { route ->
-                        navController.navigate(route) {
-                            popUpTo(BottomNavItem.Home.route) {
-                                saveState = true
-                            }
-                            launchSingleTop = true
-                            restoreState = true
-                        }
-                    }
-                )
+                navHostContent()
+            }
+        }
+    } else {
+        Box(modifier = Modifier.fillMaxSize()) {
+            navHostContent()
+
+            if (showBottomBar) {
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.BottomCenter)
+                        .fillMaxWidth()
+                ) {
+                    FishCastBottomNavigationBar(
+                        currentRoute = currentRoute,
+                        onNavigate = onNavigate
+                    )
+                }
             }
         }
     }

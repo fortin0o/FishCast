@@ -1,5 +1,6 @@
 package com.donald.fishcast.ui.screens
 
+import android.content.res.Configuration
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
@@ -20,18 +21,21 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.donald.fishcast.R
 import com.donald.fishcast.domain.model.Fish
 import com.donald.fishcast.domain.model.FishGuideHelper
+import com.donald.fishcast.domain.model.FishGuideInfo
 import com.donald.fishcast.ui.components.GlassCard
 import com.donald.fishcast.ui.theme.*
 
@@ -44,6 +48,8 @@ fun FishDetailScreen(
     modifier: Modifier = Modifier
 ) {
     val isDark = LocalIsDarkTheme.current
+    val configuration = LocalConfiguration.current
+    val isLandscape = configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
@@ -86,152 +92,259 @@ fun FishDetailScreen(
             if (fish != null) {
                 val guideInfo = remember(fish.id) { FishGuideHelper.getGuideInfo(fish.id) }
 
-                Column(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(paddingValues)
-                        .verticalScroll(rememberScrollState())
-                ) {
-                    // Hero Image Banner with gradient overlay
-                    Box(
+                if (isLandscape) {
+                    Row(
                         modifier = Modifier
-                            .fillMaxWidth()
-                            .height(260.dp)
-                            .background(if (isDark) DarkSurfaceSubtle else LightSurfaceSubtle)
+                            .fillMaxSize()
+                            .padding(paddingValues)
+                            .padding(horizontal = 16.dp, vertical = 12.dp),
+                        horizontalArrangement = Arrangement.spacedBy(16.dp)
                     ) {
-                        AsyncImage(
-                            model = fish.imageUrl,
-                            contentDescription = fish.getName(isIndonesian),
-                            contentScale = ContentScale.Crop,
-                            placeholder = painterResource(id = R.drawable.ic_launcher_foreground),
-                            error = painterResource(id = R.drawable.ic_launcher_foreground),
-                            modifier = Modifier.fillMaxSize()
-                        )
-
-                        // Bottom gradient shadow for readable text overlay
-                        Box(
+                        // Left Column (Hero Image & Core Badges/Header)
+                        Column(
                             modifier = Modifier
-                                .fillMaxWidth()
-                                .height(120.dp)
-                                .align(Alignment.BottomCenter)
-                                .background(
-                                    Brush.verticalGradient(
-                                        colors = listOf(Color.Transparent, Color.Black.copy(alpha = 0.75f))
-                                    )
-                                )
-                        )
-
-                        // Floating badges inside image
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .align(Alignment.BottomStart)
-                                .padding(16.dp),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.Bottom
+                                .weight(0.42f)
+                                .fillMaxHeight()
+                                .verticalScroll(rememberScrollState()),
+                            verticalArrangement = Arrangement.spacedBy(12.dp)
                         ) {
-                            Surface(
-                                shape = RoundedCornerShape(8.dp),
-                                color = LuxuryGold
-                            ) {
-                                Text(
-                                    text = if (isIndonesian) "Target Populer" else "Popular Target",
-                                    style = MaterialTheme.typography.labelSmall,
-                                    fontWeight = FontWeight.Bold,
-                                    color = Color.Black,
-                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
-                                )
-                            }
+                            HeroImageBanner(
+                                fish = fish,
+                                isIndonesian = isIndonesian,
+                                isDark = isDark,
+                                height = 180.dp,
+                                isRounded = true
+                            )
 
-                            Surface(
-                                shape = RoundedCornerShape(8.dp),
-                                color = Color.Black.copy(alpha = 0.6f),
-                                border = androidx.compose.foundation.BorderStroke(1.dp, Color.White.copy(alpha = 0.3f))
-                            ) {
-                                Row(
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Default.VerticalAlignBottom,
-                                        contentDescription = null,
-                                        tint = CyanAccent,
-                                        modifier = Modifier.size(14.dp)
-                                    )
-                                    Spacer(modifier = Modifier.width(4.dp))
-                                    Text(
-                                        text = fish.depth,
-                                        style = MaterialTheme.typography.labelSmall,
-                                        fontWeight = FontWeight.Bold,
-                                        color = Color.White
-                                    )
-                                }
-                            }
+                            FishHeaderCard(
+                                fish = fish,
+                                isIndonesian = isIndonesian,
+                                isDark = isDark
+                            )
+                        }
+
+                        // Right Column (All detailed fishing guides, gear, baits, habitats)
+                        Column(
+                            modifier = Modifier
+                                .weight(0.58f)
+                                .fillMaxHeight()
+                                .verticalScroll(rememberScrollState()),
+                            verticalArrangement = Arrangement.spacedBy(16.dp)
+                        ) {
+                            FishDetailsContent(
+                                fish = fish,
+                                guideInfo = guideInfo,
+                                isIndonesian = isIndonesian,
+                                isDark = isDark
+                            )
+                            Spacer(modifier = Modifier.height(16.dp))
                         }
                     }
-
+                } else {
                     Column(
                         modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(16.dp)
+                            .fillMaxSize()
+                            .padding(paddingValues)
+                            .verticalScroll(rememberScrollState())
                     ) {
-                        // Header Card: Fish Name & Scientific Name
-                        GlassCard(
-                            modifier = Modifier.fillMaxWidth(),
-                            cornerRadius = 24.dp,
-                            elevation = 4.dp
+                        HeroImageBanner(
+                            fish = fish,
+                            isIndonesian = isIndonesian,
+                            isDark = isDark,
+                            height = 260.dp,
+                            isRounded = false
+                        )
+
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(16.dp)
                         ) {
-                            Column(modifier = Modifier.padding(24.dp)) {
-                                Text(
-                                    text = fish.getName(isIndonesian),
-                                    fontSize = 26.sp,
-                                    fontWeight = FontWeight.ExtraBold,
-                                    color = MaterialTheme.colorScheme.onSurface
-                                )
-                                Spacer(modifier = Modifier.height(4.dp))
-                                Text(
-                                    text = fish.scientificName,
-                                    fontSize = 15.sp,
-                                    fontStyle = FontStyle.Italic,
-                                    color = MaterialTheme.colorScheme.primary,
-                                    fontWeight = FontWeight.Medium
-                                )
+                            FishHeaderCard(
+                                fish = fish,
+                                isIndonesian = isIndonesian,
+                                isDark = isDark
+                            )
 
-                                Spacer(modifier = Modifier.height(16.dp))
+                            FishDetailsContent(
+                                fish = fish,
+                                guideInfo = guideInfo,
+                                isIndonesian = isIndonesian,
+                                isDark = isDark
+                            )
 
-                                Row(
-                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    Surface(
-                                        shape = RoundedCornerShape(8.dp),
-                                        color = MaterialTheme.colorScheme.primaryContainer
-                                    ) {
-                                        Text(
-                                            text = "Suhu: ${fish.minTemp.toInt()}-${fish.maxTemp.toInt()}°C",
-                                            style = MaterialTheme.typography.labelSmall,
-                                            fontWeight = FontWeight.Bold,
-                                            color = MaterialTheme.colorScheme.onPrimaryContainer,
-                                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
-                                        )
-                                    }
-
-                                    Surface(
-                                        shape = RoundedCornerShape(8.dp),
-                                        color = CyanAccent.copy(alpha = if (isDark) 0.2f else 0.12f)
-                                    ) {
-                                        Text(
-                                            text = "Maks Ombak: ${fish.maxWaveHeight}m",
-                                            style = MaterialTheme.typography.labelSmall,
-                                            fontWeight = FontWeight.Bold,
-                                            color = if (isDark) CyanAccent else BankNavyMedium,
-                                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
-                                        )
-                                    }
-                                }
-                            }
+                            Spacer(modifier = Modifier.height(24.dp))
                         }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun HeroImageBanner(
+    fish: Fish,
+    isIndonesian: Boolean,
+    isDark: Boolean,
+    height: Dp,
+    isRounded: Boolean
+) {
+    val shape = if (isRounded) RoundedCornerShape(20.dp) else RoundedCornerShape(0.dp)
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(height)
+            .clip(shape)
+            .background(if (isDark) DarkSurfaceSubtle else LightSurfaceSubtle)
+    ) {
+        AsyncImage(
+            model = fish.imageUrl,
+            contentDescription = fish.getName(isIndonesian),
+            contentScale = ContentScale.Crop,
+            placeholder = painterResource(id = R.drawable.ic_launcher_foreground),
+            error = painterResource(id = R.drawable.ic_launcher_foreground),
+            modifier = Modifier.fillMaxSize()
+        )
+
+        // Bottom gradient shadow for readable text overlay
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(110.dp)
+                .align(Alignment.BottomCenter)
+                .background(
+                    Brush.verticalGradient(
+                        colors = listOf(Color.Transparent, Color.Black.copy(alpha = 0.75f))
+                    )
+                )
+        )
+
+        // Floating badges inside image
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .align(Alignment.BottomStart)
+                .padding(14.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.Bottom
+        ) {
+            Surface(
+                shape = RoundedCornerShape(8.dp),
+                color = LuxuryGold
+            ) {
+                Text(
+                    text = if (isIndonesian) "Target Populer" else "Popular Target",
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = Color.Black,
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                )
+            }
+
+            Surface(
+                shape = RoundedCornerShape(8.dp),
+                color = Color.Black.copy(alpha = 0.6f),
+                border = androidx.compose.foundation.BorderStroke(1.dp, Color.White.copy(alpha = 0.3f))
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.VerticalAlignBottom,
+                        contentDescription = null,
+                        tint = if (isDark) MarineTealDark else CyanAccent,
+                        modifier = Modifier.size(14.dp)
+                    )
+                    Spacer(modifier = Modifier.width(4.dp))
+                    Text(
+                        text = fish.depth,
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = Color.White
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun FishHeaderCard(
+    fish: Fish,
+    isIndonesian: Boolean,
+    isDark: Boolean
+) {
+    GlassCard(
+        modifier = Modifier.fillMaxWidth(),
+        cornerRadius = 24.dp,
+        elevation = 4.dp
+    ) {
+        Column(modifier = Modifier.padding(20.dp)) {
+            Text(
+                text = fish.getName(isIndonesian),
+                fontSize = 24.sp,
+                fontWeight = FontWeight.ExtraBold,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+            Spacer(modifier = Modifier.height(4.dp))
+            Text(
+                text = fish.scientificName,
+                fontSize = 14.sp,
+                fontStyle = FontStyle.Italic,
+                color = MaterialTheme.colorScheme.primary,
+                fontWeight = FontWeight.Medium
+            )
+
+            Spacer(modifier = Modifier.height(14.dp))
+
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Surface(
+                    shape = RoundedCornerShape(8.dp),
+                    color = MaterialTheme.colorScheme.primaryContainer
+                ) {
+                    Text(
+                        text = "Suhu: ${fish.minTemp.toInt()}-${fish.maxTemp.toInt()}°C",
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onPrimaryContainer,
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+                    )
+                }
+
+                Surface(
+                    shape = RoundedCornerShape(8.dp),
+                    color = if (isDark) MarineTealDark.copy(alpha = 0.15f) else CyanAccent.copy(alpha = 0.12f)
+                ) {
+                    Text(
+                        text = "Maks Ombak: ${fish.maxWaveHeight}m",
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = if (isDark) MarineTealDark else BankNavyMedium,
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun FishDetailsContent(
+    fish: Fish,
+    guideInfo: FishGuideInfo,
+    isIndonesian: Boolean,
+    isDark: Boolean
+) {
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
 
                         // Fight Power & Aggressiveness Rating Card (New)
                         GlassCard(
@@ -619,11 +732,7 @@ fun FishDetailScreen(
                             }
                         }
 
-                        Spacer(modifier = Modifier.height(24.dp))
-                    }
-                }
-            }
-        }
+                        Spacer(modifier = Modifier.height(8.dp))
     }
 }
 
